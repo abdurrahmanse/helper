@@ -1,6 +1,7 @@
 "use client";
 
 import { AlertCircle, CheckCircle2, XCircle } from "lucide-react";
+import { cvDiagnosticData } from "@/data/site-content";
 import { Progress } from "@/components/ui/progress";
 import type { Locale } from "@/providers/locale-provider";
 
@@ -19,30 +20,7 @@ export function CvDiagnosticPanel({
   atsLabel,
   note,
 }: CvDiagnosticPanelProps) {
-  const bullets =
-    mode === "after"
-      ? locale === "bn"
-        ? [
-            "শুরুতেই লাইসেন্স, পরীক্ষার স্কোর ও স্পনসরশিপ তথ্য।",
-            "সিঙ্গেল-কলাম PDF—ATS সিস্টেমে ১০০% রিড হয়।",
-            "সংখ্যাভিত্তিক কাজের অভিজ্ঞতা ও অর্জন।",
-          ]
-        : [
-            "Leads with licenses, exam scores & visa status.",
-            "Clean single-column PDF—100% ATS readable.",
-            "Quantified clinical & technical achievements.",
-          ]
-      : locale === "bn"
-      ? [
-          "স্ক্যান ছবি বা টেবিল ATS-এ রিড হয় না।",
-          "ধর্ম, পিতার নাম বা অপ্রয়োজনীয় বায়োডাটা তথ্য।",
-          "কাজের কোনো সংখ্যাভিত্তিক ফলাফল নেই।",
-        ]
-      : [
-          "Scanned image or tables fail ATS parsers.",
-          "Irrelevant personal biodata fields.",
-          "Vague duties with no measurable metrics.",
-        ];
+  const bullets = cvDiagnosticData[mode][locale];
 
   return (
     <div className="lg:col-span-5 flex flex-col justify-between rounded-3xl border border-border bg-muted/40 p-6 sm:p-8 space-y-6">
