@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { PageBanner } from "@/components/shared/page-banner";
+import { PageBanner, PageCtaBanner } from "@/components/shared";
 import { Container } from "@/components/shared/container";
 import { ServicesCatalog } from "@/modules/services";
 
@@ -27,6 +27,7 @@ export default function ServicesPage() {
       <Container className="py-16">
         <ServicesCatalog />
       </Container>
+      <PageCtaBanner />
     </>
   );
 }

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { PageBanner } from "@/components/shared/page-banner";
+import { PageBanner, PageCtaBanner } from "@/components/shared";
 import { Container } from "@/components/shared/container";
 import { LazyCorridorSalaryChart, DestinationsGrid } from "@/modules/destinations";
 
@@ -28,6 +28,7 @@ export default function DestinationsPage() {
         <LazyCorridorSalaryChart />
         <DestinationsGrid />
       </Container>
+      <PageCtaBanner />
     </>
   );
 }

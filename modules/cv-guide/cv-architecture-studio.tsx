@@ -22,6 +22,7 @@ import { GripVertical, CheckCircle2, Sparkles } from "lucide-react";
 import { toast } from "sonner";
 import { atsRuleItems, defaultCvSections } from "@/modules/cv-guide/data";
 import type { CvSectionBlock } from "@/modules/cv-guide/types";
+import { useLocale } from "@/providers/locale-provider";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
@@ -88,6 +89,8 @@ function SortableSectionRow({
 }
 
 export function CvArchitectureStudio() {
+  const { locale } = useLocale();
+  const isBn = locale === "bn";
   const [sections, setSections] = React.useState(defaultCvSections);
   const [checkedRules, setCheckedRules] = React.useState<string[]>([
     "single-col",
@@ -126,11 +129,17 @@ export function CvArchitectureStudio() {
   return (
     <div className="grid gap-8 lg:grid-cols-12">
       <div className="lg:col-span-7 space-y-4">
-        <div className="flex items-center justify-between">
+        <div className="flex items-center justify-between gap-4">
           <div>
-            <h2 className="text-xl font-bold">Drag-and-Drop CV Section Order</h2>
+            <h2 className="text-xl font-bold">
+              {isBn
+                ? "ড্র্যাগ-অ্যান্ড-ড্রপ সিভি সেকশন অর্ডার"
+                : "Drag-and-Drop CV Section Order"}
+            </h2>
             <p className="text-sm text-muted-foreground">
-              Reorder sections to match NHS, Europass, or Gulf recruiter expectations.
+              {isBn
+                ? "ইউকে, ইউরোপ বা গালফ স্ট্যান্ডার্ড অনুযায়ী সেকশনগুলো সাজান।"
+                : "Reorder sections to match NHS, Europass, or Gulf recruiter expectations."}
             </p>
           </div>
           <Button
@@ -138,10 +147,14 @@ export function CvArchitectureStudio() {
             size="sm"
             onClick={() => {
               setSections(defaultCvSections);
-              toast.info("Restored recommended international CV order.");
+              toast.info(
+                isBn
+                  ? "স্ট্যান্ডার্ড সিভি অর্ডার রিসেট হয়েছে।"
+                  : "Restored recommended international CV order."
+              );
             }}
           >
-            Reset Order
+            {isBn ? "রিসেট করুন" : "Reset Order"}
           </Button>
         </div>
 
@@ -173,14 +186,16 @@ export function CvArchitectureStudio() {
             <div className="flex items-center justify-between">
               <CardTitle className="flex items-center gap-2 text-lg">
                 <Sparkles className="h-4 w-4 text-accent" />
-                ATS Readiness Score
+                {isBn ? "ATS প্রস্তুতি স্কোর" : "ATS Readiness Score"}
               </CardTitle>
               <span className="font-mono text-2xl font-bold text-primary">
                 {atsScore}/100
               </span>
             </div>
             <CardDescription>
-              Check off the international standards your current CV already meets.
+              {isBn
+                ? "আপনার সিভিতে যে আন্তর্জাতিক মানগুলো পূরণ হয়েছে সেগুলো টিক দিন।"
+                : "Check off the international standards your current CV already meets."}
             </CardDescription>
           </CardHeader>
           <CardContent className="space-y-5">

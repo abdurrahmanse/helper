@@ -2,6 +2,7 @@ export { Container } from "@/components/shared/container";
 export { Section } from "@/components/shared/section";
 export { SectionHeader } from "@/components/shared/section-header";
 export { PageBanner } from "@/components/shared/page-banner";
+export { PageCtaBanner } from "@/components/shared/page-cta-banner";
 export { VisualFrame } from "@/components/shared/visual-frame";
 export { IconBox } from "@/components/shared/icon-box";
 export { ActionButton } from "@/components/shared/action-button";

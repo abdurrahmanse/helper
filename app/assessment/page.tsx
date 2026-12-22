@@ -14,11 +14,15 @@ export default function AssessmentPage() {
     <>
       <PageBanner
         eyebrow="Readiness Assessment"
+        eyebrowBn="যোগ্যতা যাচাই"
         title="Get Your Personalized Global Career Roadmap"
+        titleBn="আপনার গ্লোবাল ক্যারিয়ার রোডম্যাপ নিন"
         description="Share your profession, experience, and target country. HELPER provides independent guidance—never guaranteed job or visa promises."
+        descriptionBn="আপনার পেশা, অভিজ্ঞতা ও পছন্দের দেশ জানান—আমরা একটি স্বচ্ছ ও বাস্তবসম্মত রোডম্যাপ দেব।"
         imageSrc="/images/hero-global-routes.svg"
         imageAlt="Global career roadmap visualization"
         imageBadge="Free Check"
+        imageBadgeBn="ফ্রি যাচাই"
       />
       <Container className="max-w-3xl py-16">
         <AssessmentForm />

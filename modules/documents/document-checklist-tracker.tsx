@@ -25,18 +25,21 @@ import {
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { estimateTargetDeparture } from "@/lib/formatters";
 import { useMounted } from "@/hooks";
+import { useLocale } from "@/providers/locale-provider";
 import { cn } from "@/lib/utils";
 
 const categoryTabs = [
-  { value: "all", label: "All Documents" },
-  { value: "identity", label: "Identity & PCC" },
-  { value: "education", label: "Education & Work" },
-  { value: "licensing", label: "Licensing & Exams" },
-  { value: "attestation", label: "Attestation & Medical" },
+  { value: "all", label: "All Documents", labelBn: "সব ডকুমেন্ট" },
+  { value: "identity", label: "Identity & PCC", labelBn: "পাসপোর্ট ও PCC" },
+  { value: "education", label: "Education & Work", labelBn: "শিক্ষা ও অভিজ্ঞতা" },
+  { value: "licensing", label: "Licensing & Exams", labelBn: "লাইসেন্স ও পরীক্ষা" },
+  { value: "attestation", label: "Attestation & Medical", labelBn: "সত্যায়ন ও মেডিকেল" },
 ] as const;
 
 export function DocumentChecklistTracker() {
   const mounted = useMounted();
+  const { locale } = useLocale();
+  const isBn = locale === "bn";
   const { completedIds, toggleItem, resetAll } = useDocumentChecklistStore();
 
   const activeIds = mounted ? completedIds : ["epassport", "nid-birth"];
@@ -62,12 +65,16 @@ export function DocumentChecklistTracker() {
           <div className="space-y-1">
             <CardTitle className="flex items-center gap-2 text-xl">
               <Sparkles className="h-5 w-5 text-primary" />
-              Your Overseas Document Readiness
+              {isBn
+                ? "আপনার ডকুমেন্ট প্রস্তুতির অগ্রগতি"
+                : "Your Overseas Document Readiness"}
             </CardTitle>
             <CardDescription>
-              Progress is saved automatically in your browser. Target readiness window:{" "}
+              {isBn
+                ? "আপনার অগ্রগতি অটোমেটিক সেভ থাকে। আনুমানিক প্রস্তুতি:"
+                : "Progress saves automatically. Target readiness window:"}{" "}
               <span className="font-semibold text-foreground">
-                {mounted ? estimateTargetDeparture(estimatedMonths) : "Calculating..."}
+                {mounted ? estimateTargetDeparture(estimatedMonths) : "..."}
               </span>
             </CardDescription>
           </div>
@@ -77,7 +84,7 @@ export function DocumentChecklistTracker() {
                 {percentage}%
               </p>
               <p className="text-xs text-muted-foreground">
-                {completedCount} of {total} verified
+                {completedCount}/{total} {isBn ? "সম্পন্ন" : "verified"}
               </p>
             </div>
             <Button
@@ -85,11 +92,11 @@ export function DocumentChecklistTracker() {
               size="sm"
               onClick={() => {
                 resetAll();
-                toast.info("Checklist reset.");
+                toast.info(isBn ? "চেকলিস্ট রিসেট হয়েছে।" : "Checklist reset.");
               }}
             >
               <RotateCcw className="h-3.5 w-3.5" />
-              Reset
+              {isBn ? "রিসেট" : "Reset"}
             </Button>
           </div>
         </CardHeader>
@@ -102,7 +109,7 @@ export function DocumentChecklistTracker() {
         <TabsList>
           {categoryTabs.map((tab) => (
             <TabsTrigger key={tab.value} value={tab.value}>
-              {tab.label}
+              {isBn ? tab.labelBn : tab.label}
             </TabsTrigger>
           ))}
         </TabsList>
