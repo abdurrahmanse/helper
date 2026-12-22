@@ -52,9 +52,14 @@ export function LocaleProvider({ children }: { children: React.ReactNode }) {
   const setLocale = React.useCallback((next: Locale) => {
     if (typeof window !== "undefined") {
       window.localStorage.setItem(STORAGE_KEY, next);
+      document.documentElement.lang = next;
       listeners.forEach((fn) => fn());
     }
   }, []);
+
+  React.useEffect(() => {
+    document.documentElement.lang = locale;
+  }, [locale]);
 
   const toggleLocale = React.useCallback(() => {
     setLocale(locale === "bn" ? "en" : "bn");

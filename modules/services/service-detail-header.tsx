@@ -35,10 +35,10 @@ export function ServiceDetailHeader({
             </Badge>
           </div>
           <h1 className="font-display text-3xl font-extrabold tracking-tight text-foreground sm:text-4xl">
-            {service.title}
+            {isBn && service.titleBn ? service.titleBn : service.title}
           </h1>
           <p className="text-sm text-muted-foreground sm:text-base leading-relaxed">
-            {service.summary}
+            {isBn && service.summaryBn ? service.summaryBn : service.summary}
           </p>
         </div>
 

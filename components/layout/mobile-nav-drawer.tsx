@@ -1,8 +1,10 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { ArrowUpRight, Mail, Menu } from "lucide-react";
 import { mainNavItems } from "@/config/navigation";
+import { cn } from "@/lib/utils";
 import { useLocale } from "@/providers/locale-provider";
 import { NavIcon } from "@/components/layout/nav-icon";
 import { Button } from "@/components/ui/button";
@@ -16,6 +18,7 @@ import {
 } from "@/components/ui/drawer";
 
 export function MobileNavDrawer() {
+  const pathname = usePathname();
   const { locale } = useLocale();
 
   return (
@@ -38,17 +41,34 @@ export function MobileNavDrawer() {
             : "Your Guide to Global Careers."}
         </DrawerDescription>
         <nav className="mt-5 flex flex-col gap-2">
-          {mainNavItems.map((item) => (
-            <DrawerClose asChild key={item.href}>
-              <Link
-                href={item.href}
-                className="flex items-center gap-3 rounded-xl border border-border bg-background/60 px-4 py-3 text-sm font-semibold text-foreground transition-colors hover:bg-secondary"
-              >
-                <NavIcon name={item.icon} className="h-4 w-4 text-primary" />
-                {locale === "bn" ? item.labelBn : item.label}
-              </Link>
-            </DrawerClose>
-          ))}
+          {mainNavItems.map((item) => {
+            const active =
+              item.href === "/"
+                ? pathname === "/"
+                : pathname === item.href || pathname.startsWith(`${item.href}/`);
+            return (
+              <DrawerClose asChild key={item.href}>
+                <Link
+                  href={item.href}
+                  className={cn(
+                    "flex items-center gap-3 rounded-xl border px-4 py-3 text-sm font-semibold transition-colors",
+                    active
+                      ? "border-primary bg-primary text-primary-foreground"
+                      : "border-border bg-background/60 text-foreground hover:bg-secondary"
+                  )}
+                >
+                  <NavIcon
+                    name={item.icon}
+                    className={cn(
+                      "h-4 w-4",
+                      active ? "text-primary-foreground" : "text-primary"
+                    )}
+                  />
+                  {locale === "bn" ? item.labelBn : item.label}
+                </Link>
+              </DrawerClose>
+            );
+          })}
           <DrawerClose asChild>
             <Button asChild size="lg" className="mt-2 w-full rounded-full">
               <Link href="/contact">

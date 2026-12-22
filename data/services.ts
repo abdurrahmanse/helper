@@ -5,8 +5,11 @@ export const serviceItems: ServiceItem[] = [
     id: "international-cv",
     category: "cv",
     title: "International ATS & Clinical CV Architecture",
+    titleBn: "ইন্টারন্যাশনাল ATS ও ক্লিনিক্যাল সিভি প্রস্তুতি",
     summary:
       "Country-calibrated CVs tailored for NHS (UK), Europass (Germany/EU), DHA/SCFHS (Gulf), and Canadian/Australian employer portals.",
+    summaryBn:
+      "ইউকে (NHS), জার্মানি (Europass), গালফ (DHA/SCFHS) ও কানাডার রিক্রুটার স্ট্যান্ডার্ড অনুযায়ী ATS সিভি।",
     turnaround: "3 – 5 Business Days",
     highlight: "ATS Verified",
     image: "/images/cv-documents-desk.jpg",
@@ -26,8 +29,11 @@ export const serviceItems: ServiceItem[] = [
     id: "passport-police",
     category: "documents",
     title: "e-Passport & Police Clearance Guidance",
+    titleBn: "ই-পাসপোর্ট ও পুলিশ ক্লিয়ারেন্স গাইডেন্স",
     summary:
       "Step-by-step guidance for new e-Passports, name/record alignment, and online Police Clearance Certificate (PCC) preparation.",
+    summaryBn:
+      "নতুন ই-পাসপোর্ট, তথ্যের মিল যাচাই এবং অনলাইন পুলিশ ক্লিয়ারেন্স (PCC) প্রস্তুতির সম্পূর্ণ গাইড।",
     turnaround: "Guided End-to-End",
     image: "/images/visual-cv-passport.svg",
     audience: "First-time international applicants & renewals",
@@ -46,8 +52,11 @@ export const serviceItems: ServiceItem[] = [
     id: "mofa-embassy",
     category: "documents",
     title: "Notarization, Education & Embassy Attestation",
+    titleBn: "নোটারি, শিক্ষা বোর্ড ও এম্বাসি সত্যায়ন",
     summary:
       "Clear roadmap for university transcript verification, Ministry of Education, MOFA, Apostille, and target embassy legalization.",
+    summaryBn:
+      "বিশ্ববিদ্যালয়ের সার্টিফিকেট, শিক্ষা মন্ত্রণালয়, MOFA ও এম্বাসি সত্যায়নের ধাপে ধাপে গাইডলাইন।",
     turnaround: "10 – 21 Business Days",
     image: "/images/cv-documents-desk.jpg",
     audience: "Applicants targeting Europe, Gulf, Canada & APAC",
@@ -66,8 +75,11 @@ export const serviceItems: ServiceItem[] = [
     id: "healthcare-licensing",
     category: "credentialing",
     title: "Healthcare Licensing & Verification",
+    titleBn: "ডাক্তার ও নার্স লাইসেন্সিং ও ভেরিফিকেশন",
     summary:
       "Dedicated guidance for doctors, nurses, and allied health professionals navigating Primary Source Verification, Good Standing, and exam bookings.",
+    summaryBn:
+      "ডাক্তার ও নার্সদের Good Standing, DataFlow PSV, OET/IELTS ও পরীক্ষার প্রস্তুতির পূর্ণাঙ্গ গাইড।",
     turnaround: "4 – 12 Weeks",
     highlight: "Doctors & Nurses",
     image: "/images/visual-healthcare.svg",
@@ -87,8 +99,11 @@ export const serviceItems: ServiceItem[] = [
     id: "application-management",
     category: "applications",
     title: "Direct Employer & Portal Application Guidance",
+    titleBn: "সরাসরি এমপ্লয়ার ও পোর্টাল আবেদন গাইড",
     summary:
       "Tutorials and support for applying directly to official hospital trusts, corporate career pages, and government portals without middlemen.",
+    summaryBn:
+      "দালাল ছাড়াই অফিশিয়াল হাসপাতাল, কোম্পানি ও সরকারি পোর্টালে সরাসরি আবেদন করার টিউটোরিয়াল।",
     turnaround: "Ongoing Guidance",
     image: "/images/visual-direct-apply.svg",
     audience: "Professionals ready to apply directly abroad",
@@ -107,8 +122,11 @@ export const serviceItems: ServiceItem[] = [
     id: "visa-predeparture",
     category: "applications",
     title: "Work Visa Filing & Pre-Departure Clarity",
+    titleBn: "ওয়ার্ক ভিসা ফাইলিং ও প্রি-ডিপার্চার গাইড",
     summary:
       "Structured visa document checklists, sponsorship overview, PR pathway education, and arrival readiness guidance.",
+    summaryBn:
+      "ওয়ার্ক ভিসার ডকুমেন্ট চেকলিস্ট, স্পনসরশিপ নিয়ম এবং PR প্রক্রিয়ার স্পষ্ট ধারণা।",
     turnaround: "2 – 6 Weeks",
     image: "/images/country-uk-europe.jpg",
     audience: "Offer holders & skilled visa applicants",

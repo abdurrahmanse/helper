@@ -30,9 +30,11 @@ export function ServiceCard({ service }: { service: ServiceItem }) {
             )}
           </div>
           <CardTitle className="group-hover:text-accent transition-colors">
-            {service.title}
+            {isBn && service.titleBn ? service.titleBn : service.title}
           </CardTitle>
-          <CardDescription>{service.summary}</CardDescription>
+          <CardDescription>
+            {isBn && service.summaryBn ? service.summaryBn : service.summary}
+          </CardDescription>
         </CardHeader>
 
         <CardContent className="mt-auto space-y-4">

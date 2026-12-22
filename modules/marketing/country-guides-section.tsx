@@ -2,12 +2,10 @@
 
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowUpRight, Globe2, MapPin } from "lucide-react";
-import { getCopy } from "@/config/translations";
+import { Globe2, MapPin } from "lucide-react";
+import { getCopy } from "@/data/i18n";
 import { useLocale } from "@/providers/locale-provider";
-import { Container } from "@/components/shared/container";
-import { SectionHeader } from "@/components/shared/section-header";
-import { Button } from "@/components/ui/button";
+import { ActionButton, Section, SectionHeader } from "@/components/shared";
 import { FadeIn } from "@/components/motion/fade-in";
 
 const regionMeta = [
@@ -26,21 +24,17 @@ export function CountryGuidesSection() {
   const t = getCopy(locale).destinations;
 
   return (
-    <section id="country-guides" className="bg-background py-20 sm:py-24">
-      <Container className="space-y-12">
-        <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-          <SectionHeader
-            eyebrow={t.eyebrow}
-            title={t.title}
-            description={t.description}
-          />
-          <Button asChild variant="outline" className="rounded-full px-5">
-            <Link href="/destinations">
-              {t.viewAll}
-              <ArrowUpRight className="h-4 w-4" />
-            </Link>
-          </Button>
-        </div>
+    <Section id="country-guides" containerClassName="space-y-12">
+      <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+        <SectionHeader
+          eyebrow={t.eyebrow}
+          title={t.title}
+          description={t.description}
+        />
+        <ActionButton href="/destinations" variant="outline" showArrow>
+          {t.viewAll}
+        </ActionButton>
+      </div>
 
         <div className="grid gap-6 lg:grid-cols-2">
           {t.regions.map((card, idx) => {
@@ -87,8 +81,7 @@ export function CountryGuidesSection() {
               </FadeIn>
             );
           })}
-        </div>
-      </Container>
-    </section>
+      </div>
+    </Section>
   );
 }

@@ -27,7 +27,7 @@ export function RelatedServicesStrip({
               {item.category}
             </Badge>
             <h3 className="mt-2 text-sm font-bold text-foreground group-hover:text-accent transition-colors">
-              {item.title}
+              {isBn && item.titleBn ? item.titleBn : item.title}
             </h3>
             <p className="mt-1 text-xs text-muted-foreground">
               {item.turnaround}

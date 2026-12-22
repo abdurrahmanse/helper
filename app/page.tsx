@@ -1,6 +1,7 @@
 import { Suspense } from "react";
 import {
   HeroSection,
+  QuickPathwayFinder,
   BeforeAfterCvShowcase,
   ServicesSection,
   OfficialPortalsStrip,
@@ -33,6 +34,10 @@ export default function HomePage() {
       </Suspense>
 
       <CorridorMarquee />
+
+      <Suspense fallback={<PortalsSkeleton />}>
+        <QuickPathwayFinder />
+      </Suspense>
 
       <Suspense
         fallback={

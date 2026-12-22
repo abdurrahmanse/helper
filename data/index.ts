@@ -8,3 +8,11 @@ export { destinationCorridors } from "@/data/destinations";
 export { creatorChannels, videoGuides } from "@/data/videos";
 export { documentChecklistData } from "@/data/documents";
 export { defaultCvSections, atsRuleItems } from "@/data/cv-guide";
+export {
+  finderRoles,
+  finderRegions,
+  pathwaySnapshots,
+  type FinderRole,
+  type FinderRegion,
+  type PathwaySnapshot,
+} from "@/data/pathways-finder";

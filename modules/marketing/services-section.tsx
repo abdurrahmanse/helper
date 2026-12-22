@@ -10,11 +10,9 @@ import {
   PlaneTakeoff,
   Stethoscope,
 } from "lucide-react";
-import { getCopy } from "@/config/translations";
+import { getCopy } from "@/data/i18n";
 import { useLocale } from "@/providers/locale-provider";
-import { Container } from "@/components/shared/container";
-import { SectionHeader } from "@/components/shared/section-header";
-import { Button } from "@/components/ui/button";
+import { ActionButton, Section, SectionHeader } from "@/components/shared";
 import { FadeIn } from "@/components/motion/fade-in";
 
 const cardMeta = [
@@ -45,21 +43,17 @@ export function ServicesSection() {
   const t = getCopy(locale).services;
 
   return (
-    <section id="services" className="bg-background py-20 sm:py-24">
-      <Container className="space-y-12">
-        <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-          <SectionHeader
-            eyebrow={t.eyebrow}
-            title={t.title}
-            description={t.description}
-          />
-          <Button asChild variant="outline" className="rounded-full px-5">
-            <Link href="/services">
-              {t.viewAll}
-              <ArrowUpRight className="h-4 w-4" />
-            </Link>
-          </Button>
-        </div>
+    <Section id="services" containerClassName="space-y-12">
+      <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+        <SectionHeader
+          eyebrow={t.eyebrow}
+          title={t.title}
+          description={t.description}
+        />
+        <ActionButton href="/services" variant="outline" showArrow>
+          {t.viewAll}
+        </ActionButton>
+      </div>
 
         <div className="grid gap-5 lg:grid-cols-12">
           <FadeIn className="lg:col-span-5">
@@ -132,8 +126,7 @@ export function ServicesSection() {
               );
             })}
           </div>
-        </div>
-      </Container>
-    </section>
+      </div>
+    </Section>
   );
 }

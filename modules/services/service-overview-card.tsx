@@ -1,8 +1,11 @@
 "use client";
 
-import Link from "next/link";
-import { ArrowUpRight, Clock, ShieldCheck, Users } from "lucide-react";
+import * as React from "react";
+import { Check, Clock, Share2, ShieldCheck, Users } from "lucide-react";
+import { toast } from "sonner";
 import type { ServiceItem } from "@/modules/services/types";
+import { useCopyToClipboard } from "@/hooks";
+import { ActionButton } from "@/components/shared";
 import { Button } from "@/components/ui/button";
 
 export function ServiceOverviewCard({
@@ -12,6 +15,20 @@ export function ServiceOverviewCard({
   service: ServiceItem;
   isBn: boolean;
 }) {
+  const [, copy] = useCopyToClipboard();
+  const [copied, setCopied] = React.useState(false);
+
+  const handleShare = async () => {
+    const ok = await copy(window.location.href);
+    if (ok) {
+      setCopied(true);
+      toast.success(
+        isBn ? "সার্ভিস লিংক কপি হয়েছে!" : "Service link copied to share!"
+      );
+      window.setTimeout(() => setCopied(false), 1800);
+    }
+  };
+
   return (
     <aside className="lg:col-span-5">
       <div className="sticky top-24 rounded-3xl border border-border bg-card p-6 shadow-sm space-y-5">
@@ -52,12 +69,25 @@ export function ServiceOverviewCard({
           </div>
         </div>
 
-        <Button asChild size="lg" className="w-full rounded-full">
-          <Link href="/contact">
+        <div className="space-y-2.5">
+          <ActionButton href="/contact" size="lg" className="w-full" showArrow>
             {isBn ? "এই সার্ভিস সম্পর্কে জানতে চান" : "Ask About This Service"}
-            <ArrowUpRight className="h-4 w-4" />
-          </Link>
-        </Button>
+          </ActionButton>
+          <Button
+            type="button"
+            variant="outline"
+            size="sm"
+            onClick={handleShare}
+            className="w-full rounded-full"
+          >
+            {copied ? (
+              <Check className="h-3.5 w-3.5 text-emerald-600" />
+            ) : (
+              <Share2 className="h-3.5 w-3.5" />
+            )}
+            {isBn ? "লিংক শেয়ার করুন" : "Copy Share Link"}
+          </Button>
+        </div>
       </div>
     </aside>
   );

@@ -4,11 +4,10 @@ import * as React from "react";
 import useEmblaCarousel from "embla-carousel-react";
 import Autoplay from "embla-carousel-autoplay";
 import { ChevronLeft, ChevronRight, Quote } from "lucide-react";
-import { testimonialsData } from "@/modules/marketing/data";
-import { getCopy } from "@/config/translations";
+import { testimonialsData } from "@/data/testimonials";
+import { getCopy } from "@/data/i18n";
 import { useLocale } from "@/providers/locale-provider";
-import { Container } from "@/components/shared/container";
-import { SectionHeader } from "@/components/shared/section-header";
+import { Section, SectionHeader } from "@/components/shared";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 
@@ -21,9 +20,8 @@ export function TestimonialsCarousel() {
   );
 
   return (
-    <section className="bg-background py-20 sm:py-24">
-      <Container className="space-y-10">
-        <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+    <Section containerClassName="space-y-10">
+      <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
           <SectionHeader
             eyebrow={t.eyebrow}
             title={t.title}
@@ -83,9 +81,8 @@ export function TestimonialsCarousel() {
                 </div>
               </div>
             ))}
-          </div>
         </div>
-      </Container>
-    </section>
+      </div>
+    </Section>
   );
 }
