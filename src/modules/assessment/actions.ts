@@ -23,7 +23,7 @@ export async function submitAssessmentAction(
 
   return {
     ok: true,
-    referenceCode: `PP-${numericPin}`,
-    message: `Thank you, ${parsed.data.fullName}. Our Dhaka facilitation desk received your ${parsed.data.targetCountry} roadmap request.`,
+    referenceCode: `HLP-${numericPin}`,
+    message: `Thank you, ${parsed.data.fullName}. The HELPER guidance desk received your ${parsed.data.targetCountry} roadmap request.`,
   };
 }

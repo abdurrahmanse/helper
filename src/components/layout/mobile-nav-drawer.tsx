@@ -28,9 +28,9 @@ export function MobileNavDrawer() {
         </Button>
       </DrawerTrigger>
       <DrawerContent>
-        <DrawerTitle>Navigate ProbashPath</DrawerTitle>
+        <DrawerTitle>Navigate HELPER</DrawerTitle>
         <DrawerDescription>
-          Explore overseas career facilitation from Bangladesh.
+          Your Guide to Global Careers — independent guidance &amp; support.
         </DrawerDescription>
         <nav className="mt-5 flex flex-col gap-2">
           {mainNavItems.map((item) => (

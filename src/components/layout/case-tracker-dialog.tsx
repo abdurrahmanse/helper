@@ -34,12 +34,12 @@ export function CaseTrackerDialog() {
   const handleLookup = (e: React.FormEvent) => {
     e.preventDefault();
     if (code.length < 6) {
-      toast.error("Please enter all 6 digits of your ProbashPath case PIN.");
+      toast.error("Please enter all 6 digits of your HELPER case PIN.");
       return;
     }
     const idx = Number(code[code.length - 1]) % DEMO_STAGES.length;
     setStatusIndex(idx);
-    toast.success(`Case PP-${code} located.`);
+    toast.success(`Case HLP-${code} located.`);
   };
 
   return (
@@ -54,8 +54,8 @@ export function CaseTrackerDialog() {
         <DialogHeader>
           <DialogTitle>Track Facilitation Case</DialogTitle>
           <DialogDescription>
-            Enter your 6-digit ProbashPath reference PIN to view your live
-            documentation &amp; filing milestone (try any 6 digits, e.g. 240891).
+            Enter your 6-digit HELPER reference PIN to view your live
+            documentation &amp; guidance milestone (try any 6 digits, e.g. 240891).
           </DialogDescription>
         </DialogHeader>
 
@@ -82,7 +82,7 @@ export function CaseTrackerDialog() {
           <div className="rounded-xl border border-border bg-secondary/50 p-4 space-y-2">
             <div className="flex items-center justify-between">
               <span className="font-mono text-xs font-semibold text-primary">
-                CASE #PP-{code}
+                CASE #HLP-{code}
               </span>
               <Badge variant="success">
                 <ShieldCheck className="h-3 w-3" /> Active File
