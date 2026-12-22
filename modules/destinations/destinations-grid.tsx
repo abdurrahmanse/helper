@@ -52,12 +52,16 @@ export function DestinationsGrid() {
           />
           <CardHeader className="space-y-1.5 pt-4">
             <div className="flex items-center justify-between">
-              <CardTitle className="text-lg">{item.country}</CardTitle>
+              <CardTitle className="text-lg">
+                {isBn && item.countryBn ? item.countryBn : item.country}
+              </CardTitle>
               <span className="rounded-md border border-border bg-muted px-2 py-0.5 font-mono text-xs font-semibold">
                 {item.flagCode}
               </span>
             </div>
-            <CardDescription>{item.visaProgram}</CardDescription>
+            <CardDescription>
+              {isBn && item.visaProgramBn ? item.visaProgramBn : item.visaProgram}
+            </CardDescription>
           </CardHeader>
           <CardContent className="space-y-3 text-sm">
             <div className="flex items-center justify-between rounded-xl bg-secondary/50 px-3 py-2">

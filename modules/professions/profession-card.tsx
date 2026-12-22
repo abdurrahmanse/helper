@@ -42,8 +42,12 @@ export function ProfessionCard({ item }: { item: ProfessionPathway }) {
         <Badge variant="secondary" className="w-fit capitalize">
           {item.sector}
         </Badge>
-        <CardTitle className="text-base">{item.title}</CardTitle>
-        <CardDescription className="text-xs">{item.summary}</CardDescription>
+        <CardTitle className="text-base">
+          {isBn && item.titleBn ? item.titleBn : item.title}
+        </CardTitle>
+        <CardDescription className="text-xs">
+          {isBn && item.summaryBn ? item.summaryBn : item.summary}
+        </CardDescription>
       </CardHeader>
 
       <CardContent className="space-y-3 text-sm">

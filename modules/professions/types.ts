@@ -8,6 +8,7 @@ export type ProfessionSector =
 export interface ProfessionPathway {
   id: string;
   title: string;
+  titleBn?: string;
   sector: ProfessionSector;
   demandLevel: "Very High" | "High" | "Growing";
   topDestinations: string[];
@@ -15,4 +16,5 @@ export interface ProfessionPathway {
   avgMonthlySalaryUSD: number;
   typicalTimelineMonths: number;
   summary: string;
+  summaryBn?: string;
 }
