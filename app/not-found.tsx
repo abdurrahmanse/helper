@@ -1,6 +1,6 @@
 import Link from "next/link";
-import { Button } from "@/src/components/ui/button";
-import { Container } from "@/src/components/shared/container";
+import { Button } from "@/components/ui/button";
+import { Container } from "@/components/shared/container";
 
 export default function NotFound() {
   return (

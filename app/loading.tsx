@@ -1,13 +1,22 @@
-import { Container } from "@/src/components/shared/container";
+import { Container } from "@/components/shared/container";
+import {
+  BentoSkeleton,
+  FaqSkeleton,
+  HeroSkeleton,
+  ProcessSkeleton,
+  VideoGridSkeleton,
+} from "@/components/skeletons";
 
-export default function Loading() {
+export default function HomeLoading() {
   return (
-    <Container className="py-24">
-      <div className="mx-auto max-w-xl space-y-4">
-        <div className="h-6 w-40 animate-pulse rounded-lg bg-muted" />
-        <div className="h-10 w-full animate-pulse rounded-xl bg-muted" />
-        <div className="h-4 w-3/4 animate-pulse rounded-lg bg-muted" />
-      </div>
-    </Container>
+    <>
+      <HeroSkeleton />
+      <Container className="py-16">
+        <VideoGridSkeleton count={4} />
+      </Container>
+      <BentoSkeleton />
+      <ProcessSkeleton />
+      <FaqSkeleton />
+    </>
   );
 }

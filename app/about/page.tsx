@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
-import { PageBanner } from "@/src/components/shared/page-banner";
-import { AboutUsSection } from "@/src/modules/marketing/components/about-us-section";
-import { TestimonialsCarousel } from "@/src/modules/marketing/components/testimonials-carousel";
-import { FaqSection } from "@/src/modules/marketing/components/faq-section";
+import { PageBanner } from "@/components/shared/page-banner";
+import {
+  AboutUsSection,
+  TestimonialsCarousel,
+  FaqSection,
+} from "@/modules/marketing";
 
 export const metadata: Metadata = {
   title: "About HELPER",
@@ -15,11 +17,15 @@ export default function AboutPage() {
     <>
       <PageBanner
         eyebrow="About HELPER"
+        eyebrowBn="HELPER পরিচিতি"
         title="Independent Global Career Guidance"
+        titleBn="স্বাধীন গ্লোবাল ক্যারিয়ার গাইডেন্স"
         description="A transparent profile highlighting my work helping doctors, nurses, engineers, and skilled professionals prepare for international opportunities."
-        imageSrc="/images/engineering-tech.jpg"
-        imageAlt="HELPER career guidance profile"
-        imageBadge="Zero Middlemen"
+        descriptionBn="ডাক্তার, নার্স, ইঞ্জিনিয়ার ও দক্ষ পেশাজীবীদের আন্তর্জাতিক ক্যারিয়ারের প্রস্তুতিতে সহায়তা করার একটি স্বচ্ছ প্রোফাইল।"
+        imageSrc="/images/abdurrahman.jpg"
+        imageAlt="Abdur Rahman — Founder of HELPER"
+        imageBadge="Founder & Mentor"
+        imageBadgeBn="ফাউন্ডার ও মেন্টর"
       />
       <AboutUsSection />
       <TestimonialsCarousel />

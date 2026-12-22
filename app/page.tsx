@@ -1,23 +1,84 @@
-import { HeroSection } from "@/src/modules/marketing/components/hero-section";
-import { ServicesSection } from "@/src/modules/marketing/components/services-section";
-import { HowItWorksSection } from "@/src/modules/marketing/components/how-it-works-section";
-import { CountryGuidesSection } from "@/src/modules/marketing/components/country-guides-section";
-import { AboutUsSection } from "@/src/modules/marketing/components/about-us-section";
-import { TestimonialsCarousel } from "@/src/modules/marketing/components/testimonials-carousel";
-import { FaqSection } from "@/src/modules/marketing/components/faq-section";
-import { ContactSection } from "@/src/modules/marketing/components/contact-section";
+import { Suspense } from "react";
+import {
+  HeroSection,
+  BeforeAfterCvShowcase,
+  ServicesSection,
+  OfficialPortalsStrip,
+  HowItWorksSection,
+  CountryGuidesSection,
+  AboutUsSection,
+  TestimonialsCarousel,
+  FaqSection,
+  ContactSection,
+} from "@/modules/marketing";
+import { VideoShowcaseSection } from "@/modules/media";
+import { CorridorMarquee } from "@/components/motion/corridor-marquee";
+import {
+  BentoSkeleton,
+  ContactSkeleton,
+  FaqSkeleton,
+  HeroSkeleton,
+  PortalsSkeleton,
+  ProcessSkeleton,
+  TestimonialsSkeleton,
+  VideoGridSkeleton,
+} from "@/components/skeletons";
+import { Container } from "@/components/shared/container";
 
 export default function HomePage() {
   return (
     <>
-      <HeroSection />
-      <ServicesSection />
-      <HowItWorksSection />
-      <CountryGuidesSection />
-      <AboutUsSection />
-      <TestimonialsCarousel />
-      <FaqSection />
-      <ContactSection />
+      <Suspense fallback={<HeroSkeleton />}>
+        <HeroSection />
+      </Suspense>
+
+      <CorridorMarquee />
+
+      <Suspense
+        fallback={
+          <Container className="py-16">
+            <VideoGridSkeleton count={4} />
+          </Container>
+        }
+      >
+        <VideoShowcaseSection />
+      </Suspense>
+
+      <Suspense fallback={<BentoSkeleton />}>
+        <BeforeAfterCvShowcase />
+      </Suspense>
+
+      <Suspense fallback={<BentoSkeleton />}>
+        <ServicesSection />
+      </Suspense>
+
+      <Suspense fallback={<PortalsSkeleton />}>
+        <OfficialPortalsStrip />
+      </Suspense>
+
+      <Suspense fallback={<ProcessSkeleton />}>
+        <HowItWorksSection />
+      </Suspense>
+
+      <Suspense fallback={<BentoSkeleton />}>
+        <CountryGuidesSection />
+      </Suspense>
+
+      <Suspense fallback={<BentoSkeleton />}>
+        <AboutUsSection />
+      </Suspense>
+
+      <Suspense fallback={<TestimonialsSkeleton />}>
+        <TestimonialsCarousel />
+      </Suspense>
+
+      <Suspense fallback={<FaqSkeleton />}>
+        <FaqSection />
+      </Suspense>
+
+      <Suspense fallback={<ContactSkeleton />}>
+        <ContactSection />
+      </Suspense>
     </>
   );
 }

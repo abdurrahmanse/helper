@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
-import { PageBanner } from "@/src/components/shared/page-banner";
-import { Container } from "@/src/components/shared/container";
-import { CvArchitectureStudio } from "@/src/modules/cv-guide/components/cv-architecture-studio";
+import { PageBanner } from "@/components/shared/page-banner";
+import { Container } from "@/components/shared/container";
+import { CvArchitectureStudio } from "@/modules/cv-guide/cv-architecture-studio";
 
 export const metadata: Metadata = {
   title: "CV Studio & ATS Checklist",

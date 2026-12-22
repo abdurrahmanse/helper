@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
-import { PageBanner } from "@/src/components/shared/page-banner";
-import { Container } from "@/src/components/shared/container";
-import { AssessmentForm } from "@/src/modules/assessment/components/assessment-form";
+import { PageBanner } from "@/components/shared/page-banner";
+import { Container } from "@/components/shared/container";
+import { AssessmentForm } from "@/modules/assessment/assessment-form";
 
 export const metadata: Metadata = {
   title: "Free Career Readiness Assessment",

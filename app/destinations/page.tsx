@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
-import { PageBanner } from "@/src/components/shared/page-banner";
-import { Container } from "@/src/components/shared/container";
-import { CorridorSalaryChart } from "@/src/modules/destinations/components/corridor-salary-chart";
-import { DestinationsGrid } from "@/src/modules/destinations/components/destinations-grid";
+import { PageBanner } from "@/components/shared/page-banner";
+import { Container } from "@/components/shared/container";
+import { LazyCorridorSalaryChart, DestinationsGrid } from "@/modules/destinations";
 
 export const metadata: Metadata = {
   title: "Country Guides & Visa Corridors",
@@ -15,14 +14,18 @@ export default function DestinationsPage() {
     <>
       <PageBanner
         eyebrow="Country Guides"
+        eyebrowBn="দেশভিত্তিক গাইড"
         title="Global Destinations, Work Visas & PR Clarity"
+        titleBn="বিশ্বের প্রধান গন্তব্য, ওয়ার্ক ভিসা ও PR গাইড"
         description="Explore official visa streams, language scores, and document attestation rules across leading international corridors."
+        descriptionBn="যুক্তরাজ্য, জার্মানি, ইউএই, সৌদি আরব, কানাডা ও জাপানের অফিশিয়াল ওয়ার্ক ভিসা, ভাষা ও ডকুমেন্ট নিয়ম জানুন।"
         imageSrc="/images/country-uk-europe.jpg"
         imageAlt="Global destination skyline"
         imageBadge="14 Corridors"
+        imageBadgeBn="১৪টি দেশ"
       />
       <Container className="space-y-12 py-16">
-        <CorridorSalaryChart />
+        <LazyCorridorSalaryChart />
         <DestinationsGrid />
       </Container>
     </>

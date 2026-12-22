@@ -1,19 +1,28 @@
 import type { MetadataRoute } from "next";
-import { siteConfig } from "@/src/config/site";
+import { siteConfig } from "@/config/site";
+import { serviceItems } from "@/modules/services";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const routes = [
-    "",
-    "/services",
-    "/professions",
-    "/destinations",
-    "/about",
-    "/contact",
+  const staticRoutes = [
+    { path: "", priority: 1.0 },
+    { path: "/videos", priority: 0.9 },
+    { path: "/services", priority: 0.9 },
+    { path: "/professions", priority: 0.85 },
+    { path: "/destinations", priority: 0.85 },
+    { path: "/about", priority: 0.8 },
+    { path: "/contact", priority: 0.8 },
+    { path: "/cv-guide", priority: 0.75 },
+    { path: "/documents", priority: 0.75 },
   ];
 
-  return routes.map((route) => ({
-    url: `${siteConfig.url}${route}`,
-    changeFrequency: "weekly",
-    priority: route === "" ? 1 : 0.8,
+  const serviceRoutes = serviceItems.map((item) => ({
+    path: `/services/${item.id}`,
+    priority: 0.8,
+  }));
+
+  return [...staticRoutes, ...serviceRoutes].map((route) => ({
+    url: `${siteConfig.url}${route.path}`,
+    changeFrequency: "weekly" as const,
+    priority: route.priority,
   }));
 }

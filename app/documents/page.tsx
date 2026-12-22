@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
-import { PageBanner } from "@/src/components/shared/page-banner";
-import { Container } from "@/src/components/shared/container";
-import { DocumentChecklistTracker } from "@/src/modules/documents/components/document-checklist-tracker";
+import { PageBanner } from "@/components/shared/page-banner";
+import { Container } from "@/components/shared/container";
+import { DocumentChecklistTracker } from "@/modules/documents/document-checklist-tracker";
 
 export const metadata: Metadata = {
   title: "Document Readiness Tracker",

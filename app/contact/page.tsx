@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
-import { PageBanner } from "@/src/components/shared/page-banner";
-import { ContactSection } from "@/src/modules/marketing/components/contact-section";
+import { PageBanner } from "@/components/shared/page-banner";
+import { ContactSection } from "@/modules/marketing";
 
 export const metadata: Metadata = {
   title: "Contact",
@@ -13,11 +13,15 @@ export default function ContactPage() {
     <>
       <PageBanner
         eyebrow="Contact"
+        eyebrowBn="যোগাযোগ"
         title="Connect With the HELPER Desk"
+        titleBn="HELPER গাইডেন্স ডেস্কের সাথে যোগাযোগ করুন"
         description="Have questions about your CV, documentation, or overseas career pathway? Send a message directly."
+        descriptionBn="সিভি, পাসপোর্ট, ডকুমেন্টেশন বা বিদেশি চাকরিতে আবেদন নিয়ে কোনো প্রশ্ন থাকলে সরাসরি বার্তা পাঠান।"
         imageSrc="/images/hero-global-routes.svg"
         imageAlt="Global career routes visual"
-        imageBadge="Dhaka • Worldwide"
+        imageBadge="Worldwide Desk"
+        imageBadgeBn="গ্লোবাল ডেস্ক"
       />
       <ContactSection />
     </>

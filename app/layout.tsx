@@ -1,9 +1,12 @@
 import type { Metadata, Viewport } from "next";
 import { Inter, Plus_Jakarta_Sans, JetBrains_Mono } from "next/font/google";
-import { siteConfig } from "@/src/config/site";
-import { AppProviders } from "@/src/providers/app-providers";
-import { SiteHeader } from "@/src/components/layout/site-header";
-import { SiteFooter } from "@/src/components/layout/site-footer";
+import { siteConfig } from "@/config/site";
+import { AppProviders } from "@/providers/app-providers";
+import { SiteHeader } from "@/components/layout/site-header";
+import { SiteFooter } from "@/components/layout/site-footer";
+import { WhatsAppFloat } from "@/components/layout/whatsapp-float";
+import { BackToTop } from "@/components/layout/back-to-top";
+import { JsonLd } from "@/components/shared/json-ld";
 import "./globals.css";
 
 const inter = Inter({
@@ -31,26 +34,55 @@ export const metadata: Metadata = {
     template: `%s | ${siteConfig.name}`,
   },
   description: siteConfig.description,
+  applicationName: siteConfig.name,
+  authors: [{ name: "Abdur Rahman", url: siteConfig.url }],
+  creator: "Abdur Rahman",
+  category: "Career Guidance",
+  alternates: {
+    canonical: "/",
+  },
   keywords: [
     "HELPER",
     "Global Careers",
-    "Overseas Jobs Bangladesh",
-    "International CV Preparation",
+    "Overseas Jobs Guidance",
+    "International ATS CV",
     "Direct Employer Application",
+    "UK NHS Jobs Guide",
+    "Germany Chancenkarte",
     "Work Visa Guidance",
     "PR Pathways",
     "Doctors Abroad",
     "Nurses Abroad",
   ],
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+    },
+  },
   openGraph: {
     type: "website",
+    locale: "bn_BD",
+    alternateLocale: ["en_US"],
+    url: siteConfig.url,
     siteName: siteConfig.name,
+    title: `${siteConfig.name} — ${siteConfig.tagline}`,
+    description: siteConfig.description,
+  },
+  twitter: {
+    card: "summary_large_image",
     title: `${siteConfig.name} — ${siteConfig.tagline}`,
     description: siteConfig.description,
   },
 };
 
 export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
   themeColor: [
     { media: "(prefers-color-scheme: light)", color: "#ffffff" },
     { media: "(prefers-color-scheme: dark)", color: "#06101f" },
@@ -60,15 +92,26 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
-      lang="en"
+      lang="bn"
       suppressHydrationWarning
       className={`${inter.variable} ${plusJakarta.variable} ${jetbrainsMono.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col bg-background text-foreground">
+        <JsonLd />
+        <a
+          href="#main-content"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-full focus:bg-primary focus:px-4 focus:py-2 focus:text-xs focus:font-semibold focus:text-primary-foreground"
+        >
+          Skip to main content
+        </a>
         <AppProviders>
           <SiteHeader />
-          <main className="flex-1">{children}</main>
+          <main id="main-content" className="flex-1">
+            {children}
+          </main>
           <SiteFooter />
+          <BackToTop />
+          <WhatsAppFloat />
         </AppProviders>
       </body>
     </html>
