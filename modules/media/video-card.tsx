@@ -43,7 +43,7 @@ export function VideoCard({ video }: { video: VideoGuide }) {
             sizes="(max-width: 768px) 100vw, 50vw"
             className="object-cover transition-transform duration-500 group-hover:scale-105"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#07152B]/85 via-[#07152B]/25 to-transparent" />
+          <div className="absolute inset-0 bg-linear-to-t from-[#07152B]/85 via-[#07152B]/25 to-transparent" />
 
           {/* Platform Pill */}
           <span

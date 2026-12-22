@@ -74,7 +74,7 @@ export function ServicesSection() {
                 sizes="(max-width: 1024px) 100vw, 42vw"
                 className="object-cover transition-transform duration-700 group-hover:scale-105"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#07152B] via-[#07152B]/45 to-transparent" />
+              <div className="absolute inset-0 bg-linear-to-t from-[#07152B] via-[#07152B]/45 to-transparent" />
               <div className="relative space-y-2.5 text-white">
                 <span className="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-blue-100 backdrop-blur-md">
                   <FileText className="h-3.5 w-3.5" />
