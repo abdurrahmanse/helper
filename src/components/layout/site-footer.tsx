@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { MapPin, Mail, Phone, Clock } from "lucide-react";
+import { MapPin, Mail, Phone, Clock, ShieldAlert } from "lucide-react";
 import { siteConfig } from "@/src/config/site";
 import { footerColumns } from "@/src/config/navigation";
 import { BrandLogo } from "@/src/components/shared/brand-logo";
@@ -8,11 +8,14 @@ import { Separator } from "@/src/components/ui/separator";
 
 export function SiteFooter() {
   return (
-    <footer className="border-t border-border bg-card/60">
+    <footer className="border-t border-border bg-primary/[0.03] dark:bg-card/60">
       <Container className="py-14">
         <div className="grid gap-10 lg:grid-cols-12">
           <div className="lg:col-span-5 space-y-4">
             <BrandLogo />
+            <p className="text-sm font-medium text-primary">
+              {siteConfig.tagline}
+            </p>
             <p className="max-w-md text-sm text-muted-foreground leading-relaxed">
               {siteConfig.description}
             </p>
@@ -59,16 +62,19 @@ export function SiteFooter() {
           </div>
         </div>
 
+        <div className="mt-10 flex items-start gap-3 rounded-xl border border-border bg-card p-4 text-xs text-muted-foreground">
+          <ShieldAlert className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
+          <p className="leading-relaxed">{siteConfig.disclaimer}</p>
+        </div>
+
         <Separator className="my-8" />
 
         <div className="flex flex-col gap-3 text-xs text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
           <p>
-            © 2026 {siteConfig.name}. Built for transparent
-            overseas career facilitation in Bangladesh.
+            © 2026 {siteConfig.name} — {siteConfig.tagline} All rights reserved.
           </p>
           <p>
-            Independent documentation &amp; career facilitation desk — not an
-            embassy or government body.
+            Independent guidance &amp; application support • Zero middlemen.
           </p>
         </div>
       </Container>

@@ -13,11 +13,11 @@ export function BrandLogo({ className }: { className?: string }) {
         <Compass className="h-5 w-5" />
       </span>
       <span className="flex flex-col leading-none">
-        <span className="font-display text-base font-bold tracking-tight text-foreground">
+        <span className="font-display text-base font-extrabold tracking-wide text-foreground">
           {siteConfig.name}
         </span>
-        <span className="text-[10px] font-medium uppercase tracking-widest text-muted-foreground">
-          Bangladesh → Global
+        <span className="text-[10px] font-medium tracking-wider text-muted-foreground">
+          Global Career Guide
         </span>
       </span>
     </Link>

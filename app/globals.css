@@ -3,57 +3,57 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 :root {
-  --background: #faf9f6;
-  --foreground: #0f172a;
+  --background: #ffffff;
+  --foreground: #0b1f3a;
   --card: #ffffff;
-  --card-foreground: #0f172a;
+  --card-foreground: #0b1f3a;
   --popover: #ffffff;
-  --popover-foreground: #0f172a;
-  --primary: #0b4f3f;
-  --primary-foreground: #f8faf9;
-  --secondary: #eef3f1;
-  --secondary-foreground: #0b4f3f;
-  --muted: #f1efe9;
-  --muted-foreground: #52606d;
-  --accent: #c26d1f;
-  --accent-foreground: #fffaf5;
+  --popover-foreground: #0b1f3a;
+  --primary: #0f2c59;
+  --primary-foreground: #ffffff;
+  --secondary: #eff4fb;
+  --secondary-foreground: #0f2c59;
+  --muted: #f5f7fb;
+  --muted-foreground: #4b5d75;
+  --accent: #1d4ed8;
+  --accent-foreground: #ffffff;
   --destructive: #b42318;
   --destructive-foreground: #fef3f2;
-  --border: #e3e1da;
-  --input: #d6d3c9;
-  --ring: #0b4f3f;
+  --border: #dfe7f2;
+  --input: #cbd7e8;
+  --ring: #0f2c59;
   --radius: 0.75rem;
-  --chart-1: #0b4f3f;
-  --chart-2: #c26d1f;
-  --chart-3: #1d7a64;
-  --chart-4: #3b82f6;
-  --chart-5: #64748b;
+  --chart-1: #0f2c59;
+  --chart-2: #1d4ed8;
+  --chart-3: #3b82f6;
+  --chart-4: #64748b;
+  --chart-5: #94a3b8;
 }
 
 .dark {
-  --background: #08100e;
-  --foreground: #f0f4f2;
-  --card: #0f1c19;
-  --card-foreground: #f0f4f2;
-  --popover: #0f1c19;
-  --popover-foreground: #f0f4f2;
-  --primary: #2bb693;
-  --primary-foreground: #051612;
-  --secondary: #152823;
-  --secondary-foreground: #cde7e0;
-  --muted: #13231f;
-  --muted-foreground: #96aba5;
-  --accent: #e08e3c;
-  --accent-foreground: #1a0f04;
+  --background: #06101f;
+  --foreground: #f1f5fb;
+  --card: #0c1b33;
+  --card-foreground: #f1f5fb;
+  --popover: #0c1b33;
+  --popover-foreground: #f1f5fb;
+  --primary: #3b82f6;
+  --primary-foreground: #051124;
+  --secondary: #122645;
+  --secondary-foreground: #dbeafe;
+  --muted: #10203a;
+  --muted-foreground: #9cb0cc;
+  --accent: #60a5fa;
+  --accent-foreground: #06101f;
   --destructive: #ef4444;
   --destructive-foreground: #fef2f2;
-  --border: #1e352f;
-  --input: #234039;
-  --ring: #2bb693;
-  --chart-1: #2bb693;
-  --chart-2: #e08e3c;
-  --chart-3: #4fd1b2;
-  --chart-4: #60a5fa;
+  --border: #1b3154;
+  --input: #233e68;
+  --ring: #60a5fa;
+  --chart-1: #3b82f6;
+  --chart-2: #60a5fa;
+  --chart-3: #93c5fd;
+  --chart-4: #64748b;
   --chart-5: #94a3b8;
 }
 
@@ -112,15 +112,15 @@
 
 .bg-grid-pattern {
   background-image:
-    linear-gradient(to right, color-mix(in srgb, var(--border) 55%, transparent) 1px, transparent 1px),
-    linear-gradient(to bottom, color-mix(in srgb, var(--border) 55%, transparent) 1px, transparent 1px);
+    linear-gradient(to right, color-mix(in srgb, var(--border) 60%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in srgb, var(--border) 60%, transparent) 1px, transparent 1px);
   background-size: 40px 40px;
 }
 
 .bg-radial-glow {
   background: radial-gradient(
-    ellipse 60% 50% at 50% 0%,
-    color-mix(in srgb, var(--primary) 16%, transparent),
-    transparent 70%
+    ellipse 65% 50% at 50% 0%,
+    color-mix(in srgb, var(--primary) 12%, transparent),
+    transparent 72%
   );
 }
