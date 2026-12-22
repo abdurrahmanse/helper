@@ -22,32 +22,35 @@ export function HowItWorksSection() {
         align="center"
       />
 
-      <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
-        {t.steps.map((s, idx) => {
-          const Icon = stepIcons[idx % stepIcons.length];
-          return (
-            <FadeIn key={s.num} delay={idx * 0.06}>
-              <div className="flex h-full flex-col justify-between rounded-2xl border border-border bg-card p-6 shadow-xs transition-all hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-md">
-                <div className="flex items-center justify-between">
-                  <IconBox variant="secondary" size="md">
-                    <Icon className="h-5 w-5" />
-                  </IconBox>
-                  <span className="font-mono text-xs font-bold text-muted-foreground">
-                    {s.num}
-                  </span>
+      <div className="relative">
+        <div className="pointer-events-none absolute left-10 right-10 top-11 hidden border-t border-dashed border-primary/25 lg:block" />
+        <div className="relative grid gap-4 md:grid-cols-2 lg:grid-cols-4">
+          {t.steps.map((s, idx) => {
+            const Icon = stepIcons[idx % stepIcons.length];
+            return (
+              <FadeIn key={s.num} delay={idx * 0.06}>
+                <div className="flex h-full flex-col justify-between rounded-2xl border border-border bg-card p-6 shadow-xs transition-all duration-300 hover:-translate-y-1 hover:border-primary/40 hover:shadow-lg">
+                  <div className="flex items-center justify-between">
+                    <IconBox variant="secondary" size="md">
+                      <Icon className="h-5 w-5" />
+                    </IconBox>
+                    <span className="font-mono text-xs font-bold text-muted-foreground">
+                      {s.num}
+                    </span>
+                  </div>
+                  <div className="mt-6 space-y-1.5">
+                    <h3 className="font-display text-base font-bold text-foreground">
+                      {s.title}
+                    </h3>
+                    <p className="text-xs leading-relaxed text-muted-foreground">
+                      {s.caption}
+                    </p>
+                  </div>
                 </div>
-                <div className="mt-6 space-y-1.5">
-                  <h3 className="font-display text-base font-bold text-foreground">
-                    {s.title}
-                  </h3>
-                  <p className="text-xs leading-relaxed text-muted-foreground">
-                    {s.caption}
-                  </p>
-                </div>
-              </div>
-            </FadeIn>
-          );
-        })}
+              </FadeIn>
+            );
+          })}
+        </div>
       </div>
 
       <FadeIn delay={0.12}>

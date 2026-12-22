@@ -6,6 +6,7 @@ import {
   finderRegions,
   finderRoles,
   pathwaySnapshots,
+  roleFocusBadges,
   type FinderRegion,
   type FinderRole,
 } from "@/data/pathways-finder";
@@ -25,6 +26,7 @@ export function QuickPathwayFinder() {
   const [region, setRegion] = React.useState<FinderRegion>("uk");
 
   const snapshot = pathwaySnapshots[region];
+  const roleFocus = roleFocusBadges[role][locale];
   const roleOptions = React.useMemo(
     () => finderRoles.map((r) => ({ value: r.value, label: isBn ? r.bn : r.en })),
     [isBn]
@@ -81,6 +83,10 @@ export function QuickPathwayFinder() {
                   {snapshot.visa[locale]}
                 </p>
               </div>
+            </div>
+
+            <div className="rounded-xl border border-primary/15 bg-card/85 px-3 py-2 text-[11px] font-semibold text-primary">
+              {roleFocus}
             </div>
 
             <div className="space-y-2 text-xs text-muted-foreground">

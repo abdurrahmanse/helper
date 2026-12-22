@@ -81,7 +81,8 @@ export function ServicesSection() {
                   {t.signatureDesc}
                 </p>
                 <span className="inline-flex items-center gap-1 pt-1 text-xs font-semibold text-blue-200">
-                  {t.signatureCta} <ArrowUpRight className="h-3.5 w-3.5" />
+                  {t.signatureCta}{" "}
+                  <ArrowUpRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                 </span>
               </div>
             </Link>

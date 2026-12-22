@@ -3,7 +3,7 @@
 import * as React from "react";
 import useEmblaCarousel from "embla-carousel-react";
 import Autoplay from "embla-carousel-autoplay";
-import { ChevronLeft, ChevronRight, Quote } from "lucide-react";
+import { BadgeCheck, ChevronLeft, ChevronRight, Quote, Star } from "lucide-react";
 import { testimonialsData } from "@/data/testimonials";
 import { getCopy } from "@/data/i18n";
 import { useLocale } from "@/providers/locale-provider";
@@ -56,9 +56,19 @@ export function TestimonialsCarousel() {
                 key={item.id}
                 className="min-w-0 shrink-0 grow-0 basis-full pl-5 md:basis-1/2 lg:basis-1/3"
               >
-                <div className="flex h-full flex-col justify-between gap-6 rounded-3xl border border-border bg-muted/40 p-7 transition-colors hover:border-primary/30 hover:bg-card">
+                <div className="flex h-full flex-col justify-between gap-6 rounded-3xl border border-border bg-muted/40 p-7 transition-all duration-300 hover:-translate-y-0.5 hover:border-primary/35 hover:bg-card hover:shadow-md">
                   <div className="space-y-4">
-                    <Quote className="h-7 w-7 text-accent/50" />
+                    <div className="flex items-center justify-between">
+                      <Quote className="h-6 w-6 text-accent/50" />
+                      <div className="flex items-center gap-0.5 text-amber-500">
+                        {Array.from({ length: 5 }).map((_, i) => (
+                          <Star
+                            key={i}
+                            className="h-3.5 w-3.5 fill-current"
+                          />
+                        ))}
+                      </div>
+                    </div>
                     <p className="text-sm leading-relaxed text-foreground/90">
                       &ldquo;{locale === "bn" ? item.quoteBn : item.quote}&rdquo;
                     </p>
@@ -70,8 +80,9 @@ export function TestimonialsCarousel() {
                       </AvatarFallback>
                     </Avatar>
                     <div>
-                      <p className="text-sm font-bold text-foreground">
+                      <p className="inline-flex items-center gap-1.5 text-sm font-bold text-foreground">
                         {locale === "bn" ? item.nameBn : item.name}
+                        <BadgeCheck className="h-3.5 w-3.5 text-accent" />
                       </p>
                       <p className="text-xs text-muted-foreground">
                         {locale === "bn" ? item.roleBn : item.role}

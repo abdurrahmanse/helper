@@ -25,6 +25,29 @@ export const finderRegions: { value: FinderRegion; bn: string; en: string }[] = 
   { value: "japan", bn: "জাপান (Japan)", en: "Japan" },
 ];
 
+export const roleFocusBadges: Record<FinderRole, { bn: string; en: string }> = {
+  doctor: {
+    bn: "ক্লিনিক্যাল সিভি • BMDC / GMC / DHA লাইসেন্স",
+    en: "Clinical CV • BMDC / GMC / DHA Licensing",
+  },
+  nurse: {
+    bn: "নার্সিং পোর্টফোলিও • BNMC / NMC / DataFlow",
+    en: "Nursing Portfolio • BNMC / NMC / DataFlow",
+  },
+  engineer: {
+    bn: "প্রজেক্ট সিভি • ZAB / IEB / SCE স্বীকৃতি",
+    en: "Project CV • ZAB / IEB / SCE Recognition",
+  },
+  it: {
+    bn: "টেক রেজুমে • সরাসরি গ্লোবাল কোম্পানি স্পনসরশিপ",
+    en: "Tech Resume • Direct Global Employer Sponsorship",
+  },
+  trades: {
+    bn: "স্কিল সার্টিফিকেট • SSW / ট্রেড টেস্ট প্রস্তুতি",
+    en: "Skill Certificates • SSW / Trade Test Prep",
+  },
+};
+
 export const pathwaySnapshots: Record<FinderRegion, PathwaySnapshot> = {
   uk: {
     visa: { bn: "Health & Care / Skilled Worker ভিসা", en: "Health & Care / Skilled Worker Visa" },
