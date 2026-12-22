@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" fill="none">
+  <rect width="640" height="400" rx="24" fill="#F8FAFC"/>
+  <g stroke="#CBD7E8" stroke-opacity="0.55">
+    <path d="M0 64H640M0 128H640M0 192H640M0 256H640M0 320H640"/>
+    <path d="M80 0V400M160 0V400M240 0V400M320 0V400M400 0V400M480 0V400M560 0V400"/>
+  </g>
+
+  <!-- Blueprint Window -->
+  <g transform="translate(48,46)">
+    <rect width="340" height="224" rx="18" fill="#0F2C59"/>
+    <circle cx="26" cy="24" r="5" fill="#60A5FA"/>
+    <circle cx="44" cy="24" r="5" fill="#93C5FD"/>
+    <circle cx="62" cy="24" r="5" fill="#DBEAFE"/>
+    <rect x="24" y="52" width="128" height="12" rx="6" fill="#3B82F6"/>
+    <rect x="24" y="76" width="240" height="8" rx="4" fill="#FFFFFF" fill-opacity="0.8"/>
+    <rect x="24" y="96" width="196" height="8" rx="4" fill="#93C5FD" fill-opacity="0.6"/>
+    <rect x="24" y="128" width="136" height="68" rx="12" fill="#FFFFFF" fill-opacity="0.1" stroke="#93C5FD" stroke-opacity="0.3"/>
+    <text x="40" y="156" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="12" font-weight="700">EU Blue Card</text>
+    <text x="40" y="176" fill="#BFDBFE" font-family="system-ui, sans-serif" font-size="10">ZAB • Chancenkarte</text>
+    <rect x="176" y="128" width="140" height="68" rx="12" fill="#FFFFFF" fill-opacity="0.1" stroke="#93C5FD" stroke-opacity="0.3"/>
+    <text x="192" y="156" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="12" font-weight="700">STEM &amp; IT</text>
+    <text x="192" y="176" fill="#BFDBFE" font-family="system-ui, sans-serif" font-size="10">UK • Canada • Japan</text>
+  </g>
+
+  <!-- Floating Portfolio Card -->
+  <g transform="translate(330,214)">
+    <rect width="262" height="138" rx="18" fill="#FFFFFF" stroke="#CBD7E8" stroke-width="1.5"/>
+    <text x="20" y="34" fill="#1D4ED8" font-family="system-ui, sans-serif" font-size="10" font-weight="700" letter-spacing="1.2">ENGINEERING &amp; TECH</text>
+    <text x="20" y="58" fill="#0B1F3A" font-family="system-ui, sans-serif" font-size="15" font-weight="700">Global Portfolio &amp; CV</text>
+    <text x="20" y="79" fill="#4B5D75" font-family="system-ui, sans-serif" font-size="11">Civil • Mechanical • Software</text>
+    <rect x="20" y="98" width="222" height="22" rx="11" fill="#EFF4FB"/>
+    <text x="34" y="113" fill="#0F2C59" font-family="system-ui, sans-serif" font-size="10" font-weight="700">IEB / SCE / WES Degree Equivalency</text>
+  </g>
+</svg>

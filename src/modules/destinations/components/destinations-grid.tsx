@@ -8,7 +8,17 @@ import {
   CardTitle,
 } from "@/src/components/ui/card";
 import { Badge } from "@/src/components/ui/badge";
+import { VisualFrame } from "@/src/components/shared/visual-frame";
 import { formatCurrencyUSD } from "@/src/lib/formatters";
+
+const corridorImages: Record<string, string> = {
+  uk: "/images/country-uk-europe.jpg",
+  germany: "/images/visual-europe-uk.svg",
+  uae: "/images/country-gulf-canada.jpg",
+  saudi: "/images/visual-gulf-canada.svg",
+  canada: "/images/country-gulf-canada.jpg",
+  japan: "/images/visual-engineering-tech.svg",
+};
 
 export function DestinationsGrid() {
   return (
@@ -16,27 +26,33 @@ export function DestinationsGrid() {
       {destinationCorridors.map((item) => (
         <Card
           key={item.id}
-          className="flex flex-col transition-all duration-200 hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-md"
+          className="flex flex-col overflow-hidden transition-all duration-200 hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-md"
         >
-          <CardHeader className="space-y-2">
+          <VisualFrame
+            src={corridorImages[item.id] ?? "/images/visual-europe-uk.svg"}
+            alt={`${item.country} career corridor`}
+            badge={item.region}
+            aspect="video"
+            className="rounded-none border-0 shadow-none"
+          />
+          <CardHeader className="space-y-1.5 pt-4">
             <div className="flex items-center justify-between">
-              <Badge variant="secondary">{item.region}</Badge>
+              <CardTitle className="text-lg">{item.country}</CardTitle>
               <span className="rounded-md border border-border bg-muted px-2 py-0.5 font-mono text-xs font-semibold">
                 {item.flagCode}
               </span>
             </div>
-            <CardTitle className="text-xl">{item.country}</CardTitle>
             <CardDescription>{item.visaProgram}</CardDescription>
           </CardHeader>
-          <CardContent className="space-y-4 text-sm">
-            <div className="flex items-center justify-between rounded-xl bg-secondary/50 px-3.5 py-2.5">
+          <CardContent className="space-y-3 text-sm">
+            <div className="flex items-center justify-between rounded-xl bg-secondary/50 px-3 py-2">
               <span className="text-xs text-muted-foreground">Avg. Monthly</span>
               <span className="font-mono font-semibold text-primary">
                 {formatCurrencyUSD(item.avgMonthlySalaryUSD)}
               </span>
             </div>
 
-            <div className="space-y-2 text-xs text-muted-foreground">
+            <div className="space-y-1.5 text-xs text-muted-foreground">
               <p className="flex items-start gap-2">
                 <Timer className="mt-0.5 h-3.5 w-3.5 shrink-0 text-primary" />
                 <span>Est. Processing: ~{item.processingWeeks} weeks</span>
@@ -53,7 +69,7 @@ export function DestinationsGrid() {
 
             <div className="flex flex-wrap gap-1.5 pt-1">
               {item.topRoles.map((role) => (
-                <Badge key={role} variant="outline" className="font-normal">
+                <Badge key={role} variant="outline" className="font-normal text-[11px]">
                   {role}
                 </Badge>
               ))}
