@@ -10,14 +10,3 @@ export interface ServiceItem {
   audience: string;
   steps: string[];
 }
-
-export interface ServicePackage {
-  id: string;
-  name: string;
-  badge: string;
-  description: string;
-  priceBDT: number;
-  priceUSD: number;
-  popular?: boolean;
-  features: string[];
-}

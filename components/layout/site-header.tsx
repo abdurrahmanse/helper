@@ -3,35 +3,18 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { motion } from "framer-motion";
-import {
-  ArrowUpRight,
-  Briefcase,
-  Globe2,
-  Home,
-  Mail,
-  PlaySquare,
-  Stethoscope,
-  UserCheck,
-} from "lucide-react";
-import { mainNavItems, type NavIconName } from "@/config/navigation";
+import { ArrowUpRight, Mail } from "lucide-react";
+import { mainNavItems } from "@/config/navigation";
 import { cn } from "@/lib/utils";
 import { BrandLogo } from "@/components/shared/brand-logo";
 import { Container } from "@/components/shared/container";
 import { Button } from "@/components/ui/button";
+import { NavIcon } from "@/components/layout/nav-icon";
 import { ThemeToggle } from "@/components/layout/theme-toggle";
 import { LocaleToggle } from "@/components/layout/locale-toggle";
 import { MobileNavDrawer } from "@/components/layout/mobile-nav-drawer";
 import { ScrollProgress } from "@/components/motion/scroll-progress";
 import { useLocale } from "@/providers/locale-provider";
-
-const navIcons: Record<NavIconName, React.ComponentType<{ className?: string }>> = {
-  home: Home,
-  videos: PlaySquare,
-  services: Briefcase,
-  professions: Stethoscope,
-  destinations: Globe2,
-  about: UserCheck,
-};
 
 export function SiteHeader() {
   const pathname = usePathname();
@@ -49,11 +32,11 @@ export function SiteHeader() {
             aria-label="Primary"
           >
             {mainNavItems.map((item) => {
-              const Icon = navIcons[item.icon];
               const active =
                 item.href === "/"
                   ? pathname === "/"
-                  : pathname === item.href || pathname.startsWith(`${item.href}/`);
+                  : pathname === item.href ||
+                    pathname.startsWith(`${item.href}/`);
               return (
                 <Link
                   key={item.href}
@@ -68,12 +51,16 @@ export function SiteHeader() {
                   {active && (
                     <motion.span
                       layoutId="active-nav-pill"
-                      transition={{ type: "spring", stiffness: 380, damping: 32 }}
+                      transition={{
+                        type: "spring",
+                        stiffness: 380,
+                        damping: 32,
+                      }}
                       className="absolute inset-0 z-0 rounded-full bg-primary shadow-xs"
                     />
                   )}
                   <span className="relative z-10 inline-flex items-center gap-1.5">
-                    <Icon className="h-3.5 w-3.5" />
+                    <NavIcon name={item.icon} />
                     {locale === "bn" ? item.labelBn : item.label}
                   </span>
                 </Link>
@@ -84,7 +71,11 @@ export function SiteHeader() {
           <div className="flex items-center gap-2">
             <LocaleToggle />
             <ThemeToggle />
-            <Button asChild size="sm" className="hidden sm:inline-flex rounded-full px-4">
+            <Button
+              asChild
+              size="sm"
+              className="hidden sm:inline-flex rounded-full px-4"
+            >
               <Link href="/contact">
                 <Mail className="h-3.5 w-3.5" />
                 {locale === "bn" ? "যোগাযোগ" : "Contact"}

@@ -1,4 +1,4 @@
-import type { ServiceItem, ServicePackage } from "@/modules/services/types";
+import type { ServiceItem } from "@/modules/services/types";
 
 export const serviceItems: ServiceItem[] = [
   {
@@ -128,5 +128,3 @@ export const serviceItems: ServiceItem[] = [
 export function getServiceById(id: string): ServiceItem | undefined {
   return serviceItems.find((item) => item.id === id);
 }
-
-export const servicePackages: ServicePackage[] = [];

@@ -5,9 +5,8 @@ import { useProfessionsQuery } from "@/modules/professions/hooks";
 import type { ProfessionSector } from "@/modules/professions/types";
 import { ProfessionCard } from "@/modules/professions/profession-card";
 import { CardGridSkeleton } from "@/components/skeletons";
-import { QueryBoundary } from "@/components/shared/query-boundary";
+import { FilterPills, QueryBoundary } from "@/components/shared";
 import { useLocale } from "@/providers/locale-provider";
-import { Button } from "@/components/ui/button";
 
 const sectors: { value: "all" | ProfessionSector; label: string; labelBn: string }[] = [
   { value: "all", label: "All Professions", labelBn: "সব পেশা" },
@@ -21,22 +20,25 @@ const sectors: { value: "all" | ProfessionSector; label: string; labelBn: string
 export function ProfessionsExplorer() {
   const [sector, setSector] = React.useState<"all" | ProfessionSector>("all");
   const { locale } = useLocale();
-  const { data: items = [], isPending, isError, refetch } = useProfessionsQuery(sector);
+  const {
+    data: items = [],
+    isPending,
+    isError,
+    refetch,
+  } = useProfessionsQuery(sector);
+
+  const options = React.useMemo(
+    () =>
+      sectors.map((s) => ({
+        value: s.value,
+        label: locale === "bn" ? s.labelBn : s.label,
+      })),
+    [locale]
+  );
 
   return (
     <div className="space-y-8">
-      <div className="flex flex-wrap gap-2">
-        {sectors.map((item) => (
-          <Button
-            key={item.value}
-            size="sm"
-            variant={sector === item.value ? "default" : "outline"}
-            onClick={() => setSector(item.value)}
-          >
-            {locale === "bn" ? item.labelBn : item.label}
-          </Button>
-        ))}
-      </div>
+      <FilterPills options={options} value={sector} onChange={setSector} />
 
       <QueryBoundary
         isLoading={isPending}

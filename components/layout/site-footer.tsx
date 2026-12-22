@@ -1,39 +1,16 @@
 "use client";
 
 import Link from "next/link";
-import {
-  Briefcase,
-  ClipboardCheck,
-  FileText,
-  Globe2,
-  Home,
-  Mail,
-  PlaySquare,
-  ShieldAlert,
-  Stethoscope,
-  UserCheck,
-} from "lucide-react";
+import { ClipboardCheck, FileText, Mail, ShieldAlert } from "lucide-react";
 import { SocialLinksBar } from "@/components/shared/social-links-bar";
+import { NavIcon } from "@/components/layout/nav-icon";
 import { siteConfig } from "@/config/site";
-import { mainNavItems, type NavIconName } from "@/config/navigation";
+import { mainNavItems } from "@/config/navigation";
 import { getCopy } from "@/config/translations";
 import { useLocale } from "@/providers/locale-provider";
 import { BrandLogo } from "@/components/shared/brand-logo";
 import { Container } from "@/components/shared/container";
 import { Separator } from "@/components/ui/separator";
-
-const footerIcons: Record<
-  NavIconName | "contact",
-  React.ComponentType<{ className?: string }>
-> = {
-  home: Home,
-  videos: PlaySquare,
-  services: Briefcase,
-  professions: Stethoscope,
-  destinations: Globe2,
-  about: UserCheck,
-  contact: Mail,
-};
 
 export function SiteFooter() {
   const { locale } = useLocale();
@@ -60,19 +37,19 @@ export function SiteFooter() {
                   href: "/contact",
                   icon: "contact" as const,
                 },
-              ].map((item) => {
-                const Icon = footerIcons[item.icon];
-                return (
-                  <Link
-                    key={item.href}
-                    href={item.href}
-                    className="inline-flex items-center gap-1.5 text-xs font-medium text-muted-foreground transition-colors hover:text-primary"
-                  >
-                    <Icon className="h-3.5 w-3.5 text-primary/80" />
-                    {locale === "bn" ? item.labelBn : item.label}
-                  </Link>
-                );
-              })}
+              ].map((item) => (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  className="inline-flex items-center gap-1.5 text-xs font-medium text-muted-foreground transition-colors hover:text-primary"
+                >
+                  <NavIcon
+                    name={item.icon}
+                    className="h-3.5 w-3.5 text-primary/80"
+                  />
+                  {locale === "bn" ? item.labelBn : item.label}
+                </Link>
+              ))}
             </nav>
 
             <SocialLinksBar

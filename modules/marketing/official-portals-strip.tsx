@@ -3,8 +3,7 @@
 import { Building2, ExternalLink, ShieldCheck } from "lucide-react";
 import { getCopy } from "@/config/translations";
 import { useLocale } from "@/providers/locale-provider";
-import { Container } from "@/components/shared/container";
-import { SectionHeader } from "@/components/shared/section-header";
+import { IconBox, Section, SectionHeader } from "@/components/shared";
 import { Badge } from "@/components/ui/badge";
 
 const officialPortals = [
@@ -63,52 +62,50 @@ export function OfficialPortalsStrip() {
   const t = getCopy(locale).portals;
 
   return (
-    <section className="border-y border-border bg-card py-16">
-      <Container className="space-y-8">
-        <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
-          <SectionHeader
-            eyebrow={t.eyebrow}
-            title={t.title}
-            description={t.description}
-          />
-          <span className="inline-flex w-fit items-center gap-1.5 rounded-full bg-secondary px-3 py-1 text-xs font-semibold text-primary">
-            <ShieldCheck className="h-3.5 w-3.5" />
-            {t.badge}
-          </span>
-        </div>
+    <Section tone="card" spacing="md" containerClassName="space-y-8">
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+        <SectionHeader
+          eyebrow={t.eyebrow}
+          title={t.title}
+          description={t.description}
+        />
+        <span className="inline-flex w-fit items-center gap-1.5 rounded-full bg-secondary px-3 py-1 text-xs font-semibold text-primary">
+          <ShieldCheck className="h-3.5 w-3.5" />
+          {t.badge}
+        </span>
+      </div>
 
-        <div className="grid gap-3.5 sm:grid-cols-2 lg:grid-cols-3">
-          {officialPortals.map((portal) => (
-            <a
-              key={portal.name}
-              href={portal.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="group flex items-center justify-between gap-3 rounded-2xl border border-border bg-background p-4 transition-all hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-md"
-            >
-              <div className="flex items-start gap-3">
-                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-secondary text-primary">
-                  <Building2 className="h-4 w-4" />
-                </span>
-                <div className="space-y-1">
-                  <div className="flex flex-wrap items-center gap-2">
-                    <h3 className="text-sm font-bold text-foreground group-hover:text-accent transition-colors">
-                      {portal.name}
-                    </h3>
-                    <Badge variant="outline" className="text-[10px]">
-                      {locale === "bn" ? portal.regionBn : portal.region}
-                    </Badge>
-                  </div>
-                  <p className="text-xs text-muted-foreground">
-                    {locale === "bn" ? portal.roleBn : portal.role}
-                  </p>
+      <div className="grid gap-3.5 sm:grid-cols-2 lg:grid-cols-3">
+        {officialPortals.map((portal) => (
+          <a
+            key={portal.name}
+            href={portal.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="group flex items-center justify-between gap-3 rounded-2xl border border-border bg-background p-4 transition-all hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-md"
+          >
+            <div className="flex items-start gap-3">
+              <IconBox variant="secondary" size="sm">
+                <Building2 className="h-4 w-4" />
+              </IconBox>
+              <div className="space-y-1">
+                <div className="flex flex-wrap items-center gap-2">
+                  <h3 className="text-sm font-bold text-foreground group-hover:text-accent transition-colors">
+                    {portal.name}
+                  </h3>
+                  <Badge variant="outline" className="text-[10px]">
+                    {locale === "bn" ? portal.regionBn : portal.region}
+                  </Badge>
                 </div>
+                <p className="text-xs text-muted-foreground">
+                  {locale === "bn" ? portal.roleBn : portal.role}
+                </p>
               </div>
-              <ExternalLink className="h-4 w-4 shrink-0 text-muted-foreground group-hover:text-primary" />
-            </a>
-          ))}
-        </div>
-      </Container>
-    </section>
+            </div>
+            <ExternalLink className="h-4 w-4 shrink-0 text-muted-foreground group-hover:text-primary" />
+          </a>
+        ))}
+      </div>
+    </Section>
   );
 }
