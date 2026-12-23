@@ -102,7 +102,7 @@ export function PageBanner({
     return (
       <section className="relative overflow-hidden border-b border-border bg-muted/40 py-12 sm:py-16">
         <div className="bg-grid-pattern pointer-events-none absolute inset-0 opacity-25" />
-        <BdFlagBackdrop variant="banner" />
+        <BdFlagBackdrop variant="banner" pattern="nakshi" />
         <div className="relative mx-auto max-w-7xl px-3.5 xs:px-4 sm:px-6 lg:px-8 xl:px-10 2xl:max-w-[1400px]">
           <div className="grid items-center gap-10 lg:grid-cols-12">
             <motion.div
@@ -217,7 +217,7 @@ export function PageBanner({
 
     return (
       <section className="relative overflow-hidden border-b border-border bg-card py-12 sm:py-16">
-        <BdFlagBackdrop variant="banner" />
+        <BdFlagBackdrop variant="banner" pattern="sunburst" />
         <div className="relative mx-auto max-w-7xl px-3.5 xs:px-4 sm:px-6 lg:px-8 xl:px-10 2xl:max-w-[1400px]">
           <div className="grid items-center gap-10 lg:grid-cols-12">
             <motion.div
@@ -305,7 +305,7 @@ export function PageBanner({
     return (
       <section className="relative overflow-hidden border-b border-border bg-muted/40 py-12 sm:py-16">
         <div className="bg-grid-pattern pointer-events-none absolute inset-0 opacity-25" />
-        <BdFlagBackdrop variant="banner" />
+        <BdFlagBackdrop variant="banner" pattern="rivers" />
         <div className="relative mx-auto max-w-7xl px-3.5 xs:px-4 sm:px-6 lg:px-8 xl:px-10 2xl:max-w-[1400px]">
           <div className="grid items-center gap-10 lg:grid-cols-12">
             <motion.div
@@ -379,7 +379,7 @@ export function PageBanner({
   if (variant === "videos") {
     return (
       <section className="relative overflow-hidden border-b border-border bg-card py-12 sm:py-16">
-        <BdFlagBackdrop variant="banner" />
+        <BdFlagBackdrop variant="banner" pattern="horizon" />
         <div className="relative mx-auto max-w-7xl px-3.5 xs:px-4 sm:px-6 lg:px-8 xl:px-10 2xl:max-w-[1400px]">
           <div className="grid items-center gap-10 lg:grid-cols-12">
             <motion.div
@@ -464,7 +464,7 @@ export function PageBanner({
     return (
       <section className="relative overflow-hidden border-b border-border bg-muted/40 py-12 sm:py-16">
         <div className="bg-grid-pattern pointer-events-none absolute inset-0 opacity-25" />
-        <BdFlagBackdrop variant="banner" />
+        <BdFlagBackdrop variant="banner" pattern="sunburst" />
         <div className="relative mx-auto max-w-7xl px-3.5 xs:px-4 sm:px-6 lg:px-8 xl:px-10 2xl:max-w-[1400px]">
           <div className="grid items-center gap-10 lg:grid-cols-12">
             <motion.div
@@ -556,7 +556,7 @@ export function PageBanner({
   return (
     <section className="relative overflow-hidden border-b border-border bg-muted/40 py-10 sm:py-14">
       <div className="bg-grid-pattern pointer-events-none absolute inset-0 opacity-25" />
-      <BdFlagBackdrop variant="banner" />
+      <BdFlagBackdrop variant="banner" pattern="nakshi" />
       <div className="relative mx-auto max-w-7xl px-3.5 xs:px-4 sm:px-6 lg:px-8 xl:px-10 2xl:max-w-[1400px]">
         <div className="rounded-3xl border border-border bg-card p-6 shadow-sm sm:p-8 lg:p-10">
           <div className="grid items-center gap-8 lg:grid-cols-12">

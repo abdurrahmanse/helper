@@ -19,7 +19,7 @@ export function SiteFooter() {
 
   return (
     <footer className="relative overflow-hidden border-t border-border bg-card">
-      <BdFlagBackdrop variant="card" />
+      <BdFlagBackdrop variant="card" pattern="horizon" />
       <Container className="relative z-10 py-10 space-y-6">
         <div className="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
           <div className="space-y-1.5">

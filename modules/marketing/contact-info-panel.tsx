@@ -36,7 +36,7 @@ export function ContactInfoPanel({ locale }: { locale: Locale }) {
 
   return (
     <div className="relative flex flex-col justify-between overflow-hidden border-b border-border bg-secondary/50 p-8 text-foreground sm:p-10 lg:col-span-5 lg:border-b-0 lg:border-r lg:p-12">
-      <BdFlagBackdrop variant="card" />
+      <BdFlagBackdrop variant="card" pattern="sunburst" />
       <div className="relative z-10 space-y-4">
         <div className="flex items-center gap-3">
           <div className="relative h-12 w-12 shrink-0 overflow-hidden rounded-full border-2 border-accent/35">

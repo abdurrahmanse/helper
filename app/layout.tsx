@@ -110,7 +110,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${inter.variable} ${plusJakarta.variable} ${jetbrainsMono.variable} ${hindSiliguri.variable} antialiased`}
     >
       <body className="relative min-h-screen flex flex-col bg-background text-foreground">
-        <BdFlagBackdrop variant="canvas" />
+        <BdFlagBackdrop variant="canvas" pattern="nakshi" />
         <JsonLd />
         <a
           href="#main-content"

@@ -21,7 +21,7 @@ export function PageCtaBanner() {
     <section className="border-t border-border bg-secondary/40 py-12">
       <Container>
         <div className="relative overflow-hidden rounded-3xl border border-border bg-card p-6 shadow-xs sm:p-8">
-          <BdFlagBackdrop variant="card" />
+          <BdFlagBackdrop variant="card" pattern="sunburst" />
 
           <div className="relative z-10 flex flex-col items-start justify-between gap-6 lg:flex-row lg:items-center">
             <div className="space-y-2">

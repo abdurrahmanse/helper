@@ -27,7 +27,7 @@ export function WorldwideGuidanceBanner() {
 
   return (
     <section className="relative overflow-hidden rounded-3xl border border-border bg-card shadow-sm">
-      <BdFlagBackdrop variant="card" />
+      <BdFlagBackdrop variant="card" pattern="rivers" />
       <div className="relative z-10 grid items-center gap-8 p-6 sm:p-8 lg:grid-cols-12 lg:p-10">
         {/* Left: Open-world message + 4 visual step tiles */}
         <div className="space-y-6 lg:col-span-7">

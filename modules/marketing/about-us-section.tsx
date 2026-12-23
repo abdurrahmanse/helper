@@ -33,7 +33,7 @@ export function AboutUsSection() {
   return (
     <Section id="about">
       <div className="relative overflow-hidden rounded-[2rem] border border-border bg-card p-6 shadow-sm sm:p-8 lg:p-10">
-        <BdFlagBackdrop variant="card" />
+        <BdFlagBackdrop variant="card" pattern="nakshi" />
 
         <div className="relative z-10 grid items-center gap-10 lg:grid-cols-12">
           {/* Left: Multi-Image Visual Founder Collage */}
