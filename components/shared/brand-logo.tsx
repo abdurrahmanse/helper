@@ -2,37 +2,33 @@
 
 import Link from "next/link";
 import { siteConfig } from "@/config/site";
-import { BdFlagIcon } from "@/components/shared/bd-flag-backdrop";
-import { useLocale } from "@/providers/locale-provider";
 import { cn } from "@/lib/utils";
 
 export function BrandLogo({ className }: { className?: string }) {
-  const { locale } = useLocale();
-
   return (
     <Link
       href="/"
-      className={cn("inline-flex items-center gap-2.5 group", className)}
+      aria-label={siteConfig.name}
+      className={cn("group inline-flex items-center gap-2.5", className)}
     >
-      {/* Bespoke Bangladesh Flag Crest Emblem */}
-      <span className="relative flex h-9 w-9 items-center justify-center overflow-hidden rounded-xl bg-[#006A4E] shadow-sm ring-1 ring-black/10 transition-transform duration-200 group-hover:scale-105">
-        <span
-          aria-hidden="true"
-          className="absolute h-5 w-5 rounded-full bg-[#F42A41]"
-        />
-        <span className="relative font-display text-base font-black tracking-tight text-white">
-          H
-        </span>
-      </span>
+      {/* Minimal Geometric H + Bangladesh Rising Sun Mark */}
+      <svg
+        width="34"
+        height="34"
+        viewBox="0 0 36 36"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+        aria-hidden="true"
+        className="shrink-0 transition-transform duration-200 group-hover:scale-105"
+      >
+        <rect width="36" height="36" rx="10" fill="#006A4E" />
+        <rect x="9.5" y="9" width="4.2" height="18" rx="2.1" fill="#FFFFFF" />
+        <rect x="22.3" y="9" width="4.2" height="18" rx="2.1" fill="#FFFFFF" />
+        <circle cx="18" cy="18" r="3.4" fill="#F42A41" />
+      </svg>
 
-      <span className="flex flex-col leading-none">
-        <span className="inline-flex items-center gap-1.5 font-display text-base font-extrabold tracking-wide text-foreground">
-          {siteConfig.name}
-          <BdFlagIcon className="h-3 w-4" />
-        </span>
-        <span className="mt-0.5 text-[10px] font-semibold tracking-wider text-muted-foreground">
-          {locale === "bn" ? "বাংলাদেশ থেকে বিশ্বব্যাপী" : "From Bangladesh"}
-        </span>
+      <span className="font-display text-lg font-extrabold tracking-tight text-foreground">
+        {siteConfig.name}
       </span>
     </Link>
   );

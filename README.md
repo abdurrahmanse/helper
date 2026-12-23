@@ -1,34 +1,51 @@
-# HELPER — Your Guide to Global Careers
+# HELPER — Skilled Bangladeshi Manpower & Legal Global Careers
 
-> **Independent Global Career Guidance & Application Support Platform**  
-> Helping doctors, nurses, engineers, IT specialists, and skilled professionals prepare international CVs, organize passports & attestations, apply directly to global employers, and navigate work visas & PR pathways—without unnecessary intermediaries.
-
----
-
-## Transparency Notice
-
-**HELPER** is an independent career guidance platform and educational creator hub (YouTube & Facebook). It is **not** a recruitment agency or government authority and never promises or guarantees job offers, work visas, or permanent residency.
+> **Independent Manpower & Global Career Guidance Platform**  
+> Built by **Abdur Rahman** to help Bangladeshi doctors, nurses, engineers, IT specialists, and skilled workers find overseas jobs, prepare international CVs & legal documents, and apply directly abroad at minimal cost—**without brokers or agencies**—strengthening Bangladesh's economy through safe, ethical remittances.
 
 ---
 
-## Highlights & Features
+## Core Mission & Transparency
 
-- **Bilingual Experience (`বাংলা | EN`)** — Defaults to **Bangla (`bn`)** with an instant segmented `বাংলা | EN` switcher persisted in `localStorage` and powered by a centralized type-safe dictionary (`config/translations.ts`).
-- **Signature Animations & Full Theme Parity**
-  - **Page Slide Transitions** via Next.js `app/template.tsx` + Framer Motion (`PageTransition`).
-  - **Circular View Transition Theme Switch** (`document.startViewTransition`) smoothly expanding Light ↔ Dark mode across the entire website from the theme toggle button.
-  - **100% Light & Dark Mode Parity** across every section, card, and banner.
-- **YouTube & Facebook Creator Video Hub (`/videos`)** — Featured walkthroughs, interactive chapter & takeaway modals, live `youtube-nocookie.com` embed support, and platform filtering.
-- **Interactive Proof-of-Work Components**
-  - **Before vs. After Global ATS CV Showcase** comparing traditional biodata against recruiter-shortlisted international formats.
-  - **Verified Official Direct-Apply Portals** (NHS Jobs & Trac, Make it in Germany, IRCC Express Entry, DHA Sheryan, EURES, SSW Japan).
-  - **Interactive CV Studio (`/cv-guide`)** with drag-and-drop section ordering (`@dnd-kit`) and ATS readiness scoring.
-  - **Document Readiness Tracker (`/documents`)** with persistent Zustand state and confetti milestones.
-- **6-Device Responsive System & Fast Loading**
-  - Tuned across 6 breakpoints (`<480px`, `xs 480px`, `sm 640px`, `md 768px`, `lg 1024px`, `xl 1280px`, `2xl 1536px+`).
-  - Route-level `loading.tsx` skeleton loaders across every page + `next/dynamic` lazy code-splitting for Recharts visualizations.
-- **Backend-Ready Data Layer (Zero UI Changes Required)**
-  - Axios API Client with interceptors, normalized `ApiError`, runtime **Zod** schema validation, **Repository Pattern**, and **TanStack Query v5** (`useQuery` & `useMutation`) hooks.
+- **100% Legal & Low-Cost**: Educating Bangladeshi applicants to follow official government and employer channels at published fees (`0 BDT` broker commission).
+- **Worldwide Open Guidance**: No fixed country limit—step-by-step application and document workflows for **any country worldwide**.
+- **Disclaimer**: **HELPER** is an independent career guidance platform and YouTube/Facebook educational hub. It is **not** a recruitment agency or government authority and never guarantees job offers or visas.
+
+---
+
+## Services & Platform Features
+
+### Guidance Services (`/services` & `/services/[slug]`)
+| Service | Focus |
+| --- | --- |
+| **International ATS CV** | Recruiter-ready ATS PDF/DOCX CVs & LinkedIn profiles for direct overseas applications |
+| **e-Passport, PCC & BMET** | Self-apply legal guidance for Bangladeshi e-Passport, online Police Clearance & BMET clearance |
+| **MOFA & Embassy Attestation** | Exact self-service sequence (Board → Ministry → MOFA → Target Embassy) without broker markups |
+| **Doctors & Nurses Licensing** | BMDC/BNMC Good Standing, DataFlow PSV, OET/IELTS & direct hospital portal guidance |
+| **Job Search & Direct Apply** | Finding genuine foreign vacancies, submitting directly & checking offer-letter authenticity |
+| **Legal Work Visa Readiness** | Embassy visa checklists, BMET smart card & low-cost legal departure preparation |
+
+### Website Pages & Free Interactive Tools
+- **Home (`/`)**: Founder hero, core services showcase, featured videos, worldwide 4-step banner, founder profile teaser, and free interactive tools.
+- **About (`/about`)**: Multi-image founder profile, 4 visual service pillars, 4-step workflow gallery, YouTube/Facebook creator spotlight, and interactive principles.
+- **Services (`/services`)**: Asymmetric visual Bento gallery + **Broker Route vs. Legal Direct Route** comparison.
+- **Professions (`/professions`)**: Editorial portrait gallery for Healthcare, Engineering, IT, Hospitality, and Skilled Trades.
+- **Destinations (`/destinations`)**: Open-worldwide guidance banner, region-filtered destination gallery, and **"Any Country"** selector.
+- **Videos (`/videos`)**: Cinematic YouTube & Facebook walkthrough studio with interactive chapter & takeaway modals.
+- **Contact (`/contact`)**: Direct guidance inquiry form + instant WhatsApp & one-click copy desk.
+- **Free Interactive Tools**:
+  - **International CV Studio (`/cv-guide`)** — Drag-and-drop section ordering (`@dnd-kit`) + live ATS score.
+  - **Legal Document & BMET Tracker (`/documents`)** — Persistent checklist (`Zustand`) with milestone progress.
+  - **Global Readiness Check (`/assessment`)** — Quick personalized roadmap intake form.
+
+---
+
+## Design & Engineering Highlights
+
+- **Bangladesh Flag Heritage Palette**: Solid, gradient-free editorial palette built on Bottle Green (`#006A4E`), Crimson Sun (`#D92638` / `#F42A41`), and Heritage Gold (`#C48B1C`) with full **Light & Dark Mode** parity and circular View Transition theme switching.
+- **Bilingual (`বাংলা | EN`)**: Defaults to **Bangla (`bn`)** with instant switching persisted via Zustand (`useAppPreferencesStore`).
+- **6-Device Responsive & High Performance**: Fluid layouts from `360px` mobile to `2xl` wide monitors, AVIF/WebP image optimization, package import tree-shaking, enterprise security headers, native 120Hz scrolling, and route-level `loading.tsx` skeletons.
+- **Backend-Ready Data Layer**: Centralized `data/` directory, Axios + Zod validated `api-client.ts`, Repository pattern, and **TanStack Query v5** hooks.
 
 ---
 
@@ -36,49 +53,35 @@
 
 | Layer | Technologies |
 | --- | --- |
-| **Framework** | Next.js 16 (App Router, Turbopack, Cache Components, Server Actions), React 19, TypeScript 5 |
-| **Styling & UI** | Tailwind CSS v4, Radix UI Primitives (14 packages), `class-variance-authority`, `clsx`, `tailwind-merge`, `lucide-react` |
-| **Motion & Interactions** | `framer-motion`, `embla-carousel-react`, `embla-carousel-autoplay`, `vaul`, `sonner`, `canvas-confetti`, `@dnd-kit/*`, `input-otp` |
-| **Data Flow & API** | `axios`, `@tanstack/react-query`, `@tanstack/react-query-devtools`, `zod`, `react-hook-form`, `@hookform/resolvers`, `zustand`, `usehooks-ts` |
-| **Data Visualization & Utils** | `recharts`, `date-fns`, `next-themes`, `cmdk` |
+| **Framework** | Next.js `16.5.3` (App Router, Turbopack, Cache Components), React `19.3`, TypeScript `5` |
+| **UI & Styling** | Tailwind CSS `v4`, Radix UI Primitives, `lucide-react`, `framer-motion`, `vaul`, `sonner`, `next-themes` |
+| **State & Data** | `@tanstack/react-query`, `axios`, `zod`, `zustand`, `react-hook-form`, `@hookform/resolvers`, `usehooks-ts` |
+| **Interactive Tools** | `@dnd-kit/core`, `@dnd-kit/sortable`, `canvas-confetti`, `recharts`, `date-fns` |
 
 ---
 
-## Project Architecture (Root-Level Modular Monolith)
-
-Every domain module is self-contained with its own `types.ts`, `schema.ts`, `repository.ts`, `hooks.ts`, `data.ts`, UI components, and public barrel `index.ts`—with zero `src/` wrapper or deep nested subfolders.
+## Architecture (Root-Level Modular Monolith)
 
 ```text
 helper/
-├── app/                      # Next.js App Router routes, metadata, SEO & loading.tsx skeletons
-│   ├── page.tsx              # Home showcase
-│   ├── videos/               # YouTube & Facebook Video Hub
-│   ├── services/             # Services catalog + dynamic /services/[slug] detail pages
-│   ├── professions/          # Sector-filtered career pathways
-│   ├── destinations/         # Country guides & lazy-loaded Recharts salary chart
-│   ├── about/                # Founder profile, mission & FAQ
-│   ├── contact/              # Direct contact desk & WhatsApp handoff
-│   ├── cv-guide/             # Interactive drag-and-drop CV Studio
-│   └── documents/            # Persistent Document Readiness Tracker
-├── components/
-│   ├── ui/                   # 22 granular Shadcn/Radix UI primitives
-│   ├── layout/               # Header, Footer, Mobile Drawer, ThemeToggle, LocaleToggle, WhatsAppFloat, BackToTop
-│   ├── motion/               # PageTransition, FadeIn, StaggerGroup, ScrollProgress, CorridorMarquee
-│   ├── shared/               # BrandLogo, Container, PageBanner, SectionHeader, VisualFrame, SocialLinksBar
-│   └── skeletons/            # Reusable skeleton loader library
-├── config/                   # site.ts, navigation.ts, translations.ts (BN + EN)
-├── lib/                      # api-client.ts (Axios + Zod), query-keys.ts, utils.ts, formatters.ts
-├── providers/                # AppProviders, QueryProvider, ThemeProvider, LocaleProvider
-├── modules/                  # Flat Modular Monolith domain modules
-│   ├── marketing/            # Landing sections, Contact repository, mutation & Server Action
-│   ├── media/                # YouTube/Facebook videos, schema, repository & query hooks
-│   ├── services/             # Services catalog, details view, schema, repository & hooks
-│   ├── professions/          # Profession tracks, schema, repository & hooks
-│   ├── destinations/         # Destination corridors, lazy Recharts chart, repository & hooks
-│   ├── documents/            # Document checklist & Zustand persistent store
-│   ├── cv-guide/             # @dnd-kit CV architecture studio
-│   └── assessment/           # Zod + RHF readiness assessment form & Server Action
-└── public/images/            # Editorial photography, founder portrait & vector visuals
+├── app/                # App Router pages, SEO (icon, OG image, sitemap, manifest) & loading.tsx
+├── data/               # Single source of truth for all bilingual content & domain datasets
+├── modules/            # Flat self-contained domain modules (types, schema, repository, hooks, UI)
+│   ├── marketing/      # Hero, About, Founder sections, Free Tools, Legal vs Broker, Contact
+│   ├── services/       # Services Bento catalog & dynamic /services/[slug] detail views
+│   ├── professions/    # Profession tracks & sector filters
+│   ├── destinations/   # Worldwide open-country guidance & regional gallery
+│   ├── media/          # YouTube & Facebook video studio & detail modals
+│   ├── cv-guide/       # Drag-and-drop ATS CV studio
+│   ├── documents/      # Legal Document & BMET checklist tracker
+│   └── assessment/     # Readiness assessment form
+├── components/         # ui/ (Radix), layout/, motion/, shared/, skeletons/
+├── stores/             # Zustand persisted stores (preferences, CV studio)
+├── hooks/              # Shared React hooks (useMounted, useScrollPast, usehooks-ts)
+├── lib/                # Axios + Zod API client, TanStack query keys, formatters, utils
+├── config/             # site.ts, navigation.ts, translations.ts
+├── providers/          # AppProviders, QueryProvider, ThemeProvider, LocaleProvider
+└── public/images/      # Founder portrait, photography & bespoke vector visuals
 ```
 
 ---
@@ -86,60 +89,35 @@ helper/
 ## Getting Started
 
 ### Prerequisites
-- Node.js `>= 20`
-- npm `>= 10`
+- Node.js `>= 20` & npm `>= 10`
 
-### Installation & Local Development
-
+### Local Development
 ```bash
-# 1. Install dependencies
 npm install
-
-# 2. (Optional) Copy environment template
-cp .env.example .env.local
-
-# 3. Start the development server
+cp .env.example .env.local   # Optional: configure NEXT_PUBLIC_API_URL
 npm run dev
 ```
+Open [http://localhost:3000](http://localhost:3000).
 
-Open [http://localhost:3000](http://localhost:3000) in your browser.
-
-### Available Scripts
-
-| Command | Description |
+### Scripts
+| Command | Purpose |
 | --- | --- |
-| `npm run dev` | Starts Next.js development server (Turbopack) |
-| `npm run build` | Builds the optimized production bundle |
-| `npm run start` | Runs the production server |
-| `npm run lint` | Runs ESLint checks |
-| `npx tsc --noEmit` | Runs strict TypeScript type-checking |
+| `npm run dev` | Start Next.js Turbopack dev server |
+| `npm run build` | Build optimized production bundle |
+| `npm run start` | Run production server |
+| `npm run typecheck` | Run TypeScript (`tsc --noEmit`) |
+| `npm run lint` | Run ESLint |
+| `npm run verify` | Run `typecheck` + `lint` together |
 
 ---
 
-## Plug-and-Play Backend Integration
+## Connecting a Live Backend (Zero UI Changes)
 
-All UI components consume domain **TanStack Query / Mutation hooks** backed by **Repositories** and **Zod schemas**. To connect a live backend (NestJS, Express, Laravel, Django, FastAPI, Go, etc.) without changing any UI code, set one environment variable in `.env.local`:
+Set one environment variable in `.env.local` to switch repositories from local Zod-validated data to your live REST API:
 
 ```env
 NEXT_PUBLIC_API_URL=https://api.yourdomain.com/v1
 ```
-
-Expected REST endpoints when `NEXT_PUBLIC_API_URL` is configured:
-- `GET /services` & `GET /services/:slug`
-- `GET /professions?sector=...`
-- `GET /destinations`
-- `GET /videos?platform=...`
-- `POST /inquiries`
-
-When `NEXT_PUBLIC_API_URL` is empty, all repositories automatically serve Zod-validated local data and Next.js Server Actions.
-
----
-
-## Customization
-
-- **Contact & Social Links**: Update `config/site.ts` (email, WhatsApp number, YouTube & Facebook URLs).
-- **YouTube & Facebook Videos**: Add real video URLs and `youtubeEmbedId` values in `modules/media/data.ts`.
-- **Bilingual Copy (`বাংলা` / `EN`)**: Edit `config/translations.ts`.
 
 ---
 
