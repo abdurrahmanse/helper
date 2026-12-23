@@ -5,10 +5,13 @@ interface BdFlagBackdropProps {
   className?: string;
 }
 
-const variantClasses: Record<NonNullable<BdFlagBackdropProps["variant"]>, string> = {
-  hero: "opacity-[0.065] dark:opacity-[0.14]",
-  banner: "opacity-[0.055] dark:opacity-[0.12]",
-  card: "opacity-[0.05] dark:opacity-[0.11]",
+const variantClasses: Record<
+  NonNullable<BdFlagBackdropProps["variant"]>,
+  string
+> = {
+  hero: "opacity-[0.17] dark:opacity-[0.18]",
+  banner: "opacity-[0.14] dark:opacity-[0.16]",
+  card: "opacity-[0.12] dark:opacity-[0.14]",
 };
 
 export function BdFlagBackdrop({
@@ -26,7 +29,7 @@ export function BdFlagBackdrop({
         className
       )}
     >
-      <rect width="1000" height="600" fill="#006A4E" />
+      <rect width="1000" height="600" fill="#006A4E" fillOpacity="0.85" />
       <circle cx="450" cy="300" r="195" fill="#F42A41" />
     </svg>
   );
@@ -37,7 +40,10 @@ export function BdFlagIcon({ className }: { className?: string }) {
     <svg
       aria-hidden="true"
       viewBox="0 0 20 12"
-      className={cn("inline-block h-3.5 w-5 shrink-0 rounded-[2px] shadow-2xs", className)}
+      className={cn(
+        "inline-block h-3.5 w-5 shrink-0 rounded-[2px] shadow-2xs",
+        className
+      )}
     >
       <rect width="20" height="12" fill="#006A4E" />
       <circle cx="9" cy="6" r="3.8" fill="#F42A41" />
