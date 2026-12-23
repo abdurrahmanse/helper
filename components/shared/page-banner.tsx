@@ -48,7 +48,7 @@ export function PageBanner({
               <Sparkles className="h-3 w-3" />
               {isBn && eyebrowBn ? eyebrowBn : eyebrow}
             </Badge>
-            <h1 className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl lg:text-5xl">
+            <h1 className="text-gradient-royal text-3xl font-bold tracking-tight sm:text-4xl lg:text-5xl">
               {isBn && titleBn ? titleBn : title}
             </h1>
             <p className="text-sm text-muted-foreground sm:text-base leading-relaxed">

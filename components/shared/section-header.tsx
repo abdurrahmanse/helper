@@ -27,14 +27,14 @@ export function SectionHeader({
     >
       {eyebrow && (
         <Badge
-          variant="secondary"
+          variant="teal"
           className="inline-flex items-center gap-1.5 uppercase tracking-wider text-[11px]"
         >
           <Sparkles className="h-3 w-3 text-accent" />
           {eyebrow}
         </Badge>
       )}
-      <h2 className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
+      <h2 className="text-gradient-royal text-3xl font-bold tracking-tight sm:text-4xl">
         {title}
       </h2>
       {description && (

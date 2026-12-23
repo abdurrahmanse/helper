@@ -3,74 +3,76 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 :root {
-  /* Editorial Warm Ivory Canvas & Crisp White Elevated Surfaces */
+  /* Modern Editorial Warm Ivory Canvas & Crisp White Elevated Surfaces */
   --background: #fcfbf8;
-  --foreground: #161e29;
+  --foreground: #0f172a;
   --card: #ffffff;
-  --card-foreground: #161e29;
+  --card-foreground: #0f172a;
   --popover: #ffffff;
-  --popover-foreground: #161e29;
+  --popover-foreground: #0f172a;
 
-  /* Executive Ink Navy Primary + Warm Terracotta Accent + Botanical Teal Trust */
-  --primary: #12263a;
-  --primary-foreground: #faf9f6;
-  --secondary: #edf1f5;
-  --secondary-foreground: #12263a;
-  --muted: #f4f1ea;
-  --muted-foreground: #556070;
-  --accent: #c85a17;
+  /* Multi-Color Editorial Palette: Royal Indigo + Bangladesh Emerald + Coral Amber + Iris Violet */
+  --primary: #1d4ed8;
+  --primary-foreground: #f8fafc;
+  --secondary: #eef2ff;
+  --secondary-foreground: #1e3a8a;
+  --muted: #f4f3ee;
+  --muted-foreground: #475569;
+  --accent: #ea580c;
   --accent-foreground: #fffaf5;
-  --brand-teal: #0e6b5e;
-  --brand-teal-soft: #e6f4f1;
-  --brand-gold: #b4822c;
+  --brand-teal: #059669;
+  --brand-teal-soft: #ecfdf5;
+  --brand-gold: #d97706;
+  --brand-violet: #6d28d9;
 
-  --destructive: #b42318;
-  --destructive-foreground: #fef3f2;
-  --border: #e6e2d8;
-  --input: #d5d0c4;
-  --ring: #12263a;
+  --destructive: #dc2626;
+  --destructive-foreground: #fef2f2;
+  --border: #e5e7eb;
+  --input: #d1d5db;
+  --ring: #1d4ed8;
   --radius: 0.75rem;
 
   /* Multi-tone Editorial Chart Palette */
-  --chart-1: #12263a;
-  --chart-2: #0e6b5e;
-  --chart-3: #c85a17;
-  --chart-4: #b4822c;
-  --chart-5: #475569;
+  --chart-1: #1d4ed8;
+  --chart-2: #059669;
+  --chart-3: #ea580c;
+  --chart-4: #d97706;
+  --chart-5: #6d28d9;
 }
 
 .dark {
-  /* Rich Warm Obsidian & Charcoal Editorial Dark Mode */
-  --background: #0d1117;
-  --foreground: #eef2f6;
-  --card: #151b23;
-  --card-foreground: #eef2f6;
-  --popover: #151b23;
-  --popover-foreground: #eef2f6;
+  /* Rich Obsidian Dark Mode with Luminous Multi-Color Typography */
+  --background: #0b1120;
+  --foreground: #f1f5f9;
+  --card: #111827;
+  --card-foreground: #f1f5f9;
+  --popover: #111827;
+  --popover-foreground: #f1f5f9;
 
-  --primary: #e8eef5;
-  --primary-foreground: #0d1117;
-  --secondary: #1d2530;
-  --secondary-foreground: #dce4ee;
-  --muted: #18202a;
-  --muted-foreground: #9aa7b8;
-  --accent: #eb8445;
+  --primary: #60a5fa;
+  --primary-foreground: #0b1120;
+  --secondary: #1e293b;
+  --secondary-foreground: #e2e8f0;
+  --muted: #162033;
+  --muted-foreground: #94a3b8;
+  --accent: #fb923c;
   --accent-foreground: #1a0d04;
-  --brand-teal: #2dd4bf;
-  --brand-teal-soft: #112b29;
-  --brand-gold: #e5b85c;
+  --brand-teal: #34d399;
+  --brand-teal-soft: #064e3b;
+  --brand-gold: #fbbf24;
+  --brand-violet: #a78bfa;
 
   --destructive: #ef4444;
   --destructive-foreground: #fef2f2;
-  --border: #26303d;
-  --input: #313e4f;
-  --ring: #eb8445;
+  --border: #243044;
+  --input: #334155;
+  --ring: #60a5fa;
 
-  --chart-1: #e8eef5;
-  --chart-2: #2dd4bf;
-  --chart-3: #eb8445;
-  --chart-4: #e5b85c;
-  --chart-5: #94a3b8;
+  --chart-1: #60a5fa;
+  --chart-2: #34d399;
+  --chart-3: #fb923c;
+  --chart-4: #fbbf24;
+  --chart-5: #a78bfa;
 }
 
 @theme inline {
@@ -100,6 +102,7 @@
   --color-brand-teal: var(--brand-teal);
   --color-brand-teal-soft: var(--brand-teal-soft);
   --color-brand-gold: var(--brand-gold);
+  --color-brand-violet: var(--brand-violet);
   --color-destructive: var(--destructive);
   --color-destructive-foreground: var(--destructive-foreground);
   --color-border: var(--border);
@@ -218,6 +221,43 @@
     background-color 0.35s ease,
     color 0.35s ease,
     border-color 0.35s ease !important;
+}
+
+/* Multi-Color Editorial Text Gradients (Light & Dark parity) */
+.text-gradient-brand {
+  background: linear-gradient(
+    115deg,
+    var(--primary) 0%,
+    var(--brand-teal) 52%,
+    var(--accent) 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.text-gradient-royal {
+  background: linear-gradient(
+    115deg,
+    var(--foreground) 0%,
+    var(--primary) 58%,
+    var(--brand-violet) 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.text-gradient-warm {
+  background: linear-gradient(
+    115deg,
+    var(--accent) 0%,
+    var(--brand-gold) 55%,
+    var(--brand-teal) 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
 
 /* Custom Editorial Scrollbar (Light & Dark parity) */

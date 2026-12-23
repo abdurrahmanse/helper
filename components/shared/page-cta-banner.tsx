@@ -21,7 +21,7 @@ export function PageCtaBanner() {
               <Sparkles className="h-3.5 w-3.5" />
               {isBn ? "সরাসরি গাইডেন্স" : "Direct Guidance"}
             </span>
-            <h2 className="font-display text-2xl font-bold text-foreground">
+            <h2 className="text-gradient-royal font-display text-2xl font-bold">
               {isBn
                 ? "দালাল ছাড়াই লিগ্যালভাবে বিদেশে যেতে চান?"
                 : "Want to Go Abroad Legally & Low-Cost?"}

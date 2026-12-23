@@ -12,9 +12,9 @@ export const professionPathways: ProfessionPathway[] = [
     avgMonthlySalaryUSD: 6200,
     typicalTimelineMonths: 7,
     summary:
-      "End-to-end clinical CV structuring, GMC/NHS Trac or DHA/SCFHS licensing documentation, and hospital trust application coordination.",
+      "Legal, broker-free clinical CV, BMDC Good Standing, and direct hospital application guidance for Bangladeshi doctors.",
     summaryBn:
-      "ক্লিনিক্যাল সিভি, GMC/NHS বা DHA/SCFHS লাইসেন্সিং ও সরাসরি হাসপাতাল পোর্টাল আবেদন গাইড।",
+      "বাংলাদেশি ডাক্তারদের দালাল ছাড়াই ক্লিনিক্যাল সিভি, BMDC ভেরিফিকেশন ও সরাসরি হাসপাতাল আবেদন।",
   },
   {
     id: "registered-nurses",
@@ -27,9 +27,9 @@ export const professionPathways: ProfessionPathway[] = [
     avgMonthlySalaryUSD: 3600,
     typicalTimelineMonths: 5,
     summary:
-      "Complete support for BNMC verification, hospital experience letters, DataFlow PSV, and direct healthcare employer interviews.",
+      "Low-cost legal guidance for Bangladeshi nurses: BNMC verification, DataFlow PSV, and direct overseas hospital applications.",
     summaryBn:
-      "BNMC ভেরিফিকেশন, DataFlow PSV ও সরাসরি বিদেশি হাসপাতালে আবেদনের সম্পূর্ণ গাইড।",
+      "বাংলাদেশি নার্সদের কম খরচে BNMC ভেরিফিকেশন, DataFlow ও সরাসরি বিদেশি হাসপাতালে আবেদন।",
   },
   {
     id: "allied-health",
@@ -102,8 +102,8 @@ export const professionPathways: ProfessionPathway[] = [
     avgMonthlySalaryUSD: 2100,
     typicalTimelineMonths: 4,
     summary:
-      "Vocational skill certificate verification, Japanese SSW / European trade pathway guidance, and transparent BMET documentation.",
+      "Skilled Bangladeshi trades manpower: NSDA/BTEB verification, BMET legal clearance, and low-cost direct overseas pathways.",
     summaryBn:
-      "ভোকেশনাল সার্টিফিকেট ভেরিফিকেশন, জাপান SSW ও ইউরোপীয় ট্রেড ভিসা গাইড।",
+      "দক্ষ কারিগরি ম্যানপাওয়ার: NSDA/BTEB সার্টিফিকেট, BMET লিগ্যাল ক্লিয়ারেন্স ও কম খরচে বিদেশ যাত্রা।",
   },
 ];

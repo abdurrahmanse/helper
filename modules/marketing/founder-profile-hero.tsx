@@ -26,10 +26,16 @@ import { FadeIn } from "@/components/motion/fade-in";
 
 const metricIcons = [Eye, Globe2, CheckCircle2, ShieldCheck];
 const metricColors = [
-  "text-accent bg-accent/10",
   "text-brand-teal bg-brand-teal/10",
-  "text-brand-gold bg-brand-gold/10",
+  "text-accent bg-accent/10",
   "text-primary bg-primary/10",
+  "text-brand-violet bg-brand-violet/10",
+];
+const metricValueColors = [
+  "text-brand-teal",
+  "text-accent",
+  "text-primary",
+  "text-brand-violet",
 ];
 
 export function FounderProfileHero() {
@@ -132,7 +138,7 @@ export function FounderProfileHero() {
             </div>
 
             <div className="space-y-3">
-              <h1 className="font-display text-3xl font-extrabold tracking-tight text-foreground sm:text-4xl lg:text-[2.65rem] lg:leading-[1.12]">
+              <h1 className="text-gradient-royal font-display text-3xl font-extrabold tracking-tight sm:text-4xl lg:text-[2.65rem] lg:leading-[1.12]">
                 {t.headline}
               </h1>
               <p className="text-sm leading-relaxed text-muted-foreground sm:text-base">
@@ -176,7 +182,7 @@ export function FounderProfileHero() {
                       <Icon className="h-4 w-4" />
                     </span>
                     <div>
-                      <p className="font-display text-xl font-extrabold text-foreground">
+                      <p className={`font-display text-xl font-extrabold ${metricValueColors[idx % metricValueColors.length]}`}>
                         {m.value}
                       </p>
                       <p className="text-[11px] leading-tight text-muted-foreground">
