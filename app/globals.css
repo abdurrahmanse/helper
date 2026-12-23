@@ -3,76 +3,75 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 :root {
-  /* Modern Editorial Warm Ivory Canvas & Crisp White Elevated Surfaces */
-  --background: #fcfbf8;
-  --foreground: #0f172a;
+  /* Bangladesh Flag Inspired Editorial Palette — Bottle Green (#006A4E) + Crimson Sun (#D92638) + Sonar Bangla Gold */
+  --background: #fafbf9;
+  --foreground: #0c1f17;
   --card: #ffffff;
-  --card-foreground: #0f172a;
+  --card-foreground: #0c1f17;
   --popover: #ffffff;
-  --popover-foreground: #0f172a;
+  --popover-foreground: #0c1f17;
 
-  /* Multi-Color Editorial Palette: Royal Indigo + Bangladesh Emerald + Coral Amber + Iris Violet */
-  --primary: #1d4ed8;
-  --primary-foreground: #f8fafc;
-  --secondary: #eef2ff;
-  --secondary-foreground: #1e3a8a;
-  --muted: #f4f3ee;
-  --muted-foreground: #475569;
-  --accent: #ea580c;
-  --accent-foreground: #fffaf5;
-  --brand-teal: #059669;
-  --brand-teal-soft: #ecfdf5;
-  --brand-gold: #d97706;
-  --brand-violet: #6d28d9;
+  --primary: #006a4e;
+  --primary-foreground: #ffffff;
+  --secondary: #e6f4ee;
+  --secondary-foreground: #00543e;
+  --muted: #f0f5f2;
+  --muted-foreground: #445c52;
+  --accent: #d92638;
+  --accent-foreground: #ffffff;
+  --brand-teal: #006a4e;
+  --brand-teal-soft: #e6f4ee;
+  --brand-gold: #c48b1c;
+  --brand-violet: #1e3a5f;
 
-  --destructive: #dc2626;
-  --destructive-foreground: #fef2f2;
-  --border: #e5e7eb;
-  --input: #d1d5db;
-  --ring: #1d4ed8;
+  --destructive: #c81e30;
+  --destructive-foreground: #ffffff;
+  --border: #dce6e0;
+  --input: #c6d6ce;
+  --ring: #006a4e;
   --radius: 0.75rem;
 
-  /* Multi-tone Editorial Chart Palette */
-  --chart-1: #1d4ed8;
-  --chart-2: #059669;
-  --chart-3: #ea580c;
-  --chart-4: #d97706;
-  --chart-5: #6d28d9;
+  /* Multi-tone Heritage Chart Palette */
+  --chart-1: #006a4e;
+  --chart-2: #d92638;
+  --chart-3: #c48b1c;
+  --chart-4: #1e3a5f;
+  --chart-5: #445c52;
 }
 
 .dark {
-  /* Rich Obsidian Dark Mode with Luminous Multi-Color Typography */
-  --background: #0b1120;
-  --foreground: #f1f5f9;
-  --card: #111827;
-  --card-foreground: #f1f5f9;
-  --popover: #111827;
-  --popover-foreground: #f1f5f9;
+  /* Deep Forest Obsidian Dark Mode — Luminous Bangladesh Emerald + Crimson Sun + Heritage Gold */
+  --background: #07130e;
+  --foreground: #ecf5f0;
+  --card: #0e1f18;
+  --card-foreground: #ecf5f0;
+  --popover: #0e1f18;
+  --popover-foreground: #ecf5f0;
 
-  --primary: #60a5fa;
-  --primary-foreground: #0b1120;
-  --secondary: #1e293b;
-  --secondary-foreground: #e2e8f0;
-  --muted: #162033;
-  --muted-foreground: #94a3b8;
-  --accent: #fb923c;
-  --accent-foreground: #1a0d04;
-  --brand-teal: #34d399;
-  --brand-teal-soft: #064e3b;
-  --brand-gold: #fbbf24;
-  --brand-violet: #a78bfa;
+  --primary: #22c58b;
+  --primary-foreground: #04130d;
+  --secondary: #142b22;
+  --secondary-foreground: #d3ece0;
+  --muted: #10241c;
+  --muted-foreground: #8fa89c;
+  --accent: #f43f5e;
+  --accent-foreground: #ffffff;
+  --brand-teal: #22c58b;
+  --brand-teal-soft: #0f2d22;
+  --brand-gold: #eab308;
+  --brand-violet: #38bdf8;
 
-  --destructive: #ef4444;
-  --destructive-foreground: #fef2f2;
-  --border: #243044;
-  --input: #334155;
-  --ring: #60a5fa;
+  --destructive: #f43f5e;
+  --destructive-foreground: #ffffff;
+  --border: #1c352b;
+  --input: #254538;
+  --ring: #22c58b;
 
-  --chart-1: #60a5fa;
-  --chart-2: #34d399;
-  --chart-3: #fb923c;
-  --chart-4: #fbbf24;
-  --chart-5: #a78bfa;
+  --chart-1: #22c58b;
+  --chart-2: #f43f5e;
+  --chart-3: #eab308;
+  --chart-4: #38bdf8;
+  --chart-5: #8fa89c;
 }
 
 @theme inline {
@@ -128,25 +127,10 @@
   }
 
   html {
+    scroll-behavior: smooth;
+    overflow-x: clip;
     scrollbar-width: thin;
     scrollbar-color: color-mix(in srgb, var(--muted-foreground) 38%, transparent) var(--background);
-  }
-
-  html.lenis,
-  html.lenis body {
-    height: auto;
-  }
-
-  .lenis.lenis-smooth {
-    scroll-behavior: auto !important;
-  }
-
-  .lenis.lenis-smooth [data-lenis-prevent] {
-    overscroll-behavior: contain;
-  }
-
-  .lenis.lenis-stopped {
-    overflow: hidden;
   }
 
   section[id] {
@@ -155,7 +139,7 @@
 
   body {
     @apply bg-background text-foreground font-sans antialiased;
-    overflow-x: hidden;
+    overflow-x: clip;
   }
 
   h1, h2, h3, h4, h5, h6 {

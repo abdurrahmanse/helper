@@ -27,7 +27,17 @@ export function HeroSection() {
 
   return (
     <section className="relative overflow-hidden border-b border-border bg-radial-glow">
-      <div className="bg-grid-pattern pointer-events-none absolute inset-0 opacity-45" />
+      <div className="bg-grid-pattern pointer-events-none absolute inset-0 opacity-40" />
+      {/* Subtle Architectural Bangladesh Flag Watermark */}
+      <svg
+        aria-hidden="true"
+        viewBox="0 0 1000 600"
+        preserveAspectRatio="xMidYMid slice"
+        className="pointer-events-none absolute inset-0 h-full w-full opacity-[0.06] dark:opacity-[0.09]"
+      >
+        <rect width="1000" height="600" fill="#006A4E" />
+        <circle cx="450" cy="300" r="195" fill="#F42A41" />
+      </svg>
 
       <Container className="relative py-12 sm:py-16 lg:py-20">
         <div className="grid items-center gap-10 lg:grid-cols-12">
