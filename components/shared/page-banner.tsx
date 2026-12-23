@@ -28,6 +28,7 @@ import {
 import { siteConfig } from "@/config/site";
 import { creatorChannels } from "@/modules/media/data";
 import { FacebookIcon, YoutubeIcon } from "@/components/shared/social-icons";
+import { BdFlagBackdrop } from "@/components/shared/bd-flag-backdrop";
 import { useLocale } from "@/providers/locale-provider";
 
 export type PageBannerVariant =
@@ -100,7 +101,8 @@ export function PageBanner({
   if (variant === "services") {
     return (
       <section className="relative overflow-hidden border-b border-border bg-muted/40 py-12 sm:py-16">
-        <div className="bg-grid-pattern pointer-events-none absolute inset-0 opacity-30" />
+        <div className="bg-grid-pattern pointer-events-none absolute inset-0 opacity-25" />
+        <BdFlagBackdrop variant="banner" />
         <div className="relative mx-auto max-w-7xl px-3.5 xs:px-4 sm:px-6 lg:px-8 xl:px-10 2xl:max-w-[1400px]">
           <div className="grid items-center gap-10 lg:grid-cols-12">
             <motion.div
@@ -215,6 +217,7 @@ export function PageBanner({
 
     return (
       <section className="relative overflow-hidden border-b border-border bg-card py-12 sm:py-16">
+        <BdFlagBackdrop variant="banner" />
         <div className="relative mx-auto max-w-7xl px-3.5 xs:px-4 sm:px-6 lg:px-8 xl:px-10 2xl:max-w-[1400px]">
           <div className="grid items-center gap-10 lg:grid-cols-12">
             <motion.div
@@ -301,7 +304,8 @@ export function PageBanner({
 
     return (
       <section className="relative overflow-hidden border-b border-border bg-muted/40 py-12 sm:py-16">
-        <div className="bg-grid-pattern pointer-events-none absolute inset-0 opacity-30" />
+        <div className="bg-grid-pattern pointer-events-none absolute inset-0 opacity-25" />
+        <BdFlagBackdrop variant="banner" />
         <div className="relative mx-auto max-w-7xl px-3.5 xs:px-4 sm:px-6 lg:px-8 xl:px-10 2xl:max-w-[1400px]">
           <div className="grid items-center gap-10 lg:grid-cols-12">
             <motion.div
@@ -375,6 +379,7 @@ export function PageBanner({
   if (variant === "videos") {
     return (
       <section className="relative overflow-hidden border-b border-border bg-card py-12 sm:py-16">
+        <BdFlagBackdrop variant="banner" />
         <div className="relative mx-auto max-w-7xl px-3.5 xs:px-4 sm:px-6 lg:px-8 xl:px-10 2xl:max-w-[1400px]">
           <div className="grid items-center gap-10 lg:grid-cols-12">
             <motion.div
@@ -458,7 +463,8 @@ export function PageBanner({
   if (variant === "contact") {
     return (
       <section className="relative overflow-hidden border-b border-border bg-muted/40 py-12 sm:py-16">
-        <div className="bg-grid-pattern pointer-events-none absolute inset-0 opacity-30" />
+        <div className="bg-grid-pattern pointer-events-none absolute inset-0 opacity-25" />
+        <BdFlagBackdrop variant="banner" />
         <div className="relative mx-auto max-w-7xl px-3.5 xs:px-4 sm:px-6 lg:px-8 xl:px-10 2xl:max-w-[1400px]">
           <div className="grid items-center gap-10 lg:grid-cols-12">
             <motion.div
@@ -549,7 +555,8 @@ export function PageBanner({
   /* ── DEFAULT HERO (/cv-guide, /documents, /assessment) ── */
   return (
     <section className="relative overflow-hidden border-b border-border bg-muted/40 py-10 sm:py-14">
-      <div className="bg-grid-pattern pointer-events-none absolute inset-0 opacity-30" />
+      <div className="bg-grid-pattern pointer-events-none absolute inset-0 opacity-25" />
+      <BdFlagBackdrop variant="banner" />
       <div className="relative mx-auto max-w-7xl px-3.5 xs:px-4 sm:px-6 lg:px-8 xl:px-10 2xl:max-w-[1400px]">
         <div className="rounded-3xl border border-border bg-card p-6 shadow-sm sm:p-8 lg:p-10">
           <div className="grid items-center gap-8 lg:grid-cols-12">

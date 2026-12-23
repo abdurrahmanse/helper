@@ -9,6 +9,7 @@ import { mainNavItems } from "@/config/navigation";
 import { getCopy } from "@/config/translations";
 import { useLocale } from "@/providers/locale-provider";
 import { BrandLogo } from "@/components/shared/brand-logo";
+import { BdFlagIcon } from "@/components/shared/bd-flag-backdrop";
 import { Container } from "@/components/shared/container";
 import { Separator } from "@/components/ui/separator";
 
@@ -67,7 +68,10 @@ export function SiteFooter() {
         <Separator />
 
         <div className="flex flex-col gap-2 text-xs text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
-          <p>{copy.footer.copyright}</p>
+          <p className="inline-flex items-center gap-2">
+            <BdFlagIcon />
+            <span>{copy.footer.copyright}</span>
+          </p>
           <div className="flex flex-wrap items-center gap-4">
             <Link
               href="/cv-guide"

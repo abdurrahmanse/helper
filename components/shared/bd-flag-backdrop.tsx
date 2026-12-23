@@ -1,0 +1,46 @@
+import { cn } from "@/lib/utils";
+
+interface BdFlagBackdropProps {
+  variant?: "hero" | "banner" | "card";
+  className?: string;
+}
+
+const variantClasses: Record<NonNullable<BdFlagBackdropProps["variant"]>, string> = {
+  hero: "opacity-[0.065] dark:opacity-[0.14]",
+  banner: "opacity-[0.055] dark:opacity-[0.12]",
+  card: "opacity-[0.05] dark:opacity-[0.11]",
+};
+
+export function BdFlagBackdrop({
+  variant = "hero",
+  className,
+}: BdFlagBackdropProps) {
+  return (
+    <svg
+      aria-hidden="true"
+      viewBox="0 0 1000 600"
+      preserveAspectRatio="xMidYMid slice"
+      className={cn(
+        "pointer-events-none absolute inset-0 h-full w-full select-none",
+        variantClasses[variant],
+        className
+      )}
+    >
+      <rect width="1000" height="600" fill="#006A4E" />
+      <circle cx="450" cy="300" r="195" fill="#F42A41" />
+    </svg>
+  );
+}
+
+export function BdFlagIcon({ className }: { className?: string }) {
+  return (
+    <svg
+      aria-hidden="true"
+      viewBox="0 0 20 12"
+      className={cn("inline-block h-3.5 w-5 shrink-0 rounded-[2px] shadow-2xs", className)}
+    >
+      <rect width="20" height="12" fill="#006A4E" />
+      <circle cx="9" cy="6" r="3.8" fill="#F42A41" />
+    </svg>
+  );
+}

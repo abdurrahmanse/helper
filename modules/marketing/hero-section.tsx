@@ -14,6 +14,7 @@ import { siteConfig } from "@/config/site";
 import { getCopy } from "@/config/translations";
 import { useLocale } from "@/providers/locale-provider";
 import { Container } from "@/components/shared/container";
+import { BdFlagBackdrop } from "@/components/shared/bd-flag-backdrop";
 import { Button } from "@/components/ui/button";
 import { FadeIn } from "@/components/motion/fade-in";
 import { HeroMentorBar } from "@/modules/marketing/hero-mentor-bar";
@@ -27,17 +28,8 @@ export function HeroSection() {
 
   return (
     <section className="relative overflow-hidden border-b border-border bg-radial-glow">
-      <div className="bg-grid-pattern pointer-events-none absolute inset-0 opacity-40" />
-      {/* Subtle Architectural Bangladesh Flag Watermark */}
-      <svg
-        aria-hidden="true"
-        viewBox="0 0 1000 600"
-        preserveAspectRatio="xMidYMid slice"
-        className="pointer-events-none absolute inset-0 h-full w-full opacity-[0.06] dark:opacity-[0.09]"
-      >
-        <rect width="1000" height="600" fill="#006A4E" />
-        <circle cx="450" cy="300" r="195" fill="#F42A41" />
-      </svg>
+      <div className="bg-grid-pattern pointer-events-none absolute inset-0 opacity-35" />
+      <BdFlagBackdrop variant="hero" />
 
       <Container className="relative py-12 sm:py-16 lg:py-20">
         <div className="grid items-center gap-10 lg:grid-cols-12">

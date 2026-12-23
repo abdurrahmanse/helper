@@ -18,6 +18,7 @@ import { founderProfileData } from "@/data/about-profile";
 import { useLocale } from "@/providers/locale-provider";
 import {
   ActionButton,
+  BdFlagBackdrop,
   Container,
   SocialLinksBar,
 } from "@/components/shared";
@@ -48,17 +49,8 @@ export function FounderProfileHero() {
 
   return (
     <section className="relative overflow-hidden border-b border-border bg-radial-glow py-12 sm:py-16 lg:py-20">
-      <div className="bg-grid-pattern pointer-events-none absolute inset-0 opacity-35" />
-      {/* Subtle Architectural Bangladesh Flag Watermark */}
-      <svg
-        aria-hidden="true"
-        viewBox="0 0 1000 600"
-        preserveAspectRatio="xMidYMid slice"
-        className="pointer-events-none absolute inset-0 h-full w-full opacity-[0.05] dark:opacity-[0.08]"
-      >
-        <rect width="1000" height="600" fill="#006A4E" />
-        <circle cx="450" cy="300" r="195" fill="#F42A41" />
-      </svg>
+      <div className="bg-grid-pattern pointer-events-none absolute inset-0 opacity-30" />
+      <BdFlagBackdrop variant="hero" />
 
       <Container className="relative">
         <div className="grid items-center gap-10 lg:grid-cols-12">

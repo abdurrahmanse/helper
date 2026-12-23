@@ -13,6 +13,10 @@ export { FormField } from "@/components/shared/form-field";
 export { QueryBoundary } from "@/components/shared/query-boundary";
 export { ErrorState } from "@/components/shared/error-state";
 export { BrandLogo } from "@/components/shared/brand-logo";
+export {
+  BdFlagBackdrop,
+  BdFlagIcon,
+} from "@/components/shared/bd-flag-backdrop";
 export { SocialLinksBar } from "@/components/shared/social-links-bar";
 export { YoutubeIcon, FacebookIcon } from "@/components/shared/social-icons";
 export { JsonLd } from "@/components/shared/json-ld";
