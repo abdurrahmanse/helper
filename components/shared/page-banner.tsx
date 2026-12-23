@@ -1,6 +1,6 @@
 "use client";
 
-import { FileCheck2, Globe2, Sparkles, Stamp } from "lucide-react";
+import { Globe2, ShieldCheck, Sparkles, TrendingUp } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { VisualFrame } from "@/components/shared/visual-frame";
 import { useLocale } from "@/providers/locale-provider";
@@ -58,16 +58,16 @@ export function PageBanner({
             {/* Minimal visual icon strip */}
             <div className="flex flex-wrap items-center gap-2 pt-1">
               <span className="inline-flex items-center gap-1.5 rounded-full border border-border bg-card/85 px-3 py-1 text-xs font-medium text-foreground">
-                <FileCheck2 className="h-3.5 w-3.5 text-brand-teal" />
-                {isBn ? "সিভি গাইড" : "CV Guide"}
+                <ShieldCheck className="h-3.5 w-3.5 text-brand-teal" />
+                {isBn ? "১০০% লিগ্যাল ও কম খরচ" : "Legal & Low-Cost"}
               </span>
               <span className="inline-flex items-center gap-1.5 rounded-full border border-border bg-card/85 px-3 py-1 text-xs font-medium text-foreground">
-                <Stamp className="h-3.5 w-3.5 text-accent" />
-                {isBn ? "ডকুমেন্ট প্রসেসিং" : "Documents"}
+                <Globe2 className="h-3.5 w-3.5 text-accent" />
+                {isBn ? "দালাল ছাড়াই আবেদন" : "Broker-Free Apply"}
               </span>
               <span className="inline-flex items-center gap-1.5 rounded-full border border-border bg-card/85 px-3 py-1 text-xs font-medium text-foreground">
-                <Globe2 className="h-3.5 w-3.5 text-brand-gold" />
-                {isBn ? "সরাসরি আবেদন" : "Direct Jobs"}
+                <TrendingUp className="h-3.5 w-3.5 text-brand-gold" />
+                {isBn ? "বাংলাদেশি ম্যানপাওয়ার" : "BD Manpower"}
               </span>
             </div>
 

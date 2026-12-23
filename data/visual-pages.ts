@@ -1,13 +1,13 @@
 export const servicesPageData = {
   banner: {
-    eyebrow: "Visual Service Guide",
-    eyebrowBn: "সার্ভিস ও গাইডেন্স",
-    title: "Everything You Need to Apply Abroad",
-    titleBn: "বিদেশে আবেদনের সম্পূর্ণ গাইডলাইন",
-    description: "CVs, passports, documents & direct job applications.",
-    descriptionBn: "সিভি, পাসপোর্ট, ডকুমেন্ট প্রসেসিং ও সরাসরি আবেদন।",
-    imageBadge: "6 Visual Tracks",
-    imageBadgeBn: "৬টি গাইডলাইন ট্র্যাক",
+    eyebrow: "Manpower & Application Support",
+    eyebrowBn: "ম্যানপাওয়ার ও আবেদন সাপোর্ট",
+    title: "Go Abroad Legally & Low-Cost — Step by Step",
+    titleBn: "দালাল ছাড়াই কম খরচে বিদেশে যাওয়ার সম্পূর্ণ গাইড",
+    description: "Job search, ATS CVs, legal documents & direct applications.",
+    descriptionBn: "বিদেশে জব খোঁজা, সিভি, লিগ্যাল কাগজপত্র ও সরাসরি আবেদন।",
+    imageBadge: "100% Legal & Direct",
+    imageBadgeBn: "১০০% লিগ্যাল ও সরাসরি",
   },
   categories: [
     { value: "all", label: "All", labelBn: "সবগুলো" },
@@ -24,14 +24,14 @@ export const servicesPageData = {
 
 export const professionsPageData = {
   banner: {
-    eyebrow: "Global Professions",
-    eyebrowBn: "সকল পেশার গাইড",
-    title: "Choose Your Profession, See the Roadmap",
-    titleBn: "আপনার পেশা বেছে নিন, পথ বুঝুন",
-    description: "Healthcare, engineering, IT, hospitality & skilled trades.",
-    descriptionBn: "ডাক্তার, নার্স, ইঞ্জিনিয়ার, আইটি ও দক্ষ পেশা।",
-    imageBadge: "All Professions",
-    imageBadgeBn: "সকল পেশা",
+    eyebrow: "Skilled Bangladeshi Manpower",
+    eyebrowBn: "দক্ষ বাংলাদেশি ম্যানপাওয়ার",
+    title: "Build Skilled Manpower Across Every Profession",
+    titleBn: "সব পেশায় দক্ষ ম্যানপাওয়ার ও গ্লোবাল ক্যারিয়ার",
+    description: "Doctors, nurses, engineers, IT, hospitality & skilled trades.",
+    descriptionBn: "ডাক্তার, নার্স, ইঞ্জিনিয়ার, আইটি ও দক্ষ কারিগরি পেশা।",
+    imageBadge: "Skilled Manpower",
+    imageBadgeBn: "দক্ষ ম্যানপাওয়ার",
   },
   sectors: [
     { value: "all", label: "All Professions", labelBn: "সব পেশা" },
@@ -55,14 +55,14 @@ export const professionsPageData = {
 
 export const destinationsPageData = {
   banner: {
-    eyebrow: "Open Worldwide Guidance",
-    eyebrowBn: "যেকোনো দেশ • বিশ্বব্যাপী গাইড",
-    title: "Any Country, Anywhere — I Guide Your Application",
-    titleBn: "নির্দিষ্ট কোনো দেশ নয় — পৃথিবীর যেকোনো দেশের গাইড",
-    description: "Any country worldwide — jobs, CVs & document processing.",
-    descriptionBn: "যেকোনো দেশ — চাকরি খোঁজা, সিভি ও কাগজপত্র প্রসেসিং।",
-    imageBadge: "Worldwide • Any Country",
-    imageBadgeBn: "বিশ্বব্যাপী • যেকোনো দেশ",
+    eyebrow: "Bangladesh → Any Country",
+    eyebrowBn: "বাংলাদেশ → পৃথিবীর যেকোনো দেশ",
+    title: "Any Country Worldwide — Legal & Low-Cost Process",
+    titleBn: "যেকোনো দেশে লিগ্যালভাবে ও কম খরচে আবেদন গাইড",
+    description: "No fixed country limit — direct jobs & legal documents anywhere.",
+    descriptionBn: "নির্দিষ্ট দেশ নয় — যেকোনো দেশের জব ও লিগ্যাল প্রসেস।",
+    imageBadge: "Worldwide • Legal",
+    imageBadgeBn: "বিশ্বব্যাপী • লিগ্যাল",
   },
   worldwideHero: {
     badge: { en: "No Country Limit", bn: "যেকোনো দেশের জন্য" },

@@ -4,11 +4,11 @@ import Link from "next/link";
 import {
   ArrowUpRight,
   Briefcase,
-  FileCheck2,
   Globe2,
   Play,
+  ShieldCheck,
   Sparkles,
-  Stamp,
+  TrendingUp,
 } from "lucide-react";
 import { siteConfig } from "@/config/site";
 import { getCopy } from "@/config/translations";
@@ -49,19 +49,19 @@ export function HeroSection() {
               </p>
             </div>
 
-            {/* Expressive 3-icon service summary chips */}
+            {/* Expressive 3-icon manpower mission chips */}
             <div className="flex flex-wrap items-center gap-2">
               <span className="inline-flex items-center gap-1.5 rounded-full border border-border bg-card px-3 py-1 text-xs font-semibold text-foreground shadow-2xs">
-                <FileCheck2 className="h-3.5 w-3.5 text-brand-teal" />
-                {isBn ? "সিভি ও প্রোফাইল" : "CV & Profile"}
+                <ShieldCheck className="h-3.5 w-3.5 text-brand-teal" />
+                {isBn ? "১০০% লিগ্যাল ও কম খরচ" : "100% Legal & Low-Cost"}
               </span>
               <span className="inline-flex items-center gap-1.5 rounded-full border border-border bg-card px-3 py-1 text-xs font-semibold text-foreground shadow-2xs">
-                <Stamp className="h-3.5 w-3.5 text-accent" />
-                {isBn ? "পাসপোর্ট ও ডকুমেন্টস" : "Passport & Docs"}
+                <Globe2 className="h-3.5 w-3.5 text-accent" />
+                {isBn ? "সরাসরি জব ও আবেদন" : "Direct Global Jobs"}
               </span>
               <span className="inline-flex items-center gap-1.5 rounded-full border border-border bg-card px-3 py-1 text-xs font-semibold text-foreground shadow-2xs">
-                <Globe2 className="h-3.5 w-3.5 text-brand-gold" />
-                {isBn ? "সরাসরি বিদেশে আবেদন" : "Direct Global Jobs"}
+                <TrendingUp className="h-3.5 w-3.5 text-brand-gold" />
+                {isBn ? "দক্ষ ম্যানপাওয়ার ও অর্থনীতি" : "Manpower & Economy"}
               </span>
             </div>
 

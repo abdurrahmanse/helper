@@ -22,13 +22,15 @@ export function PageCtaBanner() {
               {isBn ? "সরাসরি গাইডেন্স" : "Direct Guidance"}
             </span>
             <h2 className="font-display text-2xl font-bold text-foreground">
-              {isBn ? "সাহায্য প্রয়োজন? সরাসরি যোগাযোগ করুন" : "Need Help? Reach Out Directly"}
+              {isBn
+                ? "দালাল ছাড়াই লিগ্যালভাবে বিদেশে যেতে চান?"
+                : "Want to Go Abroad Legally & Low-Cost?"}
             </h2>
             <p className="inline-flex items-center gap-1.5 text-xs text-muted-foreground sm:text-sm">
               <ShieldCheck className="h-4 w-4 shrink-0 text-brand-teal" />
               {isBn
-                ? "সিভি, ডকুমেন্ট ও বিদেশে চাকরি খোঁজার স্বচ্ছ গাইড।"
-                : "Clear guidance for CVs, documents & global job search."}
+                ? "জব খোঁজা, সিভি ও লিগ্যাল ডকুমেন্ট প্রসেসিং-এর সরাসরি গাইড।"
+                : "Direct guidance for overseas job search, CVs & legal documents."}
             </p>
           </div>
 
