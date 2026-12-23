@@ -1,13 +1,16 @@
 "use client";
 
 import * as React from "react";
-import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight, Compass, Globe2, Timer } from "lucide-react";
 import { useDestinationsQuery } from "@/modules/destinations/hooks";
 import type { DestinationCorridor } from "@/modules/destinations/types";
 import { useLocale } from "@/providers/locale-provider";
-import { FilterPills, QueryBoundary } from "@/components/shared";
+import {
+  FilterPills,
+  QueryBoundary,
+  VisualShowcaseCard,
+} from "@/components/shared";
 import { CardGridSkeleton } from "@/components/skeletons";
 import { destinationsPageData } from "@/data";
 
@@ -80,51 +83,34 @@ export function DestinationsGrid() {
       >
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {filtered.map((item) => (
-            <Link
+            <VisualShowcaseCard
               key={item.id}
               href="/contact"
-              className="group relative flex flex-col overflow-hidden rounded-3xl border border-border bg-card shadow-xs transition-all duration-300 hover:-translate-y-1 hover:border-accent/40 hover:shadow-xl"
-            >
-              {/* Full-bleed destination visual */}
-              <div className="relative aspect-16/10 w-full overflow-hidden bg-muted">
-                <Image
-                  src={corridorImages[item.id] ?? "/images/visual-europe-uk.svg"}
-                  alt={`${item.country} career corridor`}
-                  fill
-                  sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-                  className="object-cover transition-transform duration-500 group-hover:scale-105"
-                />
-                <div className="absolute inset-0 bg-linear-to-t from-black/80 via-black/25 to-transparent" />
-
-                {/* Region glass pill */}
-                <span className="absolute left-3.5 top-3.5 rounded-full bg-background/90 px-3 py-1 text-[11px] font-semibold text-foreground shadow-sm backdrop-blur-md">
+              imageSrc={corridorImages[item.id] ?? "/images/visual-europe-uk.svg"}
+              imageAlt={`${item.country} career corridor`}
+              topLeft={
+                <span className="rounded-full bg-background/90 px-3 py-1 text-[11px] font-semibold text-foreground shadow-sm backdrop-blur-md">
                   {item.region}
                 </span>
-
-                {/* Flag code badge */}
-                <span className="absolute right-3.5 top-3.5 rounded-full bg-black/60 px-2.5 py-1 font-mono text-[11px] font-bold text-white backdrop-blur-md">
+              }
+              topRight={
+                <span className="rounded-full bg-black/60 px-2.5 py-1 font-mono text-[11px] font-bold text-white backdrop-blur-md">
                   {item.flagCode}
                 </span>
-
-                {/* Country & Visa overlay at bottom of visual */}
-                <div className="absolute inset-x-4 bottom-3.5 flex items-end justify-between gap-2">
-                  <div className="min-w-0">
-                    <h3 className="truncate font-display text-lg font-bold text-white">
-                      {isBn && item.countryBn ? item.countryBn : item.country}
-                    </h3>
-                    <p className="truncate text-xs text-white/80">
-                      {isBn && item.visaProgramBn
-                        ? item.visaProgramBn
-                        : item.visaProgram}
-                    </p>
-                  </div>
-                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-background/95 text-foreground shadow-md transition-all duration-300 group-hover:scale-110 group-hover:bg-accent group-hover:text-accent-foreground">
-                    <ArrowUpRight className="h-4 w-4" />
-                  </span>
+              }
+              bottomLeft={
+                <div>
+                  <h3 className="truncate font-display text-lg font-bold text-white">
+                    {isBn && item.countryBn ? item.countryBn : item.country}
+                  </h3>
+                  <p className="truncate text-xs text-white/80">
+                    {isBn && item.visaProgramBn
+                      ? item.visaProgramBn
+                      : item.visaProgram}
+                  </p>
                 </div>
-              </div>
-
-              {/* Ultra-minimal footer strip */}
+              }
+            >
               <div className="flex items-center justify-between gap-2 px-5 py-3.5">
                 <div className="flex items-center gap-1.5 overflow-hidden">
                   {item.topRoles.slice(0, 2).map((role) => (
@@ -142,7 +128,7 @@ export function DestinationsGrid() {
                   {isBn ? cardLabels.weeks.bn : cardLabels.weeks.en}
                 </span>
               </div>
-            </Link>
+            </VisualShowcaseCard>
           ))}
 
           {/* Open Worldwide "Any Other Country?" Visual Card */}
