@@ -139,6 +139,18 @@ export const destinationsPageData = {
       bn: "ইতালি, অস্ট্রেলিয়া, আমেরিকা, পর্তুগাল, পোল্যান্ড, মালয়েশিয়া বা অন্য যেকোনো দেশ — আবেদন ও ডকুমেন্ট গাইডের জন্য মেসেজ দিন।",
     },
     cta: { en: "Request Country Guide", bn: "দেশের গাইড চান" },
+    quickCountries: [
+      { en: "Italy", bn: "ইতালি" },
+      { en: "Australia", bn: "অস্ট্রেলিয়া" },
+      { en: "USA", bn: "আমেরিকা" },
+      { en: "Portugal", bn: "পর্তুগাল" },
+      { en: "Poland", bn: "পোল্যান্ড" },
+      { en: "Malaysia", bn: "মালয়েশিয়া" },
+      { en: "South Korea", bn: "দক্ষিণ কোরিয়া" },
+      { en: "Qatar", bn: "কাতার" },
+      { en: "Singapore", bn: "সিঙ্গাপুর" },
+      { en: "+ Any Other Country", bn: "+ অন্য যেকোনো দেশ" },
+    ],
   },
   cardLabels: {
     weeks: { en: "wks", bn: "সপ্তাহ" },
