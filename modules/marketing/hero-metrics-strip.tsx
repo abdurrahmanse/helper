@@ -19,18 +19,20 @@ export function HeroMetricsStrip({
   metrics: readonly MetricItem[];
 }) {
   return (
-    <div className="grid grid-cols-1 gap-4 pt-4 xs:grid-cols-3">
+    <div className="grid grid-cols-3 gap-3 pt-4 sm:gap-5">
       {metrics.map((m, idx) => {
         const { icon: Icon, color } = metricStyles[idx % metricStyles.length];
         return (
-          <div key={m.label} className="space-y-1">
-            <div className="flex items-center gap-2">
-              <Icon className={`h-4 w-4 ${color}`} />
-              <p className={`font-display text-2xl font-extrabold sm:text-3xl ${color}`}>
+          <div key={m.label} className="space-y-0.5">
+            <div className="flex items-center gap-1.5">
+              <Icon className={`h-3.5 w-3.5 shrink-0 sm:h-4 sm:w-4 ${color}`} />
+              <p className={`font-display text-xl font-extrabold sm:text-3xl ${color}`}>
                 {m.value}
               </p>
             </div>
-            <p className="text-xs font-medium text-muted-foreground">{m.label}</p>
+            <p className="text-[11px] font-medium text-muted-foreground sm:text-xs">
+              {m.label}
+            </p>
           </div>
         );
       })}

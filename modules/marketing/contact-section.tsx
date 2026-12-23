@@ -9,9 +9,9 @@ export function ContactSection() {
   const { locale } = useLocale();
 
   return (
-    <section id="contact" className="bg-background py-20 sm:py-24">
+    <section id="contact" className="py-10 sm:py-16 lg:py-20">
       <Container>
-        <div className="overflow-hidden rounded-[2rem] border border-border bg-card shadow-lg">
+        <div className="overflow-hidden rounded-3xl bg-card">
           <div className="grid lg:grid-cols-12">
             <ContactInfoPanel locale={locale} />
             <ContactFormPanel locale={locale} />

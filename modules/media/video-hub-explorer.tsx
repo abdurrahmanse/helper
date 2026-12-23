@@ -55,7 +55,7 @@ export function VideoHubExplorer() {
               value={platform}
               onChange={setPlatform}
             />
-            <div className="lg:min-w-96">
+            <div className="w-full lg:w-auto lg:min-w-88">
               <ChannelBanners isBn={isBn} />
             </div>
           </div>

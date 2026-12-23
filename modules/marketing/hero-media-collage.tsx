@@ -28,7 +28,7 @@ export function HeroMediaCollage({
     <div className="space-y-3.5">
       <Link
         href="/videos"
-        className="group relative block aspect-[16/10] overflow-hidden rounded-3xl border border-border bg-card shadow-xl"
+        className="group relative block aspect-16/10 overflow-hidden rounded-3xl bg-[#0D1117]"
       >
         <Image
           src="/images/engineering-tech.jpg"
@@ -38,42 +38,43 @@ export function HeroMediaCollage({
           sizes="(max-width: 1024px) 100vw, 50vw"
           className="object-cover transition-transform duration-700 group-hover:scale-105"
         />
-        <div className="absolute inset-0 bg-linear-to-t from-black/80 via-black/20 to-transparent" />
+        <div className="absolute inset-0 bg-black/45" />
 
-        <span className="absolute left-4 top-4 inline-flex items-center gap-1.5 rounded-full bg-[#DC2626] px-3 py-1 text-[11px] font-bold text-white shadow-lg">
+        <span className="absolute left-3.5 top-3.5 inline-flex items-center gap-1.5 rounded-full bg-[#DC2626] px-3 py-1 text-[11px] font-bold text-white">
           <YoutubeIcon className="h-3.5 w-3.5" />
           {featuredBadge}
         </span>
 
         <div className="absolute inset-0 flex items-center justify-center">
-          <span className="flex h-16 w-16 items-center justify-center rounded-full bg-white/95 text-[#061326] shadow-2xl transition-transform duration-300 group-hover:scale-110">
-            <Play className="ml-1 h-6 w-6 fill-current" />
+          <span className="flex h-13 w-13 items-center justify-center rounded-full bg-white text-[#07130E] transition-transform duration-300 group-hover:scale-110 sm:h-16 sm:w-16">
+            <Play className="ml-0.5 h-5 w-5 fill-current sm:h-6 sm:w-6" />
           </span>
         </div>
 
-        <div className="absolute inset-x-0 bottom-0 p-5">
-          <p className="text-xs font-semibold uppercase tracking-wider text-blue-200">
+        <div className="absolute inset-x-0 bottom-0 p-4 sm:p-5">
+          <p className="text-[11px] font-semibold uppercase tracking-wider text-emerald-300">
             {featuredEyebrow}
           </p>
-          <p className="mt-1 font-display text-base font-bold text-white leading-snug sm:text-lg">
+          <p className="mt-0.5 font-display text-sm font-bold leading-snug text-white sm:text-lg">
             {featuredTitle}
           </p>
         </div>
       </Link>
 
-      <div className="grid grid-cols-2 gap-3.5">
+      <div className="grid grid-cols-1 gap-3.5 xs:grid-cols-2">
         <Link
           href="/services/international-cv"
-          className="group relative aspect-[16/10] overflow-hidden rounded-2xl border border-border bg-card shadow-md"
+          className="group relative aspect-16/10 overflow-hidden rounded-2xl bg-[#0D1117]"
         >
           <Image
             src="/images/cv-documents-desk.jpg"
             alt="ATS CV and international passport document preparation"
             fill
-            sizes="(max-width: 768px) 50vw, 25vw"
+            sizes="(max-width: 480px) 100vw, (max-width: 768px) 50vw, 25vw"
             className="object-cover transition-transform duration-500 group-hover:scale-105"
           />
-          <div className="absolute inset-x-0 bottom-0 bg-linear-to-t from-black/75 via-black/20 to-transparent p-3.5">
+          <div className="absolute inset-0 bg-black/40" />
+          <div className="absolute inset-x-0 bottom-0 p-3.5">
             <p className="text-xs font-bold text-white">{miniCard1Title}</p>
             <p className="text-[11px] text-white/80">{miniCard1Sub}</p>
           </div>
@@ -81,16 +82,17 @@ export function HeroMediaCollage({
 
         <Link
           href="/destinations"
-          className="group relative aspect-[16/10] overflow-hidden rounded-2xl border border-border bg-card shadow-md"
+          className="group relative aspect-16/10 overflow-hidden rounded-2xl bg-[#0D1117]"
         >
           <Image
             src="/images/country-uk-europe.jpg"
-            alt="UK, Germany, UAE, Canada and Japan career destinations"
+            alt="Worldwide legal career destinations"
             fill
-            sizes="(max-width: 768px) 50vw, 25vw"
+            sizes="(max-width: 480px) 100vw, (max-width: 768px) 50vw, 25vw"
             className="object-cover transition-transform duration-500 group-hover:scale-105"
           />
-          <div className="absolute inset-x-0 bottom-0 bg-linear-to-t from-black/75 via-black/20 to-transparent p-3.5">
+          <div className="absolute inset-0 bg-black/40" />
+          <div className="absolute inset-x-0 bottom-0 p-3.5">
             <p className="text-xs font-bold text-white">{miniCard2Title}</p>
             <p className="text-[11px] text-white/80">{miniCard2Sub}</p>
           </div>

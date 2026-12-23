@@ -38,17 +38,17 @@ export function AboutUsSection() {
         <div className="relative z-10 grid items-center gap-10 lg:grid-cols-12">
           {/* Left: Multi-Image Visual Founder Collage */}
           <FadeIn className="lg:col-span-6">
-            <div className="grid grid-cols-12 gap-3.5">
+            <div className="grid grid-cols-1 gap-3.5 xs:grid-cols-12">
               {/* Main Founder Portrait */}
-              <div className="relative col-span-8 aspect-4/5 overflow-hidden rounded-3xl bg-[#0D1117]">
+              <div className="relative aspect-4/4 overflow-hidden rounded-3xl bg-[#0D1117] xs:col-span-8 xs:aspect-4/5">
                 <Image
                   src="/images/abdurrahman.jpg"
                   alt="Abdur Rahman — Founder of HELPER"
                   fill
-                  sizes="(max-width: 1024px) 66vw, 32vw"
+                  sizes="(max-width: 480px) 100vw, (max-width: 1024px) 66vw, 32vw"
                   className="object-cover object-top"
                 />
-                <div className="absolute inset-x-3 bottom-3 rounded-2xl border border-white/15 bg-[#07130E]/90 p-3.5 text-white backdrop-blur-md">
+                <div className="absolute inset-x-3 bottom-3 rounded-2xl bg-[#07130E]/90 p-3.5 text-white backdrop-blur-md">
                   <p className="inline-flex items-center gap-1.5 font-display text-sm font-bold sm:text-base">
                     {isBn ? "আবদুর রহমান" : "Abdur Rahman"}
                     <BadgeCheck className="h-4 w-4 text-emerald-400" />
@@ -61,13 +61,13 @@ export function AboutUsSection() {
               </div>
 
               {/* Right Mini Supporting Visuals */}
-              <div className="col-span-4 flex flex-col gap-3.5">
-                <div className="relative flex-1 overflow-hidden rounded-3xl bg-muted">
+              <div className="grid grid-cols-2 gap-3.5 xs:col-span-4 xs:flex xs:flex-col">
+                <div className="relative min-h-36 flex-1 overflow-hidden rounded-3xl bg-muted">
                   <Image
                     src="/images/cv-documents-desk.jpg"
                     alt="Legal documents and ATS CV"
                     fill
-                    sizes="(max-width: 1024px) 33vw, 18vw"
+                    sizes="(max-width: 480px) 50vw, (max-width: 1024px) 33vw, 18vw"
                     className="object-cover"
                   />
                   <span className="absolute bottom-2.5 left-2.5 rounded-full bg-primary px-2.5 py-0.5 text-[10px] font-bold text-primary-foreground">
@@ -75,7 +75,7 @@ export function AboutUsSection() {
                   </span>
                 </div>
 
-                <div className="flex flex-1 flex-col justify-between rounded-3xl bg-secondary p-4">
+                <div className="flex min-h-36 flex-1 flex-col justify-between rounded-3xl bg-secondary p-4">
                   <BdFlagIcon className="h-4 w-6" />
                   <div>
                     <p className="font-display text-xl font-extrabold text-primary">

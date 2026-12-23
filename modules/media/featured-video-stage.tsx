@@ -25,7 +25,7 @@ export function FeaturedVideoStage({
         onClick={() => setOpen(true)}
         className="group relative block w-full overflow-hidden rounded-3xl bg-[#0D1117] text-left transition-transform duration-300 hover:-translate-y-0.5 cursor-pointer"
       >
-        <div className="relative aspect-16/10 w-full sm:aspect-21/9">
+        <div className="relative min-h-72 w-full sm:aspect-16/9 lg:aspect-21/9">
           <Image
             src={video.thumbnail}
             alt={video.title}

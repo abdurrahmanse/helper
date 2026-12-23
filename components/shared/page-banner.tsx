@@ -120,8 +120,8 @@ export function PageBanner({
               </p>
 
               {/* Solid multi-color stat tiles */}
-              <div className="grid grid-cols-3 gap-3 pt-2">
-                <div className="rounded-2xl border border-border bg-card p-3.5 shadow-2xs">
+              <div className="grid grid-cols-3 gap-2.5 pt-2 sm:gap-3">
+                <div className="rounded-2xl bg-card p-3 sm:p-3.5">
                   <FileCheck2 className="h-4.5 w-4.5 text-brand-teal" />
                   <p className="mt-2 font-display text-xl font-extrabold text-brand-teal">
                     {isBn ? "৬টি" : "6"}
@@ -156,36 +156,36 @@ export function PageBanner({
               initial={{ opacity: 0, scale: 0.98 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ duration: 0.4, delay: 0.05 }}
-              className="grid grid-cols-12 gap-3 lg:col-span-6"
+              className="grid grid-cols-1 gap-3 xs:grid-cols-12 lg:col-span-6"
             >
-              <div className="relative col-span-7 aspect-4/5 overflow-hidden rounded-3xl border border-border bg-[#0D1117] shadow-md">
+              <div className="relative aspect-16/10 overflow-hidden rounded-3xl bg-[#0D1117] xs:col-span-7 xs:aspect-4/5">
                 <Image
                   src="/images/cv-documents-desk.jpg"
                   alt="International CV and legal documents"
                   fill
                   preload
-                  sizes="(max-width: 1024px) 60vw, 30vw"
+                  sizes="(max-width: 480px) 100vw, (max-width: 1024px) 60vw, 30vw"
                   className="object-cover"
                 />
-                <span className="absolute left-3 top-3 inline-flex items-center gap-1.5 rounded-full bg-brand-teal px-3 py-1 text-[11px] font-bold text-white shadow-sm">
+                <span className="absolute left-3 top-3 inline-flex items-center gap-1.5 rounded-full bg-brand-teal px-3 py-1 text-[11px] font-bold text-white">
                   <FileCheck2 className="h-3.5 w-3.5" />
                   {isBn ? "ATS সিভি" : "ATS CV"}
                 </span>
               </div>
-              <div className="col-span-5 flex flex-col gap-3">
-                <div className="relative flex-1 overflow-hidden rounded-3xl border border-border bg-card shadow-md">
+              <div className="grid grid-cols-2 gap-3 xs:col-span-5 xs:flex xs:flex-col">
+                <div className="relative min-h-36 flex-1 overflow-hidden rounded-3xl bg-card">
                   <Image
                     src="/images/visual-cv-passport.svg"
                     alt="Passport and BMET legal clearance"
                     fill
-                    sizes="(max-width: 1024px) 40vw, 20vw"
+                    sizes="(max-width: 480px) 50vw, (max-width: 1024px) 40vw, 20vw"
                     className="object-cover"
                   />
                   <span className="absolute bottom-2.5 left-2.5 rounded-full bg-accent px-2.5 py-0.5 text-[10px] font-bold text-white">
                     {isBn ? "পাসপোর্ট ও BMET" : "Passport & BMET"}
                   </span>
                 </div>
-                <div className="relative flex-1 overflow-hidden rounded-3xl border border-border bg-card shadow-md">
+                <div className="relative min-h-36 flex-1 overflow-hidden rounded-3xl bg-card">
                   <Image
                     src="/images/visual-direct-apply.svg"
                     alt="Direct overseas job applications"
