@@ -31,8 +31,10 @@ export const assessmentSchema = z.object({
 
 export type AssessmentFormValues = z.infer<typeof assessmentSchema>;
 
-export interface AssessmentActionResult {
-  ok: boolean;
-  referenceCode?: string;
-  message: string;
-}
+export const assessmentResponseSchema = z.object({
+  ok: z.boolean(),
+  referenceCode: z.string().optional(),
+  message: z.string(),
+});
+
+export type AssessmentActionResult = z.infer<typeof assessmentResponseSchema>;

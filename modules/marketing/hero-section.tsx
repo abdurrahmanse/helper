@@ -41,7 +41,12 @@ export function HeroSection() {
             </div>
 
             <div className="flex flex-wrap items-center gap-3 pt-1">
-              <Button asChild size="lg" className="rounded-full px-6 shadow-md">
+              <Button
+                asChild
+                variant="accent"
+                size="lg"
+                className="rounded-full px-6 shadow-md"
+              >
                 <Link href="/videos">
                   <Play className="h-4 w-4 fill-current" />
                   {t.ctaPrimary}

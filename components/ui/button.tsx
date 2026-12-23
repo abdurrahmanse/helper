@@ -12,6 +12,8 @@ const buttonVariants = cva(
           "bg-primary text-primary-foreground shadow-sm hover:bg-primary/90 active:scale-[0.98]",
         accent:
           "bg-accent text-accent-foreground shadow-sm hover:bg-accent/90 active:scale-[0.98]",
+        teal:
+          "bg-teal text-white shadow-sm hover:bg-teal/90 active:scale-[0.98]",
         destructive:
           "bg-destructive text-destructive-foreground shadow-sm hover:bg-destructive/90",
         outline:

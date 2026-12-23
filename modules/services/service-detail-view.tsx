@@ -1,7 +1,7 @@
 "use client";
 
 import type { ServiceItem } from "@/modules/services/types";
-import { serviceItems } from "@/modules/services/data";
+import { useServicesQuery } from "@/modules/services/hooks";
 import { useLocale } from "@/providers/locale-provider";
 import { Container } from "@/components/shared/container";
 import { Separator } from "@/components/ui/separator";
@@ -13,7 +13,8 @@ import { RelatedServicesStrip } from "@/modules/services/related-services-strip"
 export function ServiceDetailView({ service }: { service: ServiceItem }) {
   const { locale } = useLocale();
   const isBn = locale === "bn";
-  const related = serviceItems.filter((s) => s.id !== service.id).slice(0, 3);
+  const { data: allServices = [] } = useServicesQuery();
+  const related = allServices.filter((s) => s.id !== service.id).slice(0, 3);
 
   return (
     <div className="py-12 sm:py-16">

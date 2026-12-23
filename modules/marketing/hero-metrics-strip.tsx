@@ -2,7 +2,11 @@
 
 import { BadgeCheck, Globe2, Video } from "lucide-react";
 
-const metricIcons = [Video, Globe2, BadgeCheck];
+const metricStyles = [
+  { icon: Video, color: "text-accent" },
+  { icon: Globe2, color: "text-teal" },
+  { icon: BadgeCheck, color: "text-gold" },
+];
 
 interface MetricItem {
   readonly value: string;
@@ -17,12 +21,12 @@ export function HeroMetricsStrip({
   return (
     <div className="grid grid-cols-1 gap-4 border-t border-border pt-6 xs:grid-cols-3">
       {metrics.map((m, idx) => {
-        const Icon = metricIcons[idx % metricIcons.length];
+        const { icon: Icon, color } = metricStyles[idx % metricStyles.length];
         return (
           <div key={m.label} className="space-y-1">
             <div className="flex items-center gap-2">
-              <Icon className="h-4 w-4 text-accent" />
-              <p className="font-display text-2xl font-bold text-primary sm:text-3xl">
+              <Icon className={`h-4 w-4 ${color}`} />
+              <p className="font-display text-2xl font-bold text-foreground sm:text-3xl">
                 {m.value}
               </p>
             </div>

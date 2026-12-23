@@ -9,6 +9,8 @@ const iconBoxVariants = cva(
       variant: {
         primary: "bg-primary text-primary-foreground",
         secondary: "bg-secondary text-primary",
+        accent: "bg-accent/12 text-accent",
+        teal: "bg-teal-soft text-teal",
         muted: "bg-muted text-muted-foreground",
       },
       size: {

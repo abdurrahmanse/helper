@@ -13,6 +13,7 @@ import {
 import { FadeIn } from "@/components/motion/fade-in";
 
 const pillarIcons = [ShieldCheck, Scale, Globe];
+const pillarVariants = ["teal", "accent", "primary"] as const;
 
 export function AboutUsSection() {
   const { locale } = useLocale();
@@ -59,7 +60,10 @@ export function AboutUsSection() {
                   key={item.title}
                   className="flex items-start gap-3.5 rounded-2xl border border-border bg-card p-4 shadow-xs"
                 >
-                  <IconBox variant="primary" size="md">
+                  <IconBox
+                    variant={pillarVariants[idx % pillarVariants.length]}
+                    size="md"
+                  >
                     <Icon className="h-5 w-5" />
                   </IconBox>
                   <div>

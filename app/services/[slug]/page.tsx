@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import {
   ServiceDetailView,
-  getServiceById,
+  servicesRepository,
   serviceItems,
 } from "@/modules/services";
 
@@ -16,7 +16,7 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
-  const service = getServiceById(slug);
+  const service = await servicesRepository.getBySlug(slug);
   if (!service) {
     return { title: "Service Not Found" };
   }
@@ -32,7 +32,7 @@ export default async function ServiceDetailPage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const service = getServiceById(slug);
+  const service = await servicesRepository.getBySlug(slug);
 
   if (!service) {
     notFound();

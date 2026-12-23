@@ -9,8 +9,12 @@ export { ContactSection } from "@/modules/marketing/contact-section";
 export { BeforeAfterCvShowcase } from "@/modules/marketing/before-after-cv-showcase";
 export { OfficialPortalsStrip } from "@/modules/marketing/official-portals-strip";
 export { QuickPathwayFinder } from "@/modules/marketing/quick-pathway-finder";
-export { contactRepository } from "@/modules/marketing/repository";
-export { useContactMutation } from "@/modules/marketing/hooks";
+export { contactRepository, marketingRepository } from "@/modules/marketing/repository";
+export {
+  useContactMutation,
+  usePortalsQuery,
+  useTestimonialsQuery,
+} from "@/modules/marketing/hooks";
 export {
   contactInquirySchema,
   contactResponseSchema,

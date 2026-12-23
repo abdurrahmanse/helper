@@ -4,16 +4,18 @@ import * as React from "react";
 import useEmblaCarousel from "embla-carousel-react";
 import Autoplay from "embla-carousel-autoplay";
 import { BadgeCheck, ChevronLeft, ChevronRight, Quote, Star } from "lucide-react";
-import { testimonialsData } from "@/data/testimonials";
 import { getCopy } from "@/data/i18n";
+import { useTestimonialsQuery } from "@/modules/marketing/hooks";
 import { useLocale } from "@/providers/locale-provider";
-import { Section, SectionHeader } from "@/components/shared";
+import { QueryBoundary, Section, SectionHeader } from "@/components/shared";
+import { TestimonialsSkeleton } from "@/components/skeletons";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 
 export function TestimonialsCarousel() {
   const { locale } = useLocale();
   const t = getCopy(locale).testimonials;
+  const { data: stories = [], isPending, isError, refetch } = useTestimonialsQuery();
   const [emblaRef, emblaApi] = useEmblaCarousel(
     { loop: true, align: "start" },
     [Autoplay({ delay: 5000, stopOnInteraction: true })]
@@ -49,9 +51,15 @@ export function TestimonialsCarousel() {
           </div>
         </div>
 
-        <div className="overflow-hidden" ref={emblaRef}>
-          <div className="flex -ml-5">
-            {testimonialsData.map((item) => (
+        <QueryBoundary
+          isLoading={isPending}
+          isError={isError}
+          onRetry={() => refetch()}
+          fallback={<TestimonialsSkeleton />}
+        >
+          <div className="overflow-hidden" ref={emblaRef}>
+            <div className="flex -ml-5">
+              {stories.map((item) => (
               <div
                 key={item.id}
                 className="min-w-0 shrink-0 grow-0 basis-full pl-5 md:basis-1/2 lg:basis-1/3"
@@ -91,9 +99,10 @@ export function TestimonialsCarousel() {
                   </div>
                 </div>
               </div>
-            ))}
+              ))}
+          </div>
         </div>
-      </div>
+      </QueryBoundary>
     </Section>
   );
 }

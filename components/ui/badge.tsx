@@ -11,10 +11,12 @@ const badgeVariants = cva(
         secondary:
           "border-transparent bg-secondary text-secondary-foreground",
         accent:
-          "border-accent/20 bg-accent/12 text-accent",
+          "border-accent/25 bg-accent/12 text-accent",
+        teal:
+          "border-teal/25 bg-teal-soft text-teal",
         outline: "border-border text-foreground",
         success:
-          "border-emerald-500/25 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300",
+          "border-teal/25 bg-teal-soft text-teal",
       },
     },
     defaultVariants: {

@@ -3,14 +3,12 @@
 import * as React from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import confetti from "canvas-confetti";
 import { Send } from "lucide-react";
-import { toast } from "sonner";
 import {
   assessmentSchema,
   type AssessmentFormValues,
 } from "@/modules/assessment/schema";
-import { submitAssessmentAction } from "@/modules/assessment/actions";
+import { useAssessmentMutation } from "@/modules/assessment/hooks";
 import { AssessmentSuccessCard } from "@/modules/assessment/assessment-success-card";
 import { AssessmentSelectFields } from "@/modules/assessment/assessment-select-fields";
 import { ActionButton, FormField } from "@/components/shared";
@@ -26,7 +24,6 @@ import {
 
 export function AssessmentForm() {
   const [submittedRef, setSubmittedRef] = React.useState<string | null>(null);
-  const [isPending, startTransition] = React.useTransition();
 
   const {
     register,
@@ -48,19 +45,10 @@ export function AssessmentForm() {
     },
   });
 
-  const onSubmit = (values: AssessmentFormValues) => {
-    startTransition(async () => {
-      const result = await submitAssessmentAction(values);
-      if (result.ok && result.referenceCode) {
-        setSubmittedRef(result.referenceCode);
-        confetti({ particleCount: 80, spread: 65, origin: { y: 0.65 } });
-        toast.success(result.message);
-        reset();
-      } else {
-        toast.error(result.message);
-      }
-    });
-  };
+  const { mutate, isPending } = useAssessmentMutation((refCode) => {
+    setSubmittedRef(refCode);
+    reset();
+  });
 
   if (submittedRef) {
     return (
@@ -81,7 +69,7 @@ export function AssessmentForm() {
         </CardDescription>
       </CardHeader>
       <CardContent>
-        <form onSubmit={handleSubmit(onSubmit)} className="space-y-5">
+        <form onSubmit={handleSubmit((v) => mutate(v))} className="space-y-5">
           <div className="grid gap-4 sm:grid-cols-3">
             <FormField
               id="fullName"

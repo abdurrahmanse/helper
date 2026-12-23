@@ -15,3 +15,28 @@ export const contactResponseSchema = z.object({
 });
 
 export type ContactInquiryResponse = z.infer<typeof contactResponseSchema>;
+
+export const officialPortalSchema = z.object({
+  name: z.string(),
+  region: z.string(),
+  regionBn: z.string(),
+  role: z.string(),
+  roleBn: z.string(),
+  url: z.string(),
+});
+
+export const officialPortalListSchema = z.array(officialPortalSchema);
+
+export const testimonialSchema = z.object({
+  id: z.string(),
+  name: z.string(),
+  nameBn: z.string(),
+  initials: z.string(),
+  role: z.string(),
+  roleBn: z.string(),
+  quote: z.string(),
+  quoteBn: z.string(),
+});
+
+export const testimonialListSchema = z.array(testimonialSchema);
+export type TestimonialItem = z.infer<typeof testimonialSchema>;

@@ -9,7 +9,12 @@ export class ApiError extends Error {
   code: string;
   details?: unknown;
 
-  constructor(message: string, status = 500, code = "API_ERROR", details?: unknown) {
+  constructor(
+    message: string,
+    status = 500,
+    code = "API_ERROR",
+    details?: unknown
+  ) {
     super(message);
     this.name = "ApiError";
     this.status = status;
@@ -29,7 +34,7 @@ export const apiClient = axios.create({
 
 apiClient.interceptors.request.use((config) => {
   if (typeof window !== "undefined") {
-    const locale = window.localStorage.getItem("helper-locale") ?? "en";
+    const locale = window.localStorage.getItem("helper-locale") ?? "bn";
     config.headers.set("X-Locale", locale);
 
     const token = window.localStorage.getItem("helper-auth-token");
@@ -42,7 +47,9 @@ apiClient.interceptors.request.use((config) => {
 
 apiClient.interceptors.response.use(
   (response) => response,
-  (error: AxiosError<{ message?: string; code?: string; details?: unknown }>) => {
+  (
+    error: AxiosError<{ message?: string; code?: string; details?: unknown }>
+  ) => {
     const status = error.response?.status ?? 500;
     const message =
       error.response?.data?.message ||
@@ -55,22 +62,26 @@ apiClient.interceptors.response.use(
   }
 );
 
-export async function apiGet<T>(
-  url: string,
-  schema: ZodType<T>,
-  config?: AxiosRequestConfig
-): Promise<T> {
-  const { data } = await apiClient.get(url, config);
+function parseWithSchema<T>(data: unknown, schema: ZodType<T>, label: string): T {
   const parsed = schema.safeParse(data);
   if (!parsed.success) {
     throw new ApiError(
-      "API response failed schema validation.",
+      `${label} failed schema validation.`,
       502,
       "SCHEMA_VALIDATION_ERROR",
       parsed.error.flatten()
     );
   }
   return parsed.data;
+}
+
+export async function apiGet<T>(
+  url: string,
+  schema: ZodType<T>,
+  config?: AxiosRequestConfig
+): Promise<T> {
+  const { data } = await apiClient.get(url, config);
+  return parseWithSchema(data, schema, `GET ${url}`);
 }
 
 export async function apiPost<TReq, TRes>(
@@ -80,14 +91,34 @@ export async function apiPost<TReq, TRes>(
   config?: AxiosRequestConfig
 ): Promise<TRes> {
   const { data } = await apiClient.post(url, payload, config);
-  const parsed = schema.safeParse(data);
-  if (!parsed.success) {
-    throw new ApiError(
-      "API mutation response failed schema validation.",
-      502,
-      "SCHEMA_VALIDATION_ERROR",
-      parsed.error.flatten()
-    );
-  }
-  return parsed.data;
+  return parseWithSchema(data, schema, `POST ${url}`);
+}
+
+export async function apiPut<TReq, TRes>(
+  url: string,
+  payload: TReq,
+  schema: ZodType<TRes>,
+  config?: AxiosRequestConfig
+): Promise<TRes> {
+  const { data } = await apiClient.put(url, payload, config);
+  return parseWithSchema(data, schema, `PUT ${url}`);
+}
+
+export async function apiPatch<TReq, TRes>(
+  url: string,
+  payload: TReq,
+  schema: ZodType<TRes>,
+  config?: AxiosRequestConfig
+): Promise<TRes> {
+  const { data } = await apiClient.patch(url, payload, config);
+  return parseWithSchema(data, schema, `PATCH ${url}`);
+}
+
+export async function apiDelete<TRes>(
+  url: string,
+  schema: ZodType<TRes>,
+  config?: AxiosRequestConfig
+): Promise<TRes> {
+  const { data } = await apiClient.delete(url, config);
+  return parseWithSchema(data, schema, `DELETE ${url}`);
 }

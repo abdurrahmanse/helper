@@ -8,6 +8,7 @@ import { IconBox, Section, SectionHeader } from "@/components/shared";
 import { FadeIn } from "@/components/motion/fade-in";
 
 const stepIcons = [ClipboardList, FilePenLine, FolderCheck, Send];
+const stepVariants = ["secondary", "accent", "teal", "primary"] as const;
 
 export function HowItWorksSection() {
   const { locale } = useLocale();
@@ -31,7 +32,10 @@ export function HowItWorksSection() {
               <FadeIn key={s.num} delay={idx * 0.06}>
                 <div className="flex h-full flex-col justify-between rounded-2xl border border-border bg-card p-6 shadow-xs transition-all duration-300 hover:-translate-y-1 hover:border-primary/40 hover:shadow-lg">
                   <div className="flex items-center justify-between">
-                    <IconBox variant="secondary" size="md">
+                    <IconBox
+                      variant={stepVariants[idx % stepVariants.length]}
+                      size="md"
+                    >
                       <Icon className="h-5 w-5" />
                     </IconBox>
                     <span className="font-mono text-xs font-bold text-muted-foreground">
