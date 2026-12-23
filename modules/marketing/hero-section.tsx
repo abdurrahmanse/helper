@@ -1,7 +1,15 @@
 "use client";
 
 import Link from "next/link";
-import { ArrowUpRight, Play, Sparkles } from "lucide-react";
+import {
+  ArrowUpRight,
+  Briefcase,
+  FileCheck2,
+  Globe2,
+  Play,
+  Sparkles,
+  Stamp,
+} from "lucide-react";
 import { siteConfig } from "@/config/site";
 import { getCopy } from "@/config/translations";
 import { useLocale } from "@/providers/locale-provider";
@@ -14,15 +22,16 @@ import { HeroMediaCollage } from "@/modules/marketing/hero-media-collage";
 
 export function HeroSection() {
   const { locale } = useLocale();
+  const isBn = locale === "bn";
   const t = getCopy(locale).hero;
 
   return (
     <section className="relative overflow-hidden border-b border-border bg-radial-glow">
       <div className="bg-grid-pattern pointer-events-none absolute inset-0 opacity-45" />
 
-      <Container className="relative py-14 sm:py-20 lg:py-24">
-        <div className="grid items-center gap-12 lg:grid-cols-12">
-          <FadeIn className="lg:col-span-6 space-y-6">
+      <Container className="relative py-12 sm:py-16 lg:py-20">
+        <div className="grid items-center gap-10 lg:grid-cols-12">
+          <FadeIn className="lg:col-span-6 space-y-5">
             <HeroMentorBar label={t.mentorBadge} />
 
             <div className="space-y-3">
@@ -30,14 +39,30 @@ export function HeroSection() {
                 <Sparkles className="h-3.5 w-3.5" />
                 {siteConfig.name} — {t.tagline}
               </p>
-              <h1 className="font-display text-3xl font-extrabold tracking-tight text-foreground sm:text-5xl lg:text-[3.35rem] lg:leading-[1.08]">
+              <h1 className="font-display text-3xl font-extrabold tracking-tight text-foreground sm:text-5xl lg:text-[3.25rem] lg:leading-[1.08]">
                 {t.titlePrefix}{" "}
                 <span className="text-accent">{t.titleHighlight}</span>{" "}
                 {t.titleSuffix}
               </h1>
-              <p className="max-w-xl text-base text-muted-foreground sm:text-lg leading-relaxed">
+              <p className="max-w-lg text-sm text-muted-foreground sm:text-base leading-relaxed">
                 {t.description}
               </p>
+            </div>
+
+            {/* Expressive 3-icon service summary chips */}
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-border bg-card px-3 py-1 text-xs font-semibold text-foreground shadow-2xs">
+                <FileCheck2 className="h-3.5 w-3.5 text-brand-teal" />
+                {isBn ? "সিভি ও প্রোফাইল" : "CV & Profile"}
+              </span>
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-border bg-card px-3 py-1 text-xs font-semibold text-foreground shadow-2xs">
+                <Stamp className="h-3.5 w-3.5 text-accent" />
+                {isBn ? "পাসপোর্ট ও ডকুমেন্টস" : "Passport & Docs"}
+              </span>
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-border bg-card px-3 py-1 text-xs font-semibold text-foreground shadow-2xs">
+                <Globe2 className="h-3.5 w-3.5 text-brand-gold" />
+                {isBn ? "সরাসরি বিদেশে আবেদন" : "Direct Global Jobs"}
+              </span>
             </div>
 
             <div className="flex flex-wrap items-center gap-3 pt-1">
@@ -59,6 +84,7 @@ export function HeroSection() {
                 className="rounded-full px-6"
               >
                 <Link href="/services">
+                  <Briefcase className="h-4 w-4 text-brand-teal" />
                   {t.ctaSecondary}
                   <ArrowUpRight className="h-4 w-4" />
                 </Link>

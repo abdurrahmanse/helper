@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { Globe, Scale, ShieldCheck } from "lucide-react";
+import { Globe, Quote, Scale, ShieldCheck, UserCheck } from "lucide-react";
 import { getCopy } from "@/config/translations";
 import { useLocale } from "@/providers/locale-provider";
 import {
@@ -20,11 +20,11 @@ export function AboutUsSection() {
   const t = getCopy(locale).about;
 
   return (
-    <Section id="about" tone="muted">
+    <Section id="about">
       <div className="grid items-center gap-12 lg:grid-cols-12">
         <FadeIn className="lg:col-span-6">
           <div className="relative">
-            <div className="relative aspect-[4/3] overflow-hidden rounded-3xl border border-border bg-card shadow-lg">
+            <div className="relative aspect-4/3 overflow-hidden rounded-3xl border border-border bg-card shadow-lg">
               <Image
                 src="/images/abdurrahman.jpg"
                 alt="Abdur Rahman — Founder & Global Career Mentor at HELPER"
@@ -34,12 +34,14 @@ export function AboutUsSection() {
               />
             </div>
 
-            <div className="mt-4 rounded-2xl border border-border bg-card p-5 shadow-md sm:ml-8 sm:-mt-12 sm:relative sm:z-10">
-              <p className="font-display text-sm font-bold text-primary">
-                {t.quote}
+            <div className="mt-4 rounded-2xl border border-border bg-card p-5 shadow-md sm:relative sm:z-10 sm:-mt-12 sm:ml-8">
+              <p className="flex items-start gap-2 font-display text-sm font-bold text-primary">
+                <Quote className="mt-0.5 h-4 w-4 shrink-0 text-accent" />
+                <span>{t.quote}</span>
               </p>
-              <p className="mt-1.5 text-xs leading-relaxed text-muted-foreground">
-                {t.disclaimer}
+              <p className="mt-1.5 flex items-center gap-1.5 text-xs leading-relaxed text-muted-foreground">
+                <ShieldCheck className="h-3.5 w-3.5 shrink-0 text-brand-teal" />
+                <span>{t.disclaimer}</span>
               </p>
             </div>
           </div>
@@ -58,7 +60,7 @@ export function AboutUsSection() {
               return (
                 <div
                   key={item.title}
-                  className="flex items-start gap-3.5 rounded-2xl border border-border bg-card p-4 shadow-xs"
+                  className="flex items-center gap-3.5 rounded-2xl border border-border bg-card p-4 shadow-xs transition-colors hover:border-accent/40"
                 >
                   <IconBox
                     variant={pillarVariants[idx % pillarVariants.length]}
@@ -70,9 +72,7 @@ export function AboutUsSection() {
                     <h3 className="text-sm font-bold text-foreground">
                       {item.title}
                     </h3>
-                    <p className="mt-0.5 text-xs leading-relaxed text-muted-foreground">
-                      {item.text}
-                    </p>
+                    <p className="text-xs text-muted-foreground">{item.text}</p>
                   </div>
                 </div>
               );
@@ -80,6 +80,7 @@ export function AboutUsSection() {
           </div>
 
           <ActionButton href="/about" variant="outline" showArrow>
+            <UserCheck className="h-4 w-4 text-brand-teal" />
             {t.readMore}
           </ActionButton>
         </FadeIn>

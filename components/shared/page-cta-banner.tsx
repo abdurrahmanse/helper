@@ -1,6 +1,6 @@
 "use client";
 
-import { MessageCircle, Sparkles } from "lucide-react";
+import { MessageCircle, Send, ShieldCheck, Sparkles } from "lucide-react";
 import { siteConfig } from "@/config/site";
 import { useLocale } from "@/providers/locale-provider";
 import { ActionButton, Container } from "@/components/shared";
@@ -13,29 +13,29 @@ export function PageCtaBanner() {
   )}`;
 
   return (
-    <section className="border-t border-border bg-secondary/40 py-14">
+    <section className="border-t border-border bg-secondary/40 py-12">
       <Container>
         <div className="flex flex-col items-start justify-between gap-6 rounded-3xl border border-border bg-card p-6 shadow-xs sm:p-8 lg:flex-row lg:items-center">
-          <div className="space-y-1.5">
+          <div className="space-y-2">
             <span className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-accent">
               <Sparkles className="h-3.5 w-3.5" />
-              {isBn ? "ব্যক্তিগত গাইডেন্স" : "Personal Guidance"}
+              {isBn ? "সরাসরি গাইডেন্স" : "Direct Guidance"}
             </span>
             <h2 className="font-display text-2xl font-bold text-foreground">
-              {isBn
-                ? "আপনার পরবর্তী ধাপ নিয়ে কোনো প্রশ্ন আছে?"
-                : "Have Questions About Your Next Step?"}
+              {isBn ? "সাহায্য প্রয়োজন? সরাসরি যোগাযোগ করুন" : "Need Help? Reach Out Directly"}
             </h2>
-            <p className="text-xs text-muted-foreground sm:text-sm">
+            <p className="inline-flex items-center gap-1.5 text-xs text-muted-foreground sm:text-sm">
+              <ShieldCheck className="h-4 w-4 shrink-0 text-brand-teal" />
               {isBn
-                ? "সরাসরি হোয়াটসঅ্যাপে অথবা কন্টাক্ট পেজে বার্তা পাঠান—কোনো দালাল বা কমিশন ছাড়াই।"
-                : "Message directly on WhatsApp or via the contact desk—independent guidance with zero brokers."}
+                ? "সিভি, ডকুমেন্ট ও বিদেশে চাকরি খোঁজার স্বচ্ছ গাইড।"
+                : "Clear guidance for CVs, documents & global job search."}
             </p>
           </div>
 
           <div className="flex flex-wrap gap-3">
             <ActionButton href="/contact" size="lg" showArrow>
-              {isBn ? "যোগাযোগ করুন" : "Contact Desk"}
+              <Send className="h-4 w-4" />
+              {isBn ? "যোগাযোগ করুন" : "Contact"}
             </ActionButton>
             <ActionButton
               href={waHref}

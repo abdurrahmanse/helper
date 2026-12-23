@@ -4,10 +4,8 @@ export const servicesPageData = {
     eyebrowBn: "সার্ভিস ও গাইডেন্স",
     title: "Everything You Need to Apply Abroad",
     titleBn: "বিদেশে আবেদনের সম্পূর্ণ গাইডলাইন",
-    description:
-      "CVs, passports, document attestation, licensing, and direct applications — step by step, without middlemen.",
-    descriptionBn:
-      "সিভি, পাসপোর্ট, ডকুমেন্ট সত্যায়ন, লাইসেন্সিং ও সরাসরি আবেদন — ধাপে ধাপে, দালাল ছাড়াই।",
+    description: "CVs, passports, documents & direct job applications.",
+    descriptionBn: "সিভি, পাসপোর্ট, ডকুমেন্ট প্রসেসিং ও সরাসরি আবেদন।",
     imageBadge: "6 Visual Tracks",
     imageBadgeBn: "৬টি গাইডলাইন ট্র্যাক",
   },
@@ -30,10 +28,8 @@ export const professionsPageData = {
     eyebrowBn: "সকল পেশার গাইড",
     title: "Choose Your Profession, See the Roadmap",
     titleBn: "আপনার পেশা বেছে নিন, পথ বুঝুন",
-    description:
-      "Visual career tracks for doctors, nurses, engineers, IT specialists, hospitality staff, and skilled trades worldwide.",
-    descriptionBn:
-      "ডাক্তার, নার্স, ইঞ্জিনিয়ার, আইটি, হসপিটালিটি ও দক্ষ কারিগরি পেশার ভিজ্যুয়াল গাইড।",
+    description: "Healthcare, engineering, IT, hospitality & skilled trades.",
+    descriptionBn: "ডাক্তার, নার্স, ইঞ্জিনিয়ার, আইটি ও দক্ষ পেশা।",
     imageBadge: "All Professions",
     imageBadgeBn: "সকল পেশা",
   },
@@ -63,10 +59,8 @@ export const destinationsPageData = {
     eyebrowBn: "যেকোনো দেশ • বিশ্বব্যাপী গাইড",
     title: "Any Country, Anywhere — I Guide Your Application",
     titleBn: "নির্দিষ্ট কোনো দেশ নয় — পৃথিবীর যেকোনো দেশের গাইড",
-    description:
-      "No fixed country limits. Wherever you want to apply, I show you how to prepare documents and apply directly.",
-    descriptionBn:
-      "কোনো নির্দিষ্ট দেশে সীমাবদ্ধ নয়। আপনি যে দেশেই যেতে চান, আবেদন ও কাগজপত্র প্রসেসিং-এর সম্পূর্ণ পথ দেখাব।",
+    description: "Any country worldwide — jobs, CVs & document processing.",
+    descriptionBn: "যেকোনো দেশ — চাকরি খোঁজা, সিভি ও কাগজপত্র প্রসেসিং।",
     imageBadge: "Worldwide • Any Country",
     imageBadgeBn: "বিশ্বব্যাপী • যেকোনো দেশ",
   },
@@ -77,8 +71,8 @@ export const destinationsPageData = {
       bn: "পৃথিবীর যেকোনো গন্তব্যে যাওয়ার সহজ ও স্বচ্ছ প্রক্রিয়া",
     },
     subtitle: {
-      en: "From Europe, Middle East, North America to Asia-Pacific — tell me your target country and I will show the official application & document workflow.",
-      bn: "ইউরোপ, মধ্যপ্রাচ্য, আমেরিকা বা এশিয়া — আপনি যে দেশ থেকেই বা যে দেশেই আবেদন করতে চান, অফিশিয়াল আবেদন ও ডকুমেন্ট প্রসেস দেখিয়ে দেব।",
+      en: "Tell me your target country — I guide your CV, documents & direct application.",
+      bn: "আপনার পছন্দের দেশ জানান — সিভি, কাগজপত্র ও সরাসরি আবেদন দেখিয়ে দেব।",
     },
     ctaPrimary: { en: "Ask About Your Country", bn: "আপনার পছন্দের দেশ জানান" },
     ctaSecondary: { en: "Watch Video Guides", bn: "ভিডিও গাইড দেখুন" },
@@ -135,8 +129,8 @@ export const destinationsPageData = {
     badge: { en: "Open Worldwide", bn: "যেকোনো দেশ" },
     title: { en: "Targeting Another Country?", bn: "অন্য কোনো দেশে যেতে চান?" },
     subtitle: {
-      en: "Italy, Australia, USA, Portugal, Poland, Malaysia, South Korea, or anywhere else — message me for official application & document guidance.",
-      bn: "ইতালি, অস্ট্রেলিয়া, আমেরিকা, পর্তুগাল, পোল্যান্ড, মালয়েশিয়া বা অন্য যেকোনো দেশ — আবেদন ও ডকুমেন্ট গাইডের জন্য মেসেজ দিন।",
+      en: "Any country in the world — message me for application & document steps.",
+      bn: "পৃথিবীর যেকোনো দেশ — আবেদন ও ডকুমেন্ট প্রসেসিং-এর জন্য মেসেজ দিন।",
     },
     cta: { en: "Request Country Guide", bn: "দেশের গাইড চান" },
     quickCountries: [
@@ -164,10 +158,8 @@ export const videosPageData = {
     eyebrowBn: "ভিডিও স্টুডিও • ইউটিউব ও ফেসবুক",
     title: "Watch Real Screen-by-Screen Guides",
     titleBn: "বাস্তব ভিডিও টিউটোরিয়াল দেখুন",
-    description:
-      "Visual walkthroughs on direct job portals, ATS CVs, passport & document processing, and work visas.",
-    descriptionBn:
-      "সরাসরি আবেদন, ATS সিভি, পাসপোর্ট-ডকুমেন্ট প্রসেসিং ও ওয়ার্ক ভিসা নিয়ে সহজ ভিডিও গাইড।",
+    description: "Short video guides on jobs, CVs, passports & visas.",
+    descriptionBn: "বিদেশে চাকরি, সিভি, পাসপোর্ট ও ভিসার সহজ ভিডিও গাইড।",
     imageBadge: "YouTube & Facebook",
     imageBadgeBn: "ইউটিউব ও ফেসবুক",
   },

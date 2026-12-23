@@ -3,8 +3,8 @@ export const founderProfileData = {
     eyebrow: "ফাউন্ডার প্রোফাইল",
     name: "আবদুর রহমান",
     role: "গ্লোবাল ক্যারিয়ার গাইড • ইউটিউব ও ফেসবুক এডুকেটর",
-    headline: "মানুষকে সঠিক তথ্য দিয়ে দালাল ছাড়াই বিদেশে ক্যারিয়ার গড়তে সাহায্য করাই আমার লক্ষ্য।",
-    bio: "আমি দেখেছি অনেক যোগ্য ডাক্তার, নার্স, ইঞ্জিনিয়ার ও দক্ষ মানুষ শুধু সঠিক তথ্যের অভাবে প্রতারিত হন বা অযথা এজেন্সিতে টাকা নষ্ট করেন। HELPER-এর মাধ্যমে আমি সাপ্তাহিক ইউটিউব ও ফেসবুক ভিডিও এবং ব্যক্তিগত গাইডেন্স দিয়ে মানুষকে নিজেই আন্তর্জাতিক মানের সিভি, ডকুমেন্ট ও সরাসরি আবেদন করতে শেখাই।",
+    headline: "দালাল ছাড়াই বিদেশে চাকরি ও কাগজপত্র প্রসেসিং গাইড।",
+    bio: "ইউটিউব, ফেসবুক ও ব্যক্তিগত গাইডেন্সের মাধ্যমে মানুষকে সিভি, পাসপোর্ট, ডকুমেন্ট প্রসেসিং ও সরাসরি বিদেশি চাকরিতে আবেদন করতে সাহায্য করি।",
     locationBadge: "অনলাইন গ্লোবাল ডেস্ক • বিশ্বজুড়ে সেবা",
     metrics: [
       { value: "১৭০K+", label: "ইউটিউব ও ফেসবুক ভিউ" },
@@ -52,8 +52,8 @@ export const founderProfileData = {
     eyebrow: "Founder Profile",
     name: "Abdur Rahman",
     role: "Global Career Guide • YouTube & Facebook Educator",
-    headline: "Helping skilled professionals build global careers directly—through clarity, not middlemen.",
-    bio: "Too many qualified doctors, nurses, engineers, and skilled workers lose time and money simply because they lack clear information. Through HELPER, my weekly YouTube & Facebook tutorials, and 1-on-1 guidance, I help people craft international CVs, organize documents, and apply directly to verified global employers.",
+    headline: "Direct global job search & document processing guidance.",
+    bio: "Through YouTube, Facebook, and 1-on-1 guidance, I help people prepare CVs, process passports & documents, and apply directly for jobs abroad.",
     locationBadge: "Online Global Desk • Serving Worldwide",
     metrics: [
       { value: "170K+", label: "YouTube & FB Views" },

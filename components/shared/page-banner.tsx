@@ -1,5 +1,6 @@
 "use client";
 
+import { FileCheck2, Globe2, Sparkles, Stamp } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { VisualFrame } from "@/components/shared/visual-frame";
 import { useLocale } from "@/providers/locale-provider";
@@ -35,12 +36,16 @@ export function PageBanner({
   const isBn = locale === "bn";
 
   return (
-    <section className="relative overflow-hidden border-b border-border bg-radial-glow py-12 sm:py-16">
+    <section className="relative overflow-hidden border-b border-border bg-radial-glow py-10 sm:py-14">
       <div className="bg-grid-pattern pointer-events-none absolute inset-0 opacity-40" />
       <div className="relative mx-auto max-w-7xl px-3.5 xs:px-4 sm:px-6 lg:px-8 xl:px-10 2xl:max-w-[1400px]">
         <div className="grid items-center gap-8 lg:grid-cols-12">
-          <div className={imageSrc ? "lg:col-span-7 space-y-3" : "max-w-3xl space-y-3"}>
-            <Badge variant="accent" className="uppercase tracking-wider text-[11px]">
+          <div className={imageSrc ? "lg:col-span-7 space-y-3.5" : "max-w-3xl space-y-3.5"}>
+            <Badge
+              variant="accent"
+              className="inline-flex items-center gap-1.5 uppercase tracking-wider text-[11px]"
+            >
+              <Sparkles className="h-3 w-3" />
               {isBn && eyebrowBn ? eyebrowBn : eyebrow}
             </Badge>
             <h1 className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl lg:text-5xl">
@@ -49,6 +54,23 @@ export function PageBanner({
             <p className="text-sm text-muted-foreground sm:text-base leading-relaxed">
               {isBn && descriptionBn ? descriptionBn : description}
             </p>
+
+            {/* Minimal visual icon strip */}
+            <div className="flex flex-wrap items-center gap-2 pt-1">
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-border bg-card/85 px-3 py-1 text-xs font-medium text-foreground">
+                <FileCheck2 className="h-3.5 w-3.5 text-brand-teal" />
+                {isBn ? "সিভি গাইড" : "CV Guide"}
+              </span>
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-border bg-card/85 px-3 py-1 text-xs font-medium text-foreground">
+                <Stamp className="h-3.5 w-3.5 text-accent" />
+                {isBn ? "ডকুমেন্ট প্রসেসিং" : "Documents"}
+              </span>
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-border bg-card/85 px-3 py-1 text-xs font-medium text-foreground">
+                <Globe2 className="h-3.5 w-3.5 text-brand-gold" />
+                {isBn ? "সরাসরি আবেদন" : "Direct Jobs"}
+              </span>
+            </div>
+
             {children && <div className="pt-2">{children}</div>}
           </div>
 
