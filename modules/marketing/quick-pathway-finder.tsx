@@ -7,9 +7,9 @@ import {
   finderRoles,
   pathwaySnapshots,
   roleFocusBadges,
-  type FinderRegion,
-  type FinderRole,
 } from "@/data/pathways-finder";
+import { useMounted } from "@/hooks";
+import { useAppPreferencesStore } from "@/stores";
 import { useLocale } from "@/providers/locale-provider";
 import {
   ActionButton,
@@ -20,10 +20,16 @@ import {
 } from "@/components/shared";
 
 export function QuickPathwayFinder() {
+  const mounted = useMounted();
   const { locale } = useLocale();
   const isBn = locale === "bn";
-  const [role, setRole] = React.useState<FinderRole>("doctor");
-  const [region, setRegion] = React.useState<FinderRegion>("uk");
+  const storedRole = useAppPreferencesStore((s) => s.finderRole);
+  const storedRegion = useAppPreferencesStore((s) => s.finderRegion);
+  const setRole = useAppPreferencesStore((s) => s.setFinderRole);
+  const setRegion = useAppPreferencesStore((s) => s.setFinderRegion);
+
+  const role = mounted ? storedRole : "doctor";
+  const region = mounted ? storedRegion : "uk";
 
   const snapshot = pathwaySnapshots[region];
   const roleFocus = roleFocusBadges[role][locale];

@@ -1,6 +1,6 @@
 "use client";
 
-import { useQuery } from "@tanstack/react-query";
+import { keepPreviousData, useQuery } from "@tanstack/react-query";
 import { queryKeys } from "@/lib/query-keys";
 import { professionPathways } from "@/modules/professions/data";
 import { professionsRepository } from "@/modules/professions/repository";
@@ -16,5 +16,6 @@ export function useProfessionsQuery(sector: "all" | ProfessionSector = "all") {
     queryKey: queryKeys.professions.list(sector),
     queryFn: () => professionsRepository.getAll(sector),
     initialData,
+    placeholderData: keepPreviousData,
   });
 }

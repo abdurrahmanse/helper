@@ -1,6 +1,6 @@
 "use client";
 
-import { useQuery } from "@tanstack/react-query";
+import { keepPreviousData, useQuery } from "@tanstack/react-query";
 import { queryKeys } from "@/lib/query-keys";
 import { videoGuides } from "@/modules/media/data";
 import { mediaRepository } from "@/modules/media/repository";
@@ -16,5 +16,6 @@ export function useVideosQuery(platform: "all" | VideoPlatform = "all") {
     queryKey: queryKeys.media.list(platform),
     queryFn: () => mediaRepository.getVideos(platform),
     initialData,
+    placeholderData: keepPreviousData,
   });
 }

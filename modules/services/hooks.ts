@@ -1,6 +1,7 @@
 "use client";
 
-import { useQuery } from "@tanstack/react-query";
+import * as React from "react";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { queryKeys } from "@/lib/query-keys";
 import { serviceItems } from "@/modules/services/data";
 import { servicesRepository } from "@/modules/services/repository";
@@ -22,4 +23,19 @@ export function useServiceDetailQuery(slug: string) {
     initialData: fallback,
     enabled: Boolean(slug),
   });
+}
+
+export function usePrefetchServiceDetail() {
+  const queryClient = useQueryClient();
+
+  return React.useCallback(
+    (slug: string) => {
+      void queryClient.prefetchQuery({
+        queryKey: queryKeys.services.detail(slug),
+        queryFn: () => servicesRepository.getBySlug(slug),
+        staleTime: 60 * 1000,
+      });
+    },
+    [queryClient]
+  );
 }

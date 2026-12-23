@@ -22,6 +22,8 @@ import { GripVertical, CheckCircle2, Sparkles } from "lucide-react";
 import { toast } from "sonner";
 import { atsRuleItems, defaultCvSections } from "@/modules/cv-guide/data";
 import type { CvSectionBlock } from "@/modules/cv-guide/types";
+import { useMounted } from "@/hooks";
+import { useCvStudioStore } from "@/stores";
 import { useLocale } from "@/providers/locale-provider";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -89,13 +91,17 @@ function SortableSectionRow({
 }
 
 export function CvArchitectureStudio() {
+  const mounted = useMounted();
   const { locale } = useLocale();
   const isBn = locale === "bn";
-  const [sections, setSections] = React.useState(defaultCvSections);
-  const [checkedRules, setCheckedRules] = React.useState<string[]>([
-    "single-col",
-    "no-personal",
-  ]);
+  const storedSections = useCvStudioStore((s) => s.sections);
+  const storedRules = useCvStudioStore((s) => s.checkedRuleIds);
+  const setSections = useCvStudioStore((s) => s.setSections);
+  const toggleRule = useCvStudioStore((s) => s.toggleRule);
+  const resetOrder = useCvStudioStore((s) => s.resetOrder);
+
+  const sections = mounted ? storedSections : defaultCvSections;
+  const checkedRules = mounted ? storedRules : ["single-col", "no-personal"];
 
   const sensors = useSensors(
     useSensor(PointerSensor),
@@ -107,18 +113,10 @@ export function CvArchitectureStudio() {
   const handleDragEnd = (event: DragEndEvent) => {
     const { active, over } = event;
     if (over && active.id !== over.id) {
-      setSections((items) => {
-        const oldIndex = items.findIndex((i) => i.id === active.id);
-        const newIndex = items.findIndex((i) => i.id === over.id);
-        return arrayMove(items, oldIndex, newIndex);
-      });
+      const oldIndex = sections.findIndex((i) => i.id === active.id);
+      const newIndex = sections.findIndex((i) => i.id === over.id);
+      setSections(arrayMove(sections, oldIndex, newIndex));
     }
-  };
-
-  const toggleRule = (id: string) => {
-    setCheckedRules((prev) =>
-      prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id]
-    );
   };
 
   const atsScore = atsRuleItems.reduce(
@@ -146,7 +144,7 @@ export function CvArchitectureStudio() {
             variant="outline"
             size="sm"
             onClick={() => {
-              setSections(defaultCvSections);
+              resetOrder();
               toast.info(
                 isBn
                   ? "স্ট্যান্ডার্ড সিভি অর্ডার রিসেট হয়েছে।"

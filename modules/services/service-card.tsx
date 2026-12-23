@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { ArrowUpRight, CheckCircle2, Clock } from "lucide-react";
 import type { ServiceItem } from "@/modules/services/types";
+import { usePrefetchServiceDetail } from "@/modules/services/hooks";
 import { useLocale } from "@/providers/locale-provider";
 import {
   Card,
@@ -17,8 +18,14 @@ import { Badge } from "@/components/ui/badge";
 export function ServiceCard({ service }: { service: ServiceItem }) {
   const { locale } = useLocale();
   const isBn = locale === "bn";
+  const prefetchDetail = usePrefetchServiceDetail();
+
   return (
-    <Link href={`/services/${service.id}`} className="group block h-full">
+    <Link
+      href={`/services/${service.id}`}
+      onMouseEnter={() => prefetchDetail(service.id)}
+      className="group block h-full"
+    >
       <Card className="flex h-full flex-col transition-all duration-200 hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-md">
         <CardHeader className="space-y-3">
           <div className="flex items-center justify-between gap-2">
