@@ -2,29 +2,31 @@ import type { Metadata } from "next";
 import { PageBanner, PageCtaBanner } from "@/components/shared";
 import { Container } from "@/components/shared/container";
 import { ProfessionsExplorer } from "@/modules/professions";
+import { professionsPageData } from "@/data";
 
 export const metadata: Metadata = {
   title: "Profession Pathways",
   description:
-    "Global career roadmaps for doctors, registered nurses, pharmacists, engineers, IT specialists, hospitality staff, and skilled trades.",
+    "Visual global career roadmaps for doctors, registered nurses, pharmacists, engineers, IT specialists, hospitality staff, and skilled trades.",
 };
 
 export default function ProfessionsPage() {
+  const { banner } = professionsPageData;
   return (
     <>
       <PageBanner
-        eyebrow="All Professions"
-        eyebrowBn="সকল পেশা"
-        title="International Career Pathways by Profession"
-        titleBn="পেশা অনুযায়ী আন্তর্জাতিক ক্যারিয়ার পথ"
-        description="Filter by sector to see required licenses, language benchmarks, typical timelines, and top destination corridors."
-        descriptionBn="আপনার পেশা অনুযায়ী প্রয়োজনীয় লাইসেন্স, ভাষার যোগ্যতা, আনুমানিক সময় এবং সেরা দেশসমূহ দেখুন।"
+        eyebrow={banner.eyebrow}
+        eyebrowBn={banner.eyebrowBn}
+        title={banner.title}
+        titleBn={banner.titleBn}
+        description={banner.description}
+        descriptionBn={banner.descriptionBn}
         imageSrc="/images/visual-healthcare.svg"
         imageAlt="Global medical and skilled profession pathways"
-        imageBadge="7 Career Tracks"
-        imageBadgeBn="৭টি ক্যারিয়ার ট্র্যাক"
+        imageBadge={banner.imageBadge}
+        imageBadgeBn={banner.imageBadgeBn}
       />
-      <Container className="py-16">
+      <Container className="py-14">
         <ProfessionsExplorer />
       </Container>
       <PageCtaBanner />

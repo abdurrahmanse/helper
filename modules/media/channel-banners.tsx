@@ -1,32 +1,36 @@
 "use client";
 
+import { ArrowUpRight } from "lucide-react";
 import { FacebookIcon, YoutubeIcon } from "@/components/shared/social-icons";
 import { creatorChannels } from "@/modules/media/data";
+import { videosPageData } from "@/data";
 
 export function ChannelBanners({ isBn }: { isBn: boolean }) {
   return (
-    <div className="grid gap-4 md:grid-cols-2">
+    <div className="grid gap-3 sm:grid-cols-2">
       <a
         href={creatorChannels.youtube.url}
         target="_blank"
         rel="noopener noreferrer"
-        className="flex items-center justify-between rounded-2xl border border-border bg-card p-5 transition-colors hover:border-[#DC2626]/50"
+        className="group flex items-center justify-between rounded-2xl border border-border bg-card px-4 py-3.5 transition-all duration-200 hover:-translate-y-0.5 hover:border-[#DC2626]/50 hover:shadow-md"
       >
-        <div className="flex items-center gap-3.5">
-          <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#DC2626]/10 text-[#DC2626]">
-            <YoutubeIcon className="h-6 w-6" />
+        <div className="flex items-center gap-3">
+          <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#DC2626]/10 text-[#DC2626]">
+            <YoutubeIcon className="h-5 w-5" />
           </span>
           <div>
             <p className="text-sm font-bold text-foreground">
-              {creatorChannels.youtube.name}
+              {isBn
+                ? videosPageData.channelCta.youtube.bn
+                : videosPageData.channelCta.youtube.en}
             </p>
-            <p className="text-xs text-muted-foreground">
-              {creatorChannels.youtube.focus}
+            <p className="font-mono text-[11px] text-muted-foreground">
+              {creatorChannels.youtube.handle}
             </p>
           </div>
         </div>
-        <span className="hidden sm:inline-block font-mono text-xs font-semibold text-[#DC2626]">
-          {isBn ? "সাবস্ক্রাইব →" : "Subscribe →"}
+        <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#DC2626]/10 text-[#DC2626] transition-transform group-hover:scale-110">
+          <ArrowUpRight className="h-4 w-4" />
         </span>
       </a>
 
@@ -34,23 +38,25 @@ export function ChannelBanners({ isBn }: { isBn: boolean }) {
         href={creatorChannels.facebook.url}
         target="_blank"
         rel="noopener noreferrer"
-        className="flex items-center justify-between rounded-2xl border border-border bg-card p-5 transition-colors hover:border-[#1877F2]/50"
+        className="group flex items-center justify-between rounded-2xl border border-border bg-card px-4 py-3.5 transition-all duration-200 hover:-translate-y-0.5 hover:border-[#1877F2]/50 hover:shadow-md"
       >
-        <div className="flex items-center gap-3.5">
-          <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#1877F2]/10 text-[#1877F2]">
-            <FacebookIcon className="h-6 w-6" />
+        <div className="flex items-center gap-3">
+          <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#1877F2]/10 text-[#1877F2]">
+            <FacebookIcon className="h-5 w-5" />
           </span>
           <div>
             <p className="text-sm font-bold text-foreground">
-              {creatorChannels.facebook.name}
+              {isBn
+                ? videosPageData.channelCta.facebook.bn
+                : videosPageData.channelCta.facebook.en}
             </p>
-            <p className="text-xs text-muted-foreground">
-              {creatorChannels.facebook.focus}
+            <p className="font-mono text-[11px] text-muted-foreground">
+              {creatorChannels.facebook.handle}
             </p>
           </div>
         </div>
-        <span className="hidden sm:inline-block font-mono text-xs font-semibold text-[#1877F2]">
-          {isBn ? "ফলো করুন →" : "Follow →"}
+        <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#1877F2]/10 text-[#1877F2] transition-transform group-hover:scale-110">
+          <ArrowUpRight className="h-4 w-4" />
         </span>
       </a>
     </div>

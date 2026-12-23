@@ -16,3 +16,10 @@ export {
   type FinderRegion,
   type PathwaySnapshot,
 } from "@/data/pathways-finder";
+export { founderProfileData } from "@/data/about-profile";
+export {
+  servicesPageData,
+  professionsPageData,
+  destinationsPageData,
+  videosPageData,
+} from "@/data/visual-pages";

@@ -1,32 +1,39 @@
 import type { Metadata } from "next";
 import { PageBanner, PageCtaBanner } from "@/components/shared";
 import { Container } from "@/components/shared/container";
-import { LazyCorridorSalaryChart, DestinationsGrid } from "@/modules/destinations";
+import {
+  DestinationsGrid,
+  LazyCorridorSalaryChart,
+  WorldwideGuidanceBanner,
+} from "@/modules/destinations";
+import { destinationsPageData } from "@/data";
 
 export const metadata: Metadata = {
-  title: "Country Guides & Visa Corridors",
+  title: "Worldwide Destinations & Open Country Guidance",
   description:
-    "Compare work visa programs, PR pathways, salary benchmarks, and attestation rules across the UK, Germany, UAE, Saudi Arabia, Canada, and Japan.",
+    "No fixed country limits — direct application, CV, passport, document attestation, and work visa guidance for any country worldwide.",
 };
 
 export default function DestinationsPage() {
+  const { banner } = destinationsPageData;
   return (
     <>
       <PageBanner
-        eyebrow="Country Guides"
-        eyebrowBn="দেশভিত্তিক গাইড"
-        title="Global Destinations, Work Visas & PR Clarity"
-        titleBn="বিশ্বের প্রধান গন্তব্য, ওয়ার্ক ভিসা ও PR গাইড"
-        description="Explore official visa streams, language scores, and document attestation rules across leading international corridors."
-        descriptionBn="যুক্তরাজ্য, জার্মানি, ইউএই, সৌদি আরব, কানাডা ও জাপানের অফিশিয়াল ওয়ার্ক ভিসা, ভাষা ও ডকুমেন্ট নিয়ম জানুন।"
+        eyebrow={banner.eyebrow}
+        eyebrowBn={banner.eyebrowBn}
+        title={banner.title}
+        titleBn={banner.titleBn}
+        description={banner.description}
+        descriptionBn={banner.descriptionBn}
         imageSrc="/images/country-uk-europe.jpg"
-        imageAlt="Global destination skyline"
-        imageBadge="14 Corridors"
-        imageBadgeBn="১৪টি দেশ"
+        imageAlt="Worldwide open global destinations"
+        imageBadge={banner.imageBadge}
+        imageBadgeBn={banner.imageBadgeBn}
       />
-      <Container className="space-y-12 py-16">
-        <LazyCorridorSalaryChart />
+      <Container className="space-y-14 py-14">
+        <WorldwideGuidanceBanner />
         <DestinationsGrid />
+        <LazyCorridorSalaryChart />
       </Container>
       <PageCtaBanner />
     </>

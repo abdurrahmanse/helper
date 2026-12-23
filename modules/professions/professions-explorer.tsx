@@ -7,18 +7,12 @@ import { ProfessionCard } from "@/modules/professions/profession-card";
 import { CardGridSkeleton } from "@/components/skeletons";
 import { FilterPills, QueryBoundary } from "@/components/shared";
 import { useLocale } from "@/providers/locale-provider";
+import { professionsPageData } from "@/data";
 
-const sectors: { value: "all" | ProfessionSector; label: string; labelBn: string }[] = [
-  { value: "all", label: "All Professions", labelBn: "সব পেশা" },
-  { value: "healthcare", label: "Doctors & Nurses", labelBn: "ডাক্তার ও নার্স" },
-  { value: "engineering", label: "Engineering", labelBn: "ইঞ্জিনিয়ারিং" },
-  { value: "technology", label: "IT & Software", labelBn: "আইটি ও সফটওয়্যার" },
-  { value: "hospitality", label: "Hospitality", labelBn: "হসপিটালিটি" },
-  { value: "trades", label: "Skilled Trades", labelBn: "দক্ষ কারিগরি পেশা" },
-];
+type SectorFilter = "all" | ProfessionSector;
 
 export function ProfessionsExplorer() {
-  const [sector, setSector] = React.useState<"all" | ProfessionSector>("all");
+  const [sector, setSector] = React.useState<SectorFilter>("all");
   const { locale } = useLocale();
   const {
     data: items = [],
@@ -29,8 +23,8 @@ export function ProfessionsExplorer() {
 
   const options = React.useMemo(
     () =>
-      sectors.map((s) => ({
-        value: s.value,
+      professionsPageData.sectors.map((s) => ({
+        value: s.value as SectorFilter,
         label: locale === "bn" ? s.labelBn : s.label,
       })),
     [locale]
@@ -46,7 +40,7 @@ export function ProfessionsExplorer() {
         onRetry={() => refetch()}
         fallback={<CardGridSkeleton count={6} columns={3} withMedia />}
       >
-        <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {items.map((item) => (
             <ProfessionCard key={item.id} item={item} />
           ))}

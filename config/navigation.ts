@@ -1,10 +1,10 @@
 export type NavIconName =
   | "home"
-  | "videos"
+  | "about"
   | "services"
   | "professions"
   | "destinations"
-  | "about";
+  | "videos";
 
 export interface NavItem {
   label: string;
@@ -15,9 +15,9 @@ export interface NavItem {
 
 export const mainNavItems: NavItem[] = [
   { label: "Home", labelBn: "হোম", href: "/", icon: "home" },
-  { label: "Videos", labelBn: "ভিডিও", href: "/videos", icon: "videos" },
+  { label: "About", labelBn: "পরিচিতি", href: "/about", icon: "about" },
   { label: "Services", labelBn: "সার্ভিস", href: "/services", icon: "services" },
   { label: "Professions", labelBn: "পেশা", href: "/professions", icon: "professions" },
   { label: "Destinations", labelBn: "দেশসমূহ", href: "/destinations", icon: "destinations" },
-  { label: "About", labelBn: "পরিচিতি", href: "/about", icon: "about" },
+  { label: "Videos", labelBn: "ভিডিও", href: "/videos", icon: "videos" },
 ];

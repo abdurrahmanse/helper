@@ -5,12 +5,16 @@ import { useVideosQuery } from "@/modules/media/hooks";
 import type { VideoPlatform } from "@/modules/media/types";
 import { VideoCard } from "@/modules/media/video-card";
 import { ChannelBanners } from "@/modules/media/channel-banners";
+import { FeaturedVideoStage } from "@/modules/media/featured-video-stage";
 import { VideoGridSkeleton } from "@/components/skeletons";
 import { FilterPills, QueryBoundary } from "@/components/shared";
 import { useLocale } from "@/providers/locale-provider";
+import { videosPageData } from "@/data";
+
+type PlatformFilter = "all" | VideoPlatform;
 
 export function VideoHubExplorer() {
-  const [platform, setPlatform] = React.useState<"all" | VideoPlatform>("all");
+  const [platform, setPlatform] = React.useState<PlatformFilter>("all");
   const { locale } = useLocale();
   const isBn = locale === "bn";
   const {
@@ -21,32 +25,46 @@ export function VideoHubExplorer() {
   } = useVideosQuery(platform);
 
   const options = React.useMemo(
-    () => [
-      { value: "all" as const, label: isBn ? "সব ভিডিও" : "All Videos" },
-      { value: "youtube" as const, label: isBn ? "ইউটিউব গাইড" : "YouTube Guides" },
-      {
-        value: "facebook" as const,
-        label: isBn ? "ফেসবুক রিলস ও ভিডিও" : "Facebook Reels & Videos",
-      },
-    ],
+    () =>
+      videosPageData.filters.map((f) => ({
+        value: f.value as PlatformFilter,
+        label: isBn ? f.labelBn : f.label,
+      })),
     [isBn]
   );
 
+  const featuredVideo = videos[0];
+  const remainingVideos = videos.length > 1 ? videos.slice(1) : videos;
+
   return (
     <div className="space-y-10">
-      <ChannelBanners isBn={isBn} />
-      <FilterPills options={options} value={platform} onChange={setPlatform} />
-
       <QueryBoundary
         isLoading={isPending}
         isError={isError}
         onRetry={() => refetch()}
         fallback={<VideoGridSkeleton count={4} />}
       >
-        <div className="grid gap-6 md:grid-cols-2">
-          {videos.map((video) => (
-            <VideoCard key={video.id} video={video} />
-          ))}
+        <div className="space-y-10">
+          {featuredVideo && (
+            <FeaturedVideoStage video={featuredVideo} isBn={isBn} />
+          )}
+
+          <div className="flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
+            <FilterPills
+              options={options}
+              value={platform}
+              onChange={setPlatform}
+            />
+            <div className="lg:min-w-96">
+              <ChannelBanners isBn={isBn} />
+            </div>
+          </div>
+
+          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {remainingVideos.map((video) => (
+              <VideoCard key={video.id} video={video} />
+            ))}
+          </div>
         </div>
       </QueryBoundary>
     </div>
