@@ -106,7 +106,7 @@ export function DocumentChecklistTracker() {
       </Card>
 
       <Tabs defaultValue="all">
-        <TabsList>
+        <TabsList className="w-full justify-start sm:w-auto">
           {categoryTabs.map((tab) => (
             <TabsTrigger key={tab.value} value={tab.value}>
               {isBn ? tab.labelBn : tab.label}
@@ -129,8 +129,8 @@ export function DocumentChecklistTracker() {
                     <div
                       key={item.id}
                       className={cn(
-                        "flex items-start justify-between gap-4 rounded-xl border border-border bg-card p-4 transition-colors",
-                        checked && "border-primary/40 bg-secondary/30"
+                        "flex items-start justify-between gap-3 rounded-xl bg-card p-4 transition-colors",
+                        checked && "bg-secondary/45"
                       )}
                     >
                       <label className="flex flex-1 cursor-pointer items-start gap-3">
@@ -168,7 +168,7 @@ export function DocumentChecklistTracker() {
                         </PopoverTrigger>
                         <PopoverContent align="end" className="text-xs leading-relaxed">
                           <p className="mb-1 font-semibold text-foreground">
-                            Dhaka Desk Guidance
+                            {isBn ? "HELPER গাইডেন্স" : "HELPER Guidance"}
                           </p>
                           <p className="text-muted-foreground">{item.tip}</p>
                         </PopoverContent>

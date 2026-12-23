@@ -56,8 +56,8 @@ function SortableSectionRow({
     <div
       ref={setNodeRef}
       style={style}
-      className={`flex items-start gap-3 rounded-xl border border-border bg-card p-4 shadow-xs transition-shadow ${
-        isDragging ? "z-20 border-primary shadow-lg opacity-90" : ""
+      className={`flex items-start gap-3 rounded-xl bg-card p-4 transition-opacity ${
+        isDragging ? "z-20 ring-2 ring-primary opacity-90" : ""
       }`}
     >
       <button
@@ -126,8 +126,8 @@ export function CvArchitectureStudio() {
 
   return (
     <div className="grid gap-8 lg:grid-cols-12">
-      <div className="lg:col-span-7 space-y-4">
-        <div className="flex items-center justify-between gap-4">
+      <div className="space-y-4 lg:col-span-7">
+        <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <div>
             <h2 className="text-xl font-bold">
               {isBn
@@ -204,7 +204,7 @@ export function CvArchitectureStudio() {
                 return (
                   <label
                     key={rule.id}
-                    className="flex cursor-pointer items-start gap-3 rounded-lg border border-border/80 p-3 text-sm hover:bg-secondary/40"
+                    className="flex cursor-pointer items-start gap-3 rounded-lg bg-muted/50 p-3 text-sm hover:bg-secondary/50"
                   >
                     <Checkbox
                       checked={checked}
@@ -221,11 +221,12 @@ export function CvArchitectureStudio() {
                 );
               })}
             </div>
-            <div className="rounded-xl bg-secondary/50 p-3.5 text-xs text-muted-foreground flex items-start gap-2">
+            <div className="flex items-start gap-2 rounded-xl bg-secondary/50 p-3.5 text-xs text-muted-foreground">
               <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
               <span>
-                Need our Dhaka specialists to rewrite your CV from scratch? Book the{" "}
-                <strong className="text-foreground">Career Launchpad</strong> package.
+                {isBn
+                  ? "সিভি সাজানো নিয়ে প্রশ্নের জন্য সরাসরি কন্টাক্ট পেজে মেসেজ দিন।"
+                  : "Message the HELPER desk anytime for direct CV guidance."}
               </span>
             </div>
           </CardContent>

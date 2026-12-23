@@ -70,7 +70,7 @@ export function AssessmentForm() {
       </CardHeader>
       <CardContent>
         <form onSubmit={handleSubmit((v) => mutate(v))} className="space-y-5">
-          <div className="grid gap-4 sm:grid-cols-3">
+          <div className="grid gap-4 md:grid-cols-3">
             <FormField
               id="fullName"
               label="Full Name"

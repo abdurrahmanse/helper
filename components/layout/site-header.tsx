@@ -30,7 +30,7 @@ export function SiteHeader() {
           <span className="h-full w-20 bg-[#F42A41] sm:w-32" />
           <span className="h-full flex-1 bg-[#006A4E]" />
         </div>
-        <Container className="flex h-16 items-center justify-between gap-4">
+        <Container className="flex h-16 items-center justify-between gap-2 sm:gap-4">
           <BrandLogo />
 
           <nav
@@ -74,7 +74,7 @@ export function SiteHeader() {
             })}
           </nav>
 
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-1.5 sm:gap-2">
             <LocaleToggle />
             <ThemeToggle />
             <Button
