@@ -1,9 +1,9 @@
 import { cn } from "@/lib/utils";
 
-export type BdPattern = "flag" | "rivers" | "nakshi" | "sunburst" | "horizon";
+export type BdPattern = "flag" | "rivers" | "sunburst" | "horizon";
 
 interface BdFlagBackdropProps {
-  variant?: "canvas" | "hero" | "banner" | "card";
+  variant?: "hero" | "banner" | "card";
   pattern?: BdPattern;
   className?: string;
 }
@@ -12,7 +12,6 @@ const variantClasses: Record<
   NonNullable<BdFlagBackdropProps["variant"]>,
   string
 > = {
-  canvas: "fixed inset-0 -z-10 opacity-[0.045] dark:opacity-[0.07]",
   hero: "absolute inset-0 opacity-[0.16] dark:opacity-[0.18]",
   banner: "absolute inset-0 opacity-[0.14] dark:opacity-[0.16]",
   card: "absolute inset-0 opacity-[0.12] dark:opacity-[0.15]",
@@ -62,48 +61,7 @@ export function BdFlagBackdrop({
     );
   }
 
-  /* 2. Nakshi Kantha Heritage Stitch Weave (নকশীকাঁথা মোটিফ) */
-  if (pattern === "nakshi") {
-    return (
-      <svg
-        aria-hidden="true"
-        viewBox="0 0 800 400"
-        preserveAspectRatio="xMidYMid slice"
-        className={baseClass}
-      >
-        <defs>
-          <pattern
-            id="bd-nakshi-weave"
-            width="80"
-            height="80"
-            patternUnits="userSpaceOnUse"
-          >
-            <path
-              d="M40 6 L74 40 L40 74 L6 40 Z"
-              fill="none"
-              stroke="#006A4E"
-              strokeWidth="1.5"
-              strokeDasharray="4 4"
-            />
-            <path
-              d="M40 20 L60 40 L40 60 L20 40 Z"
-              fill="none"
-              stroke="#C48B1C"
-              strokeWidth="1.2"
-            />
-            <circle cx="40" cy="40" r="5" fill="#F42A41" />
-            <circle cx="0" cy="0" r="3" fill="#006A4E" />
-            <circle cx="80" cy="0" r="3" fill="#006A4E" />
-            <circle cx="0" cy="80" r="3" fill="#006A4E" />
-            <circle cx="80" cy="80" r="3" fill="#006A4E" />
-          </pattern>
-        </defs>
-        <rect width="800" height="400" fill="url(#bd-nakshi-weave)" />
-      </svg>
-    );
-  }
-
-  /* 3. Rising Crimson Sun Rings (উদীয়মান লাল সূর্য) */
+  /* 2. Rising Crimson Sun Rings (উদীয়মান লাল সূর্য) */
   if (pattern === "sunburst") {
     return (
       <svg
@@ -142,7 +100,7 @@ export function BdFlagBackdrop({
     );
   }
 
-  /* 4. Padma-Delta Architectural Horizon (সবুজ-লাল দিগন্ত) */
+  /* 3. Smooth Green & Crimson Horizon Waves (সবুজ-লাল দিগন্ত) */
   if (pattern === "horizon") {
     return (
       <svg
@@ -151,27 +109,17 @@ export function BdFlagBackdrop({
         preserveAspectRatio="xMidYMid slice"
         className={baseClass}
       >
-        <polygon points="0,400 0,250 520,400" fill="#006A4E" fillOpacity="0.55" />
-        <polygon
-          points="1200,400 1200,140 620,400"
+        <path
+          d="M0 280 Q 320 210, 620 270 T 1200 220 L 1200 400 L 0 400 Z"
           fill="#006A4E"
-          fillOpacity="0.75"
+          fillOpacity="0.65"
         />
-        <circle cx="1020" cy="110" r="78" fill="#F42A41" fillOpacity="0.88" />
-        <line
-          x1="0"
-          y1="340"
-          x2="1200"
-          y2="210"
-          stroke="#C48B1C"
-          strokeWidth="2.5"
-          strokeDasharray="8 8"
-        />
+        <circle cx="1000" cy="120" r="82" fill="#F42A41" fillOpacity="0.88" />
       </svg>
     );
   }
 
-  /* 5. Iconic National Flag (বাংলাদেশের জাতীয় পতাকা) */
+  /* 4. Iconic National Flag (বাংলাদেশের জাতীয় পতাকা) */
   return (
     <svg
       aria-hidden="true"

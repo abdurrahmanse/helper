@@ -11,7 +11,6 @@ import { useLocale } from "@/providers/locale-provider";
 import { BrandLogo } from "@/components/shared/brand-logo";
 import { BdFlagBackdrop, BdFlagIcon } from "@/components/shared/bd-flag-backdrop";
 import { Container } from "@/components/shared/container";
-import { Separator } from "@/components/ui/separator";
 
 export function SiteFooter() {
   const { locale } = useLocale();

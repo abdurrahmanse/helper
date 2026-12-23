@@ -19,7 +19,7 @@ export function HeroMetricsStrip({
   metrics: readonly MetricItem[];
 }) {
   return (
-    <div className="grid grid-cols-1 gap-4 border-t border-border pt-6 xs:grid-cols-3">
+    <div className="grid grid-cols-1 gap-4 pt-4 xs:grid-cols-3">
       {metrics.map((m, idx) => {
         const { icon: Icon, color } = metricStyles[idx % metricStyles.length];
         return (

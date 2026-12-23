@@ -23,7 +23,7 @@ export function FeaturedVideoStage({
       <button
         type="button"
         onClick={() => setOpen(true)}
-        className="group relative block w-full overflow-hidden rounded-3xl border border-border bg-[#0D1117] text-left shadow-lg transition-all duration-300 hover:border-accent/50 hover:shadow-2xl cursor-pointer"
+        className="group relative block w-full overflow-hidden rounded-3xl bg-[#0D1117] text-left transition-transform duration-300 hover:-translate-y-0.5 cursor-pointer"
       >
         <div className="relative aspect-16/10 w-full sm:aspect-21/9">
           <Image

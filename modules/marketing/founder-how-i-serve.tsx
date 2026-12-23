@@ -72,7 +72,7 @@ export function FounderHowIServe() {
             >
               <Link
                 href={visual.href}
-                className="group relative flex h-full min-h-72 flex-col justify-end overflow-hidden rounded-3xl border border-border bg-[#0D1117] p-6 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-accent/50 hover:shadow-2xl sm:min-h-80"
+                className="group relative flex h-full min-h-72 flex-col justify-end overflow-hidden rounded-3xl bg-[#0D1117] p-6 transition-transform duration-300 hover:-translate-y-1 sm:min-h-80"
               >
                 <Image
                   src={visual.image}

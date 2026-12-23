@@ -48,7 +48,7 @@ export function FounderProfileHero() {
   )}`;
 
   return (
-    <section className="relative overflow-hidden border-b border-border bg-radial-glow py-12 sm:py-16 lg:py-20">
+    <section className="relative overflow-hidden bg-radial-glow py-12 sm:py-16 lg:py-20">
       <div className="bg-grid-pattern pointer-events-none absolute inset-0 opacity-30" />
       <BdFlagBackdrop variant="hero" />
 
@@ -58,7 +58,7 @@ export function FounderProfileHero() {
           <FadeIn className="lg:col-span-6">
             <div className="grid grid-cols-12 gap-3.5">
               {/* Main Founder Portrait */}
-              <div className="relative col-span-8 aspect-4/5 overflow-hidden rounded-3xl border border-border bg-card shadow-xl">
+              <div className="relative col-span-8 aspect-4/5 overflow-hidden rounded-3xl bg-card">
                 <Image
                   src="/images/abdurrahman.jpg"
                   alt={`${t.name} — ${t.role}`}
@@ -78,7 +78,7 @@ export function FounderProfileHero() {
 
               {/* Stacked Supporting Visuals */}
               <div className="col-span-4 flex flex-col gap-3.5">
-                <div className="relative flex-1 overflow-hidden rounded-3xl border border-border bg-card shadow-md">
+                <div className="relative flex-1 overflow-hidden rounded-3xl bg-card">
                   <Image
                     src="/images/cv-documents-desk.jpg"
                     alt="International CV and passport desk"
@@ -95,7 +95,7 @@ export function FounderProfileHero() {
                   </div>
                 </div>
 
-                <div className="relative flex-1 overflow-hidden rounded-3xl border border-border bg-card shadow-md">
+                <div className="relative flex-1 overflow-hidden rounded-3xl bg-card">
                   <Image
                     src="/images/country-uk-europe.jpg"
                     alt="Worldwide career destinations"
@@ -114,7 +114,7 @@ export function FounderProfileHero() {
               </div>
 
               {/* Bottom Glass Desk Strip */}
-              <div className="col-span-12 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-border bg-card/90 px-4 py-3 shadow-xs backdrop-blur-md">
+              <div className="col-span-12 flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-card/90 px-4 py-3 backdrop-blur-md">
                 <span className="inline-flex items-center gap-2 text-xs font-semibold text-foreground">
                   <Globe2 className="h-4 w-4 text-brand-teal" />
                   {t.locationBadge}
@@ -169,14 +169,14 @@ export function FounderProfileHero() {
               </ActionButton>
             </div>
 
-            <div className="grid grid-cols-2 gap-3 border-t border-border pt-6 sm:grid-cols-4">
+            <div className="grid grid-cols-2 gap-3 pt-4 sm:grid-cols-4">
               {t.metrics.map((m, idx) => {
                 const Icon = metricIcons[idx % metricIcons.length];
                 const colorClass = metricColors[idx % metricColors.length];
                 return (
                   <div
                     key={m.label}
-                    className="flex flex-col gap-2 rounded-2xl border border-border bg-card p-3.5 shadow-xs transition-transform duration-200 hover:-translate-y-0.5"
+                    className="flex flex-col gap-2 rounded-2xl bg-card p-3.5 transition-transform duration-200 hover:-translate-y-0.5"
                   >
                     <span
                       className={`flex h-8 w-8 items-center justify-center rounded-xl ${colorClass}`}

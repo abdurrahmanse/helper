@@ -32,15 +32,15 @@ export function AboutUsSection() {
 
   return (
     <Section id="about">
-      <div className="relative overflow-hidden rounded-[2rem] border border-border bg-card p-6 shadow-sm sm:p-8 lg:p-10">
-        <BdFlagBackdrop variant="card" pattern="nakshi" />
+      <div className="relative overflow-hidden rounded-[2rem] bg-card p-6 sm:p-8 lg:p-10">
+        <BdFlagBackdrop variant="card" pattern="rivers" />
 
         <div className="relative z-10 grid items-center gap-10 lg:grid-cols-12">
           {/* Left: Multi-Image Visual Founder Collage */}
           <FadeIn className="lg:col-span-6">
             <div className="grid grid-cols-12 gap-3.5">
               {/* Main Founder Portrait */}
-              <div className="relative col-span-8 aspect-4/5 overflow-hidden rounded-3xl border border-border bg-[#0D1117] shadow-lg">
+              <div className="relative col-span-8 aspect-4/5 overflow-hidden rounded-3xl bg-[#0D1117]">
                 <Image
                   src="/images/abdurrahman.jpg"
                   alt="Abdur Rahman — Founder of HELPER"
@@ -62,7 +62,7 @@ export function AboutUsSection() {
 
               {/* Right Mini Supporting Visuals */}
               <div className="col-span-4 flex flex-col gap-3.5">
-                <div className="relative flex-1 overflow-hidden rounded-3xl border border-border bg-muted shadow-md">
+                <div className="relative flex-1 overflow-hidden rounded-3xl bg-muted">
                   <Image
                     src="/images/cv-documents-desk.jpg"
                     alt="Legal documents and ATS CV"
@@ -75,7 +75,7 @@ export function AboutUsSection() {
                   </span>
                 </div>
 
-                <div className="flex flex-1 flex-col justify-between rounded-3xl border border-primary/25 bg-secondary p-4 shadow-xs">
+                <div className="flex flex-1 flex-col justify-between rounded-3xl bg-secondary p-4">
                   <BdFlagIcon className="h-4 w-6" />
                   <div>
                     <p className="font-display text-xl font-extrabold text-primary">
@@ -104,7 +104,7 @@ export function AboutUsSection() {
                 return (
                   <div
                     key={item.title}
-                    className="flex flex-col gap-2.5 rounded-2xl border border-border bg-background/85 p-4 shadow-2xs transition-colors hover:border-primary/40"
+                    className="flex flex-col gap-2.5 rounded-2xl bg-muted/60 p-4"
                   >
                     <IconBox
                       variant={pillarVariants[idx % pillarVariants.length]}
@@ -125,7 +125,7 @@ export function AboutUsSection() {
               })}
             </div>
 
-            <div className="rounded-2xl border border-border bg-muted/60 p-4">
+            <div className="rounded-2xl bg-muted/60 p-4">
               <p className="flex items-start gap-2 font-display text-sm font-bold text-primary">
                 <Quote className="mt-0.5 h-4 w-4 shrink-0 text-accent" />
                 <span>{t.quote}</span>

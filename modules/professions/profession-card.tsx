@@ -73,7 +73,7 @@ export function ProfessionCard({
     <Link
       href="/contact"
       className={cn(
-        "group relative flex h-full flex-col justify-end overflow-hidden rounded-3xl border border-border bg-[#0D1117] shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-brand-teal/50 hover:shadow-2xl",
+        "group relative flex h-full flex-col justify-end overflow-hidden rounded-3xl bg-[#0D1117] transition-transform duration-300 hover:-translate-y-1",
         featured ? "min-h-96" : "min-h-84"
       )}
     >

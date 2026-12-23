@@ -26,7 +26,6 @@ export function VisualShowcaseCard({
   topLeft,
   topRight,
   bottomLeft,
-  hoverBorder = "accent",
   onMouseEnter,
   className,
   children,

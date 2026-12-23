@@ -108,7 +108,7 @@ export function DestinationsGrid() {
                 <Link
                   href="/contact"
                   className={cn(
-                    "group relative flex h-full flex-col justify-end overflow-hidden rounded-3xl border border-border bg-[#0D1117] shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-accent/50 hover:shadow-2xl",
+                    "group relative flex h-full flex-col justify-end overflow-hidden rounded-3xl bg-[#0D1117] transition-transform duration-300 hover:-translate-y-1",
                     isHeroWide ? "min-h-88 sm:min-h-96" : "min-h-76"
                   )}
                 >
@@ -178,7 +178,7 @@ export function DestinationsGrid() {
           })}
 
           {/* Full-Width Open Worldwide "Any Other Country?" Interactive Card */}
-          <div className="col-span-full overflow-hidden rounded-3xl border-2 border-dashed border-brand-teal/40 bg-brand-teal/6 p-6 sm:p-8">
+          <div className="col-span-full overflow-hidden rounded-3xl bg-secondary/60 p-6 sm:p-8">
             <div className="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
               <div className="max-w-2xl space-y-3">
                 <span className="inline-flex items-center gap-1.5 rounded-full bg-brand-teal/15 px-3 py-1 text-xs font-bold text-brand-teal">

@@ -36,7 +36,7 @@ export function FounderCreatorSpotlight() {
             href={creatorChannels.youtube.url}
             target="_blank"
             rel="noopener noreferrer"
-            className="group relative flex h-full min-h-72 flex-col justify-end overflow-hidden rounded-3xl border border-border bg-[#0D1117] p-5 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-[#DC2626]/60 hover:shadow-xl"
+            className="group relative flex h-full min-h-72 flex-col justify-end overflow-hidden rounded-3xl bg-[#0D1117] p-5 transition-transform duration-300 hover:-translate-y-1"
           >
             <Image
               src="/images/country-gulf-canada.jpg"
@@ -75,7 +75,7 @@ export function FounderCreatorSpotlight() {
             href={creatorChannels.facebook.url}
             target="_blank"
             rel="noopener noreferrer"
-            className="group relative flex h-full min-h-72 flex-col justify-end overflow-hidden rounded-3xl border border-border bg-[#0D1117] p-5 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-[#1877F2]/60 hover:shadow-xl"
+            className="group relative flex h-full min-h-72 flex-col justify-end overflow-hidden rounded-3xl bg-[#0D1117] p-5 transition-transform duration-300 hover:-translate-y-1"
           >
             <Image
               src="/images/engineering-tech.jpg"
@@ -104,7 +104,7 @@ export function FounderCreatorSpotlight() {
 
         {/* Patriotic Bangladesh Manpower Impact Card */}
         <FadeIn delay={0.12} className="lg:col-span-4">
-          <div className="relative flex h-full min-h-72 flex-col justify-between overflow-hidden rounded-3xl border border-primary/30 bg-card p-6 shadow-sm">
+          <div className="relative flex h-full min-h-72 flex-col justify-between overflow-hidden rounded-3xl bg-card p-6">
             <BdFlagBackdrop variant="card" />
 
             <div className="relative z-10 space-y-2">

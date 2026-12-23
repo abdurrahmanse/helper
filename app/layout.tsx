@@ -11,7 +11,6 @@ import { SiteHeader } from "@/components/layout/site-header";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { WhatsAppFloat } from "@/components/layout/whatsapp-float";
 import { BackToTop } from "@/components/layout/back-to-top";
-import { BdFlagBackdrop } from "@/components/shared/bd-flag-backdrop";
 import { JsonLd } from "@/components/shared/json-ld";
 import "./globals.css";
 
@@ -110,7 +109,6 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${inter.variable} ${plusJakarta.variable} ${jetbrainsMono.variable} ${hindSiliguri.variable} antialiased`}
     >
       <body className="relative min-h-screen flex flex-col bg-background text-foreground">
-        <BdFlagBackdrop variant="canvas" pattern="nakshi" />
         <JsonLd />
         <a
           href="#main-content"

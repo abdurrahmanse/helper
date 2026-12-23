@@ -26,7 +26,7 @@ export function WorldwideGuidanceBanner() {
   const { worldwideHero } = destinationsPageData;
 
   return (
-    <section className="relative overflow-hidden rounded-3xl border border-border bg-card shadow-sm">
+    <section className="relative overflow-hidden rounded-3xl bg-card">
       <BdFlagBackdrop variant="card" pattern="rivers" />
       <div className="relative z-10 grid items-center gap-8 p-6 sm:p-8 lg:grid-cols-12 lg:p-10">
         {/* Left: Open-world message + 4 visual step tiles */}
@@ -55,7 +55,7 @@ export function WorldwideGuidanceBanner() {
               return (
                 <div
                   key={step.id}
-                  className="flex flex-col gap-2 rounded-2xl border border-border/80 bg-background/70 p-3.5 transition-colors hover:border-accent/40"
+                  className="flex flex-col gap-2 rounded-2xl bg-muted/60 p-3.5"
                 >
                   <span
                     className={`flex h-9 w-9 items-center justify-center rounded-xl ${meta.color}`}
@@ -93,7 +93,7 @@ export function WorldwideGuidanceBanner() {
         </div>
 
         {/* Right: Full-bleed global routes visual */}
-        <div className="relative aspect-16/11 overflow-hidden rounded-2xl border border-border bg-muted lg:col-span-5">
+        <div className="relative aspect-16/11 overflow-hidden rounded-2xl bg-muted lg:col-span-5">
           <Image
             src="/images/hero-global-routes.svg"
             alt="Worldwide open career guidance routes"

@@ -17,7 +17,7 @@ export function VideoCard({ video }: { video: VideoGuide }) {
       <button
         type="button"
         onClick={() => setOpen(true)}
-        className="group flex h-full flex-col overflow-hidden rounded-3xl border border-border bg-card text-left shadow-xs transition-all duration-300 hover:-translate-y-1 hover:border-accent/40 hover:shadow-xl cursor-pointer"
+        className="group flex h-full flex-col overflow-hidden rounded-3xl bg-card text-left transition-transform duration-300 hover:-translate-y-1 cursor-pointer"
       >
         <VideoThumbnailPreview video={video} />
 
@@ -26,7 +26,7 @@ export function VideoCard({ video }: { video: VideoGuide }) {
             {video.title}
           </h3>
 
-          <div className="flex items-center justify-between gap-2 border-t border-border/70 pt-3 text-xs text-muted-foreground">
+          <div className="flex items-center justify-between gap-2 pt-2 text-xs text-muted-foreground">
             <div className="flex items-center gap-2">
               <span className="rounded-full bg-secondary px-2.5 py-0.5 text-[11px] font-semibold text-secondary-foreground">
                 {video.category}

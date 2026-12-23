@@ -39,7 +39,7 @@ export function FounderWorkflowShowcase() {
 
           return (
             <FadeIn key={step.num} delay={idx * 0.06}>
-              <div className="group flex h-full flex-col overflow-hidden rounded-3xl border border-border bg-card shadow-xs transition-all duration-300 hover:-translate-y-1 hover:border-primary/40 hover:shadow-xl">
+              <div className="group flex h-full flex-col overflow-hidden rounded-3xl bg-card transition-transform duration-300 hover:-translate-y-1">
                 <div className="relative aspect-16/11 w-full overflow-hidden bg-[#0D1117]">
                   <Image
                     src={step.image}
