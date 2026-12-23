@@ -15,6 +15,7 @@ export default function ProfessionsPage() {
   return (
     <>
       <PageBanner
+        variant="professions"
         eyebrow={banner.eyebrow}
         eyebrowBn={banner.eyebrowBn}
         title={banner.title}

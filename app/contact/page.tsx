@@ -12,6 +12,7 @@ export default function ContactPage() {
   return (
     <>
       <PageBanner
+        variant="contact"
         eyebrow="Contact"
         eyebrowBn="যোগাযোগ"
         title="Connect With the HELPER Desk"

@@ -15,6 +15,7 @@ export default function VideosPage() {
   return (
     <>
       <PageBanner
+        variant="videos"
         eyebrow={banner.eyebrow}
         eyebrowBn={banner.eyebrowBn}
         title={banner.title}

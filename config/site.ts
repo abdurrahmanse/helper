@@ -1,17 +1,17 @@
 export const siteConfig = {
   name: "HELPER",
-  tagline: "Skilled Bangladeshi Manpower • Legal, Low-Cost Global Careers.",
-  taglineBn: "দক্ষ বাংলাদেশি ম্যানপাওয়ার • দালাল ছাড়াই লিগ্যাল ও কম খরচে বিদেশ।",
+  tagline: "Legal, Low-Cost Global Careers.",
+  taglineBn: "দালাল ছাড়াই লিগ্যাল ও কম খরচে বিদেশ।",
   description:
-    "HELPER empowers Bangladeshi manpower to find overseas jobs, prepare international CVs and legal documents, and apply directly abroad at minimal cost without brokers or agencies—strengthening Bangladesh's economy through skilled global talent.",
+    "Legal, low-cost overseas job & document guidance for Bangladeshi manpower—without brokers.",
   url: "https://helperglobal.org",
   email: "learn.abdurrahman@gmail.com",
   whatsappNumber: "8801705952160",
   phone: "+880 1705-952160 (WhatsApp)",
-  address: "Bangladesh to Worldwide • Independent Manpower Guidance Desk",
-  officeHours: "Sat – Thu, 10:00 – 20:00 (GMT+6 / Worldwide Online)",
+  address: "Bangladesh → Worldwide (Online)",
+  officeHours: "Sat – Thu, 10:00 – 20:00",
   disclaimer:
-    "HELPER is an independent manpower & career guidance platform—not a recruitment agency or broker. We educate on legal, low-cost direct applications and never guarantee jobs or visas.",
+    "Independent career guidance only—not an agency. No job or visa guarantees.",
   social: {
     facebook: "https://facebook.com",
     youtube: "https://youtube.com",

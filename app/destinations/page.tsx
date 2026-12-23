@@ -18,6 +18,7 @@ export default function DestinationsPage() {
   return (
     <>
       <PageBanner
+        variant="destinations"
         eyebrow={banner.eyebrow}
         eyebrowBn={banner.eyebrowBn}
         title={banner.title}
