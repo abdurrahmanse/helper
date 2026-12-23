@@ -117,12 +117,7 @@ export function ServiceCard({
       <div className="relative z-10 flex flex-col gap-3 p-5 sm:p-6">
         <div className="flex items-end justify-between gap-4">
           <div className="space-y-2">
-            <h3
-              className={cn(
-                "font-display font-bold leading-snug text-white transition-colors group-hover:text-amber-200",
-                featured ? "text-xl sm:text-2xl" : "text-lg"
-              )}
-            >
+            <h3 className="type-card text-white transition-colors group-hover:text-amber-200">
               {title}
             </h3>
 

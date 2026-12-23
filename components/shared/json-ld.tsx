@@ -10,10 +10,21 @@ export function JsonLd() {
         url: siteConfig.url,
         description: siteConfig.description,
         email: siteConfig.email,
+        telephone: `+${siteConfig.whatsappNumber}`,
+        areaServed: "Worldwide",
         founder: {
           "@type": "Person",
           name: "Abdur Rahman",
+          nationality: "Bangladeshi",
+          jobTitle: "Manpower & Global Career Guide",
         },
+        knowsAbout: [
+          "Bangladeshi Manpower Development",
+          "Legal Low-Cost Overseas Job Search",
+          "International ATS CV Preparation",
+          "BMET Legal Emigration Clearance",
+          "MOFA & Embassy Attestation",
+        ],
         sameAs: [
           siteConfig.social.youtube,
           siteConfig.social.facebook,

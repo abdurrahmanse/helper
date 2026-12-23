@@ -108,12 +108,7 @@ export function ProfessionCard({
 
       {/* Bottom full-bleed content */}
       <div className="relative z-10 space-y-3.5 p-5 sm:p-6">
-        <h3
-          className={cn(
-            "font-display font-bold leading-snug text-white transition-colors group-hover:text-emerald-200",
-            featured ? "text-xl sm:text-2xl" : "text-lg"
-          )}
-        >
+        <h3 className="type-card text-white transition-colors group-hover:text-emerald-200">
           {title}
         </h3>
 

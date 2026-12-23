@@ -140,10 +140,10 @@ export function FounderProfileHero() {
             </div>
 
             <div className="space-y-3">
-              <h1 className="font-display text-3xl font-extrabold tracking-tight text-foreground sm:text-4xl lg:text-[2.65rem] lg:leading-[1.12]">
+              <h1 className="type-hero text-foreground">
                 {t.headline}
               </h1>
-              <p className="text-sm leading-relaxed text-muted-foreground sm:text-base">
+              <p className="type-lead">
                 {t.bio}
               </p>
             </div>

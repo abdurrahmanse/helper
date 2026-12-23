@@ -63,7 +63,7 @@ export function DestinationsGrid() {
             <Compass className="h-3.5 w-3.5" />
             {isBn ? galleryHeading.badge.bn : galleryHeading.badge.en}
           </span>
-          <h2 className="font-display text-xl font-bold text-foreground sm:text-2xl">
+          <h2 className="type-section text-foreground">
             {isBn ? galleryHeading.title.bn : galleryHeading.title.en}
           </h2>
         </div>
@@ -141,12 +141,7 @@ export function DestinationsGrid() {
                   {/* Bottom visual content overlay */}
                   <div className="relative z-10 space-y-3 p-5">
                     <div>
-                      <h3
-                        className={cn(
-                          "font-display font-bold leading-snug text-white transition-colors group-hover:text-amber-200",
-                          isHeroWide ? "text-2xl" : "text-lg"
-                        )}
-                      >
+                      <h3 className="type-card text-white transition-colors group-hover:text-amber-200">
                         {isBn && item.countryBn
                           ? item.countryBn
                           : item.country}

@@ -36,10 +36,10 @@ export function WorldwideGuidanceBanner() {
           </span>
 
           <div className="space-y-2.5">
-            <h2 className="font-display text-2xl font-bold tracking-tight text-foreground sm:text-3xl">
+            <h2 className="type-section text-foreground">
               {isBn ? worldwideHero.title.bn : worldwideHero.title.en}
             </h2>
-            <p className="max-w-xl text-sm leading-relaxed text-muted-foreground">
+            <p className="type-body max-w-xl">
               {isBn ? worldwideHero.subtitle.bn : worldwideHero.subtitle.en}
             </p>
           </div>

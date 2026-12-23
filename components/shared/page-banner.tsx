@@ -112,10 +112,10 @@ export function PageBanner({
               className="space-y-5 lg:col-span-6"
             >
               {breadcrumb}
-              <h1 className="font-display text-3xl font-extrabold tracking-tight text-foreground sm:text-4xl lg:text-5xl lg:leading-[1.1]">
+              <h1 className="type-hero text-foreground">
                 {resolvedTitle}
               </h1>
-              <p className="max-w-lg text-sm leading-relaxed text-muted-foreground sm:text-base">
+              <p className="type-lead max-w-lg">
                 {resolvedDescription}
               </p>
 
@@ -227,10 +227,10 @@ export function PageBanner({
               className="space-y-5 lg:col-span-7"
             >
               {breadcrumb}
-              <h1 className="font-display text-3xl font-extrabold tracking-tight text-foreground sm:text-4xl lg:text-5xl lg:leading-[1.1]">
+              <h1 className="type-hero text-foreground">
                 {resolvedTitle}
               </h1>
-              <p className="max-w-xl text-sm leading-relaxed text-muted-foreground sm:text-base">
+              <p className="type-lead max-w-xl">
                 {resolvedDescription}
               </p>
 
@@ -315,10 +315,10 @@ export function PageBanner({
               className="space-y-5 lg:col-span-6"
             >
               {breadcrumb}
-              <h1 className="font-display text-3xl font-extrabold tracking-tight text-foreground sm:text-4xl lg:text-5xl lg:leading-[1.1]">
+              <h1 className="type-hero text-foreground">
                 {resolvedTitle}
               </h1>
-              <p className="max-w-lg text-sm leading-relaxed text-muted-foreground sm:text-base">
+              <p className="type-lead max-w-lg">
                 {resolvedDescription}
               </p>
 
@@ -389,10 +389,10 @@ export function PageBanner({
               className="space-y-5 lg:col-span-6"
             >
               {breadcrumb}
-              <h1 className="font-display text-3xl font-extrabold tracking-tight text-foreground sm:text-4xl lg:text-5xl lg:leading-[1.1]">
+              <h1 className="type-hero text-foreground">
                 {resolvedTitle}
               </h1>
-              <p className="max-w-lg text-sm leading-relaxed text-muted-foreground sm:text-base">
+              <p className="type-lead max-w-lg">
                 {resolvedDescription}
               </p>
 
@@ -474,10 +474,10 @@ export function PageBanner({
               className="space-y-5 lg:col-span-7"
             >
               {breadcrumb}
-              <h1 className="font-display text-3xl font-extrabold tracking-tight text-foreground sm:text-4xl lg:text-5xl lg:leading-[1.1]">
+              <h1 className="type-hero text-foreground">
                 {resolvedTitle}
               </h1>
-              <p className="max-w-xl text-sm leading-relaxed text-muted-foreground sm:text-base">
+              <p className="type-lead max-w-xl">
                 {resolvedDescription}
               </p>
 
@@ -562,10 +562,10 @@ export function PageBanner({
           <div className="grid items-center gap-8 lg:grid-cols-12">
             <div className={imageSrc ? "space-y-4 lg:col-span-7" : "max-w-3xl space-y-4"}>
               {breadcrumb}
-              <h1 className="font-display text-3xl font-extrabold tracking-tight text-foreground sm:text-4xl lg:text-5xl">
+              <h1 className="type-hero text-foreground">
                 {resolvedTitle}
               </h1>
-              <p className="max-w-xl text-sm leading-relaxed text-muted-foreground sm:text-base">
+              <p className="type-lead max-w-xl">
                 {resolvedDescription}
               </p>
               <div className="flex flex-wrap items-center gap-2 pt-1">

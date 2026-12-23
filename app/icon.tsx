@@ -16,15 +16,26 @@ export default function Icon() {
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
-          background: "linear-gradient(135deg, #07152B 0%, #1D4ED8 100%)",
+          position: "relative",
+          background: "#006A4E",
           borderRadius: 8,
           color: "#FFFFFF",
-          fontSize: 20,
-          fontWeight: 800,
+          fontSize: 19,
+          fontWeight: 900,
           fontFamily: "system-ui, sans-serif",
         }}
       >
-        H
+        <div
+          style={{
+            position: "absolute",
+            width: 14,
+            height: 14,
+            borderRadius: 999,
+            background: "#F42A41",
+            opacity: 0.9,
+          }}
+        />
+        <span style={{ position: "relative" }}>H</span>
       </div>
     ),
     { ...size }

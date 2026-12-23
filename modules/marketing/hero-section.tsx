@@ -41,12 +41,12 @@ export function HeroSection() {
                 <Sparkles className="h-3.5 w-3.5" />
                 {siteConfig.name} — {t.tagline}
               </p>
-              <h1 className="font-display text-3xl font-extrabold tracking-tight text-foreground sm:text-5xl lg:text-[3.25rem] lg:leading-[1.08]">
+              <h1 className="type-hero text-foreground">
                 {t.titlePrefix}{" "}
                 <span className="text-brand-teal">{t.titleHighlight}</span>{" "}
                 {t.titleSuffix}
               </h1>
-              <p className="max-w-lg text-sm text-muted-foreground sm:text-base leading-relaxed">
+              <p className="type-lead max-w-lg">
                 {t.description}
               </p>
             </div>

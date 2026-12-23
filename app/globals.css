@@ -147,6 +147,31 @@
   }
 }
 
+/* Unified Enterprise Typography Scale */
+.type-hero {
+  @apply font-display text-3xl font-extrabold tracking-tight leading-[1.12] sm:text-4xl lg:text-5xl;
+}
+
+.type-section {
+  @apply font-display text-2xl font-bold tracking-tight leading-[1.2] sm:text-3xl;
+}
+
+.type-card {
+  @apply font-display text-lg font-bold leading-snug;
+}
+
+.type-lead {
+  @apply text-sm leading-relaxed text-muted-foreground sm:text-base;
+}
+
+.type-body {
+  @apply text-sm leading-relaxed text-muted-foreground;
+}
+
+.type-caption {
+  @apply text-xs font-semibold;
+}
+
 .bg-grid-pattern {
   background-image:
     linear-gradient(to right, color-mix(in srgb, var(--border) 50%, transparent) 1px, transparent 1px),

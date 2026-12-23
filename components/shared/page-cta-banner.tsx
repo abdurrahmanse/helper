@@ -29,12 +29,12 @@ export function PageCtaBanner() {
                 <BdFlagIcon />
                 {isBn ? "বাংলাদেশি ম্যানপাওয়ার ডেস্ক" : "Bangladesh Manpower Desk"}
               </span>
-              <h2 className="font-display text-2xl font-bold text-foreground">
+              <h2 className="type-section text-foreground">
                 {isBn
                   ? "দালাল ছাড়াই লিগ্যালভাবে বিদেশে যেতে চান?"
                   : "Want to Go Abroad Legally & Low-Cost?"}
               </h2>
-              <p className="inline-flex items-center gap-1.5 text-xs text-muted-foreground sm:text-sm">
+              <p className="type-body inline-flex items-center gap-1.5">
                 <ShieldCheck className="h-4 w-4 shrink-0 text-brand-teal" />
                 {isBn
                   ? "জব খোঁজা, সিভি ও লিগ্যাল ডকুমেন্ট প্রসেসিং-এর সরাসরি গাইড।"

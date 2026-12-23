@@ -22,7 +22,7 @@ export function VideoCard({ video }: { video: VideoGuide }) {
         <VideoThumbnailPreview video={video} />
 
         <div className="flex flex-1 flex-col justify-between gap-3 p-5">
-          <h3 className="line-clamp-2 font-display text-base font-bold leading-snug text-foreground transition-colors group-hover:text-accent">
+          <h3 className="type-card line-clamp-2 text-foreground transition-colors group-hover:text-accent">
             {video.title}
           </h3>
 
