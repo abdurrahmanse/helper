@@ -23,3 +23,7 @@ export {
   destinationsPageData,
   videosPageData,
 } from "@/data/visual-pages";
+export {
+  freeToolsShowcaseData,
+  legalVsBrokerData,
+} from "@/data/tools-comparison";

@@ -3,6 +3,7 @@ import {
   HeroSection,
   ServicesSection,
   AboutUsSection,
+  FreeToolsStrip,
 } from "@/modules/marketing";
 import { VideoShowcaseSection } from "@/modules/media";
 import { WorldwideGuidanceBanner } from "@/modules/destinations";
@@ -41,6 +42,8 @@ export default function HomePage() {
       <Suspense fallback={<BentoSkeleton />}>
         <AboutUsSection />
       </Suspense>
+
+      <FreeToolsStrip />
 
       <PageCtaBanner />
     </>

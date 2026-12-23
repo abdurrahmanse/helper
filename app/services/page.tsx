@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { PageBanner, PageCtaBanner } from "@/components/shared";
 import { Container } from "@/components/shared/container";
 import { ServicesCatalog } from "@/modules/services";
+import { LegalVsBrokerCard } from "@/modules/marketing";
 import { servicesPageData } from "@/data";
 
 export const metadata: Metadata = {
@@ -27,8 +28,9 @@ export default function ServicesPage() {
         imageBadge={banner.imageBadge}
         imageBadgeBn={banner.imageBadgeBn}
       />
-      <Container className="py-14">
+      <Container className="space-y-14 py-14">
         <ServicesCatalog />
+        <LegalVsBrokerCard />
       </Container>
       <PageCtaBanner />
     </>

@@ -1,6 +1,8 @@
 export { HeroSection } from "@/modules/marketing/hero-section";
 export { ServicesSection } from "@/modules/marketing/services-section";
 export { AboutUsSection } from "@/modules/marketing/about-us-section";
+export { FreeToolsStrip } from "@/modules/marketing/free-tools-strip";
+export { LegalVsBrokerCard } from "@/modules/marketing/legal-vs-broker-card";
 export { FounderProfileHero } from "@/modules/marketing/founder-profile-hero";
 export { FounderHowIServe } from "@/modules/marketing/founder-how-i-serve";
 export { FounderWorkflowShowcase } from "@/modules/marketing/founder-workflow-showcase";
