@@ -2,7 +2,16 @@
 
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { MessageCircle, Send } from "lucide-react";
+import {
+  Briefcase,
+  Loader2,
+  Mail,
+  MessageCircle,
+  MessageSquareText,
+  Send,
+  ShieldCheck,
+  User,
+} from "lucide-react";
 import { siteConfig } from "@/config/site";
 import { useContactMutation } from "@/modules/marketing/hooks";
 import {
@@ -35,7 +44,9 @@ export function ContactFormPanel({ locale }: { locale: Locale }) {
       "Hello HELPER Desk,",
       v.name ? `Name: ${v.name}` : "",
       v.topic ? `Profession / Target: ${v.topic}` : "",
-      v.message ? `Message: ${v.message}` : "I would like global career guidance.",
+      v.message
+        ? `Message: ${v.message}`
+        : "I would like global career guidance.",
     ]
       .filter(Boolean)
       .join("\n");
@@ -48,12 +59,13 @@ export function ContactFormPanel({ locale }: { locale: Locale }) {
   };
 
   return (
-    <div className="lg:col-span-7 bg-card p-8 text-card-foreground sm:p-10 lg:p-12">
+    <div className="bg-card p-8 text-card-foreground sm:p-10 lg:col-span-7 lg:p-12">
       <form onSubmit={handleSubmit((v) => mutate(v))} className="space-y-4">
         <div className="grid gap-4 sm:grid-cols-2">
           <FormField
             id="contact-name"
             label={isBn ? "আপনার নাম" : "Full Name"}
+            icon={<User className="h-3.5 w-3.5 text-brand-teal" />}
             error={errors.name?.message}
           >
             <Input
@@ -66,6 +78,7 @@ export function ContactFormPanel({ locale }: { locale: Locale }) {
           <FormField
             id="contact-email"
             label={isBn ? "ইমেইল" : "Email Address"}
+            icon={<Mail className="h-3.5 w-3.5 text-accent" />}
             error={errors.email?.message}
           >
             <Input
@@ -80,6 +93,7 @@ export function ContactFormPanel({ locale }: { locale: Locale }) {
         <FormField
           id="contact-topic"
           label={isBn ? "পেশা ও পছন্দের দেশ" : "Profession & Target Country"}
+          icon={<Briefcase className="h-3.5 w-3.5 text-brand-gold" />}
           error={errors.topic?.message}
         >
           <Input
@@ -96,6 +110,7 @@ export function ContactFormPanel({ locale }: { locale: Locale }) {
         <FormField
           id="contact-message"
           label={isBn ? "বিস্তারিত বার্তা" : "Message"}
+          icon={<MessageSquareText className="h-3.5 w-3.5 text-primary" />}
           error={errors.message?.message}
         >
           <Textarea
@@ -109,15 +124,19 @@ export function ContactFormPanel({ locale }: { locale: Locale }) {
           />
         </FormField>
 
-        <div className="flex flex-col gap-2.5 sm:flex-row">
+        <div className="flex flex-col gap-2.5 pt-1 sm:flex-row">
           <Button
             type="submit"
             size="lg"
             className="flex-1 rounded-full"
             disabled={isPending}
           >
+            {isPending ? (
+              <Loader2 className="h-4 w-4 animate-spin" />
+            ) : (
+              <Send className="h-4 w-4" />
+            )}
             {isBn ? "বার্তা পাঠান" : "Send Inquiry"}
-            <Send className="h-4 w-4" />
           </Button>
           <Button
             type="button"
@@ -130,6 +149,15 @@ export function ContactFormPanel({ locale }: { locale: Locale }) {
             {isBn ? "হোয়াটসঅ্যাপে পাঠান" : "Send via WhatsApp"}
           </Button>
         </div>
+
+        <p className="inline-flex items-center gap-1.5 text-[11px] text-muted-foreground">
+          <ShieldCheck className="h-3.5 w-3.5 shrink-0 text-brand-teal" />
+          <span>
+            {isBn
+              ? "আপনার তথ্য নিরাপদ — সরাসরি গাইডেন্সের জন্য ব্যবহৃত হবে।"
+              : "Your details stay private — used only for direct guidance."}
+          </span>
+        </p>
       </form>
     </div>
   );
