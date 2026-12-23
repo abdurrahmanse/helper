@@ -18,7 +18,7 @@ export function SiteFooter() {
   const copy = getCopy(locale);
 
   return (
-    <footer className="relative overflow-hidden border-t border-border bg-card">
+    <footer className="relative overflow-hidden bg-card/90">
       <BdFlagBackdrop variant="card" pattern="horizon" />
       <Container className="relative z-10 py-10 space-y-6">
         <div className="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
@@ -66,9 +66,7 @@ export function SiteFooter() {
           <p>{copy.about.disclaimer}</p>
         </div>
 
-        <Separator />
-
-        <div className="flex flex-col gap-2 text-xs text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex flex-col gap-2 pt-2 text-xs text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
           <p className="inline-flex items-center gap-2">
             <BdFlagIcon />
             <span>{copy.footer.copyright}</span>

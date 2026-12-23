@@ -18,9 +18,9 @@ export function PageCtaBanner() {
   )}`;
 
   return (
-    <section className="border-t border-border bg-secondary/40 py-12">
+    <section className="bg-secondary/35 py-12">
       <Container>
-        <div className="relative overflow-hidden rounded-3xl border border-border bg-card p-6 shadow-xs sm:p-8">
+        <div className="relative overflow-hidden rounded-3xl bg-card p-6 sm:p-8">
           <BdFlagBackdrop variant="card" pattern="sunburst" />
 
           <div className="relative z-10 flex flex-col items-start justify-between gap-6 lg:flex-row lg:items-center">

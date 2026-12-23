@@ -26,8 +26,8 @@
 
   --destructive: #c81e30;
   --destructive-foreground: #ffffff;
-  --border: #dce6e0;
-  --input: #c6d6ce;
+  --border: #edf2ef;
+  --input: #d5e0da;
   --ring: #006a4e;
   --radius: 0.75rem;
 
@@ -63,8 +63,8 @@
 
   --destructive: #f43f5e;
   --destructive-foreground: #ffffff;
-  --border: #1c352b;
-  --input: #254538;
+  --border: #152921;
+  --input: #223f33;
   --ring: #22c58b;
 
   --chart-1: #22c58b;
@@ -173,10 +173,7 @@
 }
 
 .bg-grid-pattern {
-  background-image:
-    linear-gradient(to right, color-mix(in srgb, var(--border) 50%, transparent) 1px, transparent 1px),
-    linear-gradient(to bottom, color-mix(in srgb, var(--border) 50%, transparent) 1px, transparent 1px);
-  background-size: 44px 44px;
+  background-image: none;
 }
 
 /* Clean subtle surface wash (no gradients) */

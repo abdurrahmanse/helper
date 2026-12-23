@@ -7,9 +7,9 @@ const sectionVariants = cva("relative", {
   variants: {
     tone: {
       default: "bg-transparent",
-      muted: "border-y border-border bg-muted/50",
-      card: "border-y border-border bg-card/90",
-      subtle: "border-t border-border bg-muted/40",
+      muted: "bg-muted/45",
+      card: "bg-card/85",
+      subtle: "bg-muted/30",
     },
     spacing: {
       sm: "py-12 sm:py-16",

@@ -23,7 +23,7 @@ export function SiteHeader() {
   return (
     <>
       <ScrollProgress />
-      <header className="sticky top-0 z-40 w-full border-b border-border/70 bg-background/85 backdrop-blur-xl">
+      <header className="sticky top-0 z-40 w-full bg-background/85 backdrop-blur-xl">
         {/* Subtle Patriotic Top Ribbon (Bangladesh Green + Crimson Sun) */}
         <div className="flex h-[3px] w-full">
           <span className="h-full flex-1 bg-[#006A4E]" />
@@ -34,7 +34,7 @@ export function SiteHeader() {
           <BrandLogo />
 
           <nav
-            className="hidden lg:flex items-center gap-1 rounded-full border border-border/80 bg-card/90 p-1 shadow-xs"
+            className="hidden lg:flex items-center gap-1 rounded-full bg-muted/70 p-1"
             aria-label="Primary"
           >
             {mainNavItems.map((item) => {

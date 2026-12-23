@@ -30,7 +30,7 @@ export function VisualFrame({
   return (
     <div
       className={cn(
-        "group relative overflow-hidden rounded-2xl border border-border bg-secondary/40 shadow-sm",
+        "group relative overflow-hidden rounded-2xl bg-secondary/40",
         aspectClasses[aspect],
         className
       )}

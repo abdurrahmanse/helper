@@ -36,10 +36,7 @@ export function VisualShowcaseCard({
       href={href}
       onMouseEnter={onMouseEnter}
       className={cn(
-        "group relative flex h-full flex-col overflow-hidden rounded-3xl border border-border bg-card shadow-xs transition-all duration-300 hover:-translate-y-1 hover:shadow-xl",
-        hoverBorder === "teal"
-          ? "hover:border-brand-teal/40"
-          : "hover:border-accent/40",
+        "group relative flex h-full flex-col overflow-hidden rounded-3xl bg-card transition-transform duration-300 hover:-translate-y-1",
         className
       )}
     >
