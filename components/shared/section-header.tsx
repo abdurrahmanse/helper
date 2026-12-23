@@ -34,7 +34,7 @@ export function SectionHeader({
           {eyebrow}
         </Badge>
       )}
-      <h2 className="text-gradient-royal text-3xl font-bold tracking-tight sm:text-4xl">
+      <h2 className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
         {title}
       </h2>
       {description && (
