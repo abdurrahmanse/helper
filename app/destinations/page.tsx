@@ -3,7 +3,6 @@ import { PageBanner, PageCtaBanner } from "@/components/shared";
 import { Container } from "@/components/shared/container";
 import {
   DestinationsGrid,
-  LazyCorridorSalaryChart,
   WorldwideGuidanceBanner,
 } from "@/modules/destinations";
 import { destinationsPageData } from "@/data";
@@ -33,7 +32,6 @@ export default function DestinationsPage() {
       <Container className="space-y-14 py-14">
         <WorldwideGuidanceBanner />
         <DestinationsGrid />
-        <LazyCorridorSalaryChart />
       </Container>
       <PageCtaBanner />
     </>

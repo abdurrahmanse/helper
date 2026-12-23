@@ -4,8 +4,6 @@ import {
   FounderProfileHero,
   FounderHowIServe,
   FounderValuesTimeline,
-  TestimonialsCarousel,
-  FaqSection,
 } from "@/modules/marketing";
 
 export const metadata: Metadata = {
@@ -20,8 +18,6 @@ export default function AboutPage() {
       <FounderProfileHero />
       <FounderHowIServe />
       <FounderValuesTimeline />
-      <TestimonialsCarousel />
-      <FaqSection />
       <PageCtaBanner />
     </>
   );
