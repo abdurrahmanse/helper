@@ -3,6 +3,8 @@ export { ServicesSection } from "@/modules/marketing/services-section";
 export { AboutUsSection } from "@/modules/marketing/about-us-section";
 export { FounderProfileHero } from "@/modules/marketing/founder-profile-hero";
 export { FounderHowIServe } from "@/modules/marketing/founder-how-i-serve";
+export { FounderWorkflowShowcase } from "@/modules/marketing/founder-workflow-showcase";
+export { FounderCreatorSpotlight } from "@/modules/marketing/founder-creator-spotlight";
 export { FounderValuesTimeline } from "@/modules/marketing/founder-values-timeline";
 export { ContactSection } from "@/modules/marketing/contact-section";
 export { contactRepository, marketingRepository } from "@/modules/marketing/repository";
