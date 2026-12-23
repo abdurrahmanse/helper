@@ -13,6 +13,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "/contact", priority: 0.8 },
     { path: "/cv-guide", priority: 0.75 },
     { path: "/documents", priority: 0.75 },
+    { path: "/assessment", priority: 0.75 },
   ];
 
   const serviceRoutes = serviceItems.map((item) => ({

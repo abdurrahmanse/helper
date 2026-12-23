@@ -2,10 +2,11 @@
 
 import * as React from "react";
 import Image from "next/image";
-import { Check, Copy, Globe2, Mail, Phone } from "lucide-react";
+import { BadgeCheck, Check, Copy, Globe2, Mail, Phone } from "lucide-react";
 import { toast } from "sonner";
 import { siteConfig } from "@/config/site";
 import { useCopyToClipboard } from "@/hooks";
+import { SocialLinksBar } from "@/components/shared/social-links-bar";
 import type { Locale } from "@/providers/locale-provider";
 
 export function ContactInfoPanel({ locale }: { locale: Locale }) {
@@ -25,18 +26,18 @@ export function ContactInfoPanel({ locale }: { locale: Locale }) {
             ? "ইমেইল কপি হয়েছে!"
             : "হোয়াটসঅ্যাপ নম্বর কপি হয়েছে!"
           : key === "email"
-          ? "Email copied to clipboard!"
-          : "WhatsApp number copied!"
+            ? "Email copied to clipboard!"
+            : "WhatsApp number copied!"
       );
       window.setTimeout(() => setCopiedKey(null), 1800);
     }
   };
 
   return (
-    <div className="lg:col-span-5 flex flex-col justify-between border-b border-border bg-secondary/50 p-8 text-foreground lg:border-b-0 lg:border-r sm:p-10 lg:p-12">
+    <div className="flex flex-col justify-between border-b border-border bg-secondary/50 p-8 text-foreground sm:p-10 lg:col-span-5 lg:border-b-0 lg:border-r lg:p-12">
       <div className="space-y-4">
         <div className="flex items-center gap-3">
-          <div className="relative h-12 w-12 shrink-0 overflow-hidden rounded-full border-2 border-primary/25">
+          <div className="relative h-12 w-12 shrink-0 overflow-hidden rounded-full border-2 border-accent/35">
             <Image
               src="/images/abdurrahman.jpg"
               alt="Abdur Rahman — HELPER Guidance Desk"
@@ -46,8 +47,9 @@ export function ContactInfoPanel({ locale }: { locale: Locale }) {
             />
           </div>
           <div>
-            <p className="text-sm font-bold text-foreground">
+            <p className="inline-flex items-center gap-1.5 text-sm font-bold text-foreground">
               {isBn ? "আবদুর রহমান" : "Abdur Rahman"}
+              <BadgeCheck className="h-4 w-4 text-brand-teal" />
             </p>
             <p className="text-xs text-muted-foreground">
               {isBn
@@ -58,19 +60,19 @@ export function ContactInfoPanel({ locale }: { locale: Locale }) {
         </div>
         <h2 className="font-display text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
           {isBn
-            ? "আপনার গ্লোবাল ক্যারিয়ারের পরবর্তী ধাপ শুরু করুন।"
-            : "Let's Map Your Next International Move."}
+            ? "সরাসরি যোগাযোগ করুন।"
+            : "Let's Map Your Next Move."}
         </h2>
         <p className="text-sm leading-relaxed text-muted-foreground">
           {isBn
-            ? "সিভি, পাসপোর্ট, ডকুমেন্টেশন বা সরাসরি বিদেশি চাকরিতে আবেদন নিয়ে যেকোনো প্রশ্ন পাঠান।"
-            : "Reach out with questions about CVs, documents, direct applications, or country pathways."}
+            ? "সিভি, পাসপোর্ট, ডকুমেন্টেশন বা বিদেশি চাকরিতে আবেদন নিয়ে প্রশ্ন পাঠান।"
+            : "Reach out for CV, document processing, or direct global job guidance."}
         </p>
       </div>
 
       <div className="mt-8 space-y-2.5 border-t border-border pt-6 text-sm text-muted-foreground">
-        <p className="flex items-center gap-3 py-1">
-          <Globe2 className="h-4 w-4 shrink-0 text-primary" />
+        <p className="flex items-center gap-3 px-2.5 py-1">
+          <Globe2 className="h-4 w-4 shrink-0 text-brand-teal" />
           <span>{isBn ? "গ্লোবাল অনলাইন গাইডেন্স ডেস্ক" : siteConfig.address}</span>
         </p>
 
@@ -80,11 +82,11 @@ export function ContactInfoPanel({ locale }: { locale: Locale }) {
           className="flex w-full items-center justify-between gap-2 rounded-xl px-2.5 py-1.5 text-left transition-colors hover:bg-background/70 hover:text-foreground cursor-pointer"
         >
           <span className="flex items-center gap-3">
-            <Phone className="h-4 w-4 shrink-0 text-primary" />
+            <Phone className="h-4 w-4 shrink-0 text-[#15803d] dark:text-[#4ade80]" />
             <span>{siteConfig.phone}</span>
           </span>
           {copiedKey === "phone" ? (
-            <Check className="h-3.5 w-3.5 text-emerald-600" />
+            <Check className="h-3.5 w-3.5 text-brand-teal" />
           ) : (
             <Copy className="h-3.5 w-3.5 opacity-60" />
           )}
@@ -96,15 +98,19 @@ export function ContactInfoPanel({ locale }: { locale: Locale }) {
           className="flex w-full items-center justify-between gap-2 rounded-xl px-2.5 py-1.5 text-left transition-colors hover:bg-background/70 hover:text-foreground cursor-pointer"
         >
           <span className="flex items-center gap-3">
-            <Mail className="h-4 w-4 shrink-0 text-primary" />
+            <Mail className="h-4 w-4 shrink-0 text-accent" />
             <span>{siteConfig.email}</span>
           </span>
           {copiedKey === "email" ? (
-            <Check className="h-3.5 w-3.5 text-emerald-600" />
+            <Check className="h-3.5 w-3.5 text-brand-teal" />
           ) : (
             <Copy className="h-3.5 w-3.5 opacity-60" />
           )}
         </button>
+
+        <div className="pt-3 pl-2">
+          <SocialLinksBar variant="icons" />
+        </div>
       </div>
     </div>
   );
