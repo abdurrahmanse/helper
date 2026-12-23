@@ -6,10 +6,10 @@ import { cn } from "@/lib/utils";
 const sectionVariants = cva("relative", {
   variants: {
     tone: {
-      default: "bg-background",
-      muted: "border-y border-border bg-muted/40",
-      card: "border-y border-border bg-card",
-      subtle: "border-t border-border bg-muted/35",
+      default: "bg-transparent",
+      muted: "border-y border-border bg-muted/50",
+      card: "border-y border-border bg-card/90",
+      subtle: "border-t border-border bg-muted/40",
     },
     spacing: {
       sm: "py-12 sm:py-16",

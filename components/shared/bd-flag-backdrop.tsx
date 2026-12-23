@@ -1,7 +1,7 @@
 import { cn } from "@/lib/utils";
 
 interface BdFlagBackdropProps {
-  variant?: "hero" | "banner" | "card";
+  variant?: "canvas" | "hero" | "banner" | "card";
   className?: string;
 }
 
@@ -9,9 +9,10 @@ const variantClasses: Record<
   NonNullable<BdFlagBackdropProps["variant"]>,
   string
 > = {
-  hero: "opacity-[0.17] dark:opacity-[0.18]",
-  banner: "opacity-[0.14] dark:opacity-[0.16]",
-  card: "opacity-[0.12] dark:opacity-[0.14]",
+  canvas: "fixed inset-0 -z-10 opacity-[0.085] dark:opacity-[0.13]",
+  hero: "absolute inset-0 opacity-[0.17] dark:opacity-[0.18]",
+  banner: "absolute inset-0 opacity-[0.14] dark:opacity-[0.16]",
+  card: "absolute inset-0 opacity-[0.12] dark:opacity-[0.14]",
 };
 
 export function BdFlagBackdrop({
@@ -24,7 +25,7 @@ export function BdFlagBackdrop({
       viewBox="0 0 1000 600"
       preserveAspectRatio="xMidYMid slice"
       className={cn(
-        "pointer-events-none absolute inset-0 h-full w-full select-none",
+        "pointer-events-none h-full w-full select-none",
         variantClasses[variant],
         className
       )}

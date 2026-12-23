@@ -9,7 +9,7 @@ import { mainNavItems } from "@/config/navigation";
 import { getCopy } from "@/config/translations";
 import { useLocale } from "@/providers/locale-provider";
 import { BrandLogo } from "@/components/shared/brand-logo";
-import { BdFlagIcon } from "@/components/shared/bd-flag-backdrop";
+import { BdFlagBackdrop, BdFlagIcon } from "@/components/shared/bd-flag-backdrop";
 import { Container } from "@/components/shared/container";
 import { Separator } from "@/components/ui/separator";
 
@@ -18,8 +18,9 @@ export function SiteFooter() {
   const copy = getCopy(locale);
 
   return (
-    <footer className="border-t border-border bg-card">
-      <Container className="py-10 space-y-6">
+    <footer className="relative overflow-hidden border-t border-border bg-card">
+      <BdFlagBackdrop variant="card" />
+      <Container className="relative z-10 py-10 space-y-6">
         <div className="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
           <div className="space-y-1.5">
             <BrandLogo />

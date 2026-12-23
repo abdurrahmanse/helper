@@ -11,7 +11,7 @@ import {
 } from "lucide-react";
 import { useLocale } from "@/providers/locale-provider";
 import { destinationsPageData } from "@/data";
-import { ActionButton } from "@/components/shared";
+import { ActionButton, BdFlagBackdrop, BdFlagIcon } from "@/components/shared";
 
 const stepIconMap = {
   globe: { icon: Globe2, color: "text-brand-teal bg-brand-teal/10" },
@@ -26,12 +26,13 @@ export function WorldwideGuidanceBanner() {
   const { worldwideHero } = destinationsPageData;
 
   return (
-    <section className="overflow-hidden rounded-3xl border border-border bg-card shadow-sm">
-      <div className="grid items-center gap-8 p-6 sm:p-8 lg:grid-cols-12 lg:p-10">
+    <section className="relative overflow-hidden rounded-3xl border border-border bg-card shadow-sm">
+      <BdFlagBackdrop variant="card" />
+      <div className="relative z-10 grid items-center gap-8 p-6 sm:p-8 lg:grid-cols-12 lg:p-10">
         {/* Left: Open-world message + 4 visual step tiles */}
         <div className="space-y-6 lg:col-span-7">
           <span className="inline-flex items-center gap-2 rounded-full border border-brand-teal/25 bg-brand-teal/10 px-3.5 py-1 text-xs font-semibold text-brand-teal">
-            <Globe2 className="h-3.5 w-3.5" />
+            <BdFlagIcon className="h-3 w-4.5" />
             {isBn ? worldwideHero.badge.bn : worldwideHero.badge.en}
           </span>
 

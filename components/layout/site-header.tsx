@@ -23,7 +23,13 @@ export function SiteHeader() {
   return (
     <>
       <ScrollProgress />
-      <header className="sticky top-0 z-40 w-full border-b border-border/70 bg-background/80 backdrop-blur-xl">
+      <header className="sticky top-0 z-40 w-full border-b border-border/70 bg-background/85 backdrop-blur-xl">
+        {/* Subtle Patriotic Top Ribbon (Bangladesh Green + Crimson Sun) */}
+        <div className="flex h-[3px] w-full">
+          <span className="h-full flex-1 bg-[#006A4E]" />
+          <span className="h-full w-20 bg-[#F42A41] sm:w-32" />
+          <span className="h-full flex-1 bg-[#006A4E]" />
+        </div>
         <Container className="flex h-16 items-center justify-between gap-4">
           <BrandLogo />
 

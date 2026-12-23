@@ -6,6 +6,7 @@ import { BadgeCheck, Check, Copy, Globe2, Mail, Phone } from "lucide-react";
 import { toast } from "sonner";
 import { siteConfig } from "@/config/site";
 import { useCopyToClipboard } from "@/hooks";
+import { BdFlagBackdrop, BdFlagIcon } from "@/components/shared/bd-flag-backdrop";
 import { SocialLinksBar } from "@/components/shared/social-links-bar";
 import type { Locale } from "@/providers/locale-provider";
 
@@ -34,8 +35,9 @@ export function ContactInfoPanel({ locale }: { locale: Locale }) {
   };
 
   return (
-    <div className="flex flex-col justify-between border-b border-border bg-secondary/50 p-8 text-foreground sm:p-10 lg:col-span-5 lg:border-b-0 lg:border-r lg:p-12">
-      <div className="space-y-4">
+    <div className="relative flex flex-col justify-between overflow-hidden border-b border-border bg-secondary/50 p-8 text-foreground sm:p-10 lg:col-span-5 lg:border-b-0 lg:border-r lg:p-12">
+      <BdFlagBackdrop variant="card" />
+      <div className="relative z-10 space-y-4">
         <div className="flex items-center gap-3">
           <div className="relative h-12 w-12 shrink-0 overflow-hidden rounded-full border-2 border-accent/35">
             <Image
@@ -51,10 +53,11 @@ export function ContactInfoPanel({ locale }: { locale: Locale }) {
               {isBn ? "আবদুর রহমান" : "Abdur Rahman"}
               <BadgeCheck className="h-4 w-4 text-brand-teal" />
             </p>
-            <p className="text-xs text-muted-foreground">
+            <p className="inline-flex items-center gap-1.5 text-xs text-muted-foreground">
+              <BdFlagIcon className="h-3 w-4" />
               {isBn
-                ? "ফাউন্ডার • HELPER গ্লোবাল ক্যারিয়ার ডেস্ক"
-                : "Founder • HELPER Global Career Desk"}
+                ? "বাংলাদেশি ম্যানপাওয়ার গাইডেন্স ডেস্ক"
+                : "Bangladesh Manpower Desk"}
             </p>
           </div>
         </div>
@@ -70,7 +73,7 @@ export function ContactInfoPanel({ locale }: { locale: Locale }) {
         </p>
       </div>
 
-      <div className="mt-8 space-y-2.5 border-t border-border pt-6 text-sm text-muted-foreground">
+      <div className="relative z-10 mt-8 space-y-2.5 border-t border-border pt-6 text-sm text-muted-foreground">
         <p className="flex items-center gap-3 px-2.5 py-1">
           <Globe2 className="h-4 w-4 shrink-0 text-brand-teal" />
           <span>{isBn ? "গ্লোবাল অনলাইন গাইডেন্স ডেস্ক" : siteConfig.address}</span>
