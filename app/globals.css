@@ -97,6 +97,9 @@
   --color-teal: var(--brand-teal);
   --color-teal-soft: var(--brand-teal-soft);
   --color-gold: var(--brand-gold);
+  --color-brand-teal: var(--brand-teal);
+  --color-brand-teal-soft: var(--brand-teal-soft);
+  --color-brand-gold: var(--brand-gold);
   --color-destructive: var(--destructive);
   --color-destructive-foreground: var(--destructive-foreground);
   --color-border: var(--border);
