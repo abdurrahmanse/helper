@@ -4,7 +4,13 @@ export interface VideoGuide {
   id: string;
   title: string;
   platform: VideoPlatform;
-  category: "Direct Apply" | "CV & Profile" | "Work Visa & PR" | "Healthcare";
+  category:
+    | "Direct Apply"
+    | "CV & Profile"
+    | "Work Visa & PR"
+    | "Healthcare"
+    | "Legal Process"
+    | "Manpower Guide";
   duration: string;
   viewsLabel: string;
   publishedLabel: string;

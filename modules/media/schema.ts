@@ -11,6 +11,8 @@ export const videoGuideSchema = z.object({
     "CV & Profile",
     "Work Visa & PR",
     "Healthcare",
+    "Legal Process",
+    "Manpower Guide",
   ]),
   duration: z.string(),
   viewsLabel: z.string(),
