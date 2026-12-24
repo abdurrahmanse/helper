@@ -14,81 +14,16 @@ import {
   arrayMove,
   SortableContext,
   sortableKeyboardCoordinates,
-  useSortable,
   verticalListSortingStrategy,
 } from "@dnd-kit/sortable";
-import { CSS } from "@dnd-kit/utilities";
-import { GripVertical, CheckCircle2, Sparkles } from "lucide-react";
 import { toast } from "sonner";
 import { atsRuleItems, defaultCvSections } from "@/modules/cv-guide/data";
-import type { CvSectionBlock } from "@/modules/cv-guide/types";
+import { SortableSectionRow } from "@/modules/cv-guide/sortable-section-row";
+import { AtsScoreCard } from "@/modules/cv-guide/ats-score-card";
 import { useMounted } from "@/hooks";
 import { useCvStudioStore } from "@/stores";
 import { useLocale } from "@/providers/locale-provider";
-import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { Checkbox } from "@/components/ui/checkbox";
-import { Progress } from "@/components/ui/progress";
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
-
-function SortableSectionRow({
-  section,
-  index,
-}: {
-  section: CvSectionBlock;
-  index: number;
-}) {
-  const { attributes, listeners, setNodeRef, transform, transition, isDragging } =
-    useSortable({ id: section.id });
-
-  const style = {
-    transform: CSS.Transform.toString(transform),
-    transition,
-  };
-
-  return (
-    <div
-      ref={setNodeRef}
-      style={style}
-      className={`flex items-start gap-3 rounded-xl bg-card p-4 transition-opacity ${
-        isDragging ? "z-20 ring-2 ring-primary opacity-90" : ""
-      }`}
-    >
-      <button
-        type="button"
-        {...attributes}
-        {...listeners}
-        className="mt-0.5 cursor-grab rounded-md p-1 text-muted-foreground hover:bg-secondary hover:text-foreground active:cursor-grabbing"
-        aria-label={`Drag ${section.title}`}
-      >
-        <GripVertical className="h-4 w-4" />
-      </button>
-
-      <div className="flex-1 space-y-1">
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <p className="text-sm font-semibold text-foreground">
-            <span className="mr-2 font-mono text-xs text-primary">
-              0{index + 1}
-            </span>
-            {section.title}
-          </p>
-          <Badge variant="secondary" className="text-[11px]">
-            {section.tag}
-          </Badge>
-        </div>
-        <p className="text-xs text-muted-foreground leading-relaxed">
-          {section.guidance}
-        </p>
-      </div>
-    </div>
-  );
-}
 
 export function CvArchitectureStudio() {
   const mounted = useMounted();
@@ -129,15 +64,15 @@ export function CvArchitectureStudio() {
       <div className="space-y-4 lg:col-span-7">
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <div>
-            <h2 className="text-xl font-bold">
+            <h2 className="type-section text-foreground">
               {isBn
-                ? "ড্র্যাগ-অ্যান্ড-ড্রপ সিভি সেকশন অর্ডার"
-                : "Drag-and-Drop CV Section Order"}
+                ? "ড্র্যাগ-অ্যান্ড-ড্রপ সিভি অর্ডার"
+                : "Drag-and-Drop CV Order"}
             </h2>
-            <p className="text-sm text-muted-foreground">
+            <p className="type-body">
               {isBn
-                ? "ইউকে, ইউরোপ বা গালফ স্ট্যান্ডার্ড অনুযায়ী সেকশনগুলো সাজান।"
-                : "Reorder sections to match NHS, Europass, or Gulf recruiter expectations."}
+                ? "আন্তর্জাতিক স্ট্যান্ডার্ড অনুযায়ী সেকশনগুলো সাজান।"
+                : "Reorder sections to match global recruiter expectations."}
             </p>
           </div>
           <Button
@@ -178,59 +113,13 @@ export function CvArchitectureStudio() {
         </DndContext>
       </div>
 
-      <div className="lg:col-span-5 space-y-6">
-        <Card>
-          <CardHeader>
-            <div className="flex items-center justify-between">
-              <CardTitle className="flex items-center gap-2 text-lg">
-                <Sparkles className="h-4 w-4 text-accent" />
-                {isBn ? "ATS প্রস্তুতি স্কোর" : "ATS Readiness Score"}
-              </CardTitle>
-              <span className="font-mono text-2xl font-bold text-primary">
-                {atsScore}/100
-              </span>
-            </div>
-            <CardDescription>
-              {isBn
-                ? "আপনার সিভিতে যে আন্তর্জাতিক মানগুলো পূরণ হয়েছে সেগুলো টিক দিন।"
-                : "Check off the international standards your current CV already meets."}
-            </CardDescription>
-          </CardHeader>
-          <CardContent className="space-y-5">
-            <Progress value={atsScore} />
-            <div className="space-y-3">
-              {atsRuleItems.map((rule) => {
-                const checked = checkedRules.includes(rule.id);
-                return (
-                  <label
-                    key={rule.id}
-                    className="flex cursor-pointer items-start gap-3 rounded-lg bg-muted/50 p-3 text-sm hover:bg-secondary/50"
-                  >
-                    <Checkbox
-                      checked={checked}
-                      onCheckedChange={() => toggleRule(rule.id)}
-                      className="mt-0.5"
-                    />
-                    <span className="flex-1 text-xs leading-relaxed text-foreground">
-                      {rule.label}
-                    </span>
-                    <span className="font-mono text-xs text-muted-foreground">
-                      +{rule.points}
-                    </span>
-                  </label>
-                );
-              })}
-            </div>
-            <div className="flex items-start gap-2 rounded-xl bg-secondary/50 p-3.5 text-xs text-muted-foreground">
-              <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
-              <span>
-                {isBn
-                  ? "সিভি সাজানো নিয়ে প্রশ্নের জন্য সরাসরি কন্টাক্ট পেজে মেসেজ দিন।"
-                  : "Message the HELPER desk anytime for direct CV guidance."}
-              </span>
-            </div>
-          </CardContent>
-        </Card>
+      <div className="space-y-6 lg:col-span-5">
+        <AtsScoreCard
+          atsScore={atsScore}
+          checkedRules={checkedRules}
+          onToggleRule={toggleRule}
+          isBn={isBn}
+        />
       </div>
     </div>
   );
