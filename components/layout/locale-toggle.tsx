@@ -10,7 +10,7 @@ export function LocaleToggle() {
     <div
       role="group"
       aria-label="Language switcher"
-      className="inline-flex items-center rounded-full border border-border bg-card p-0.5 text-[11px] font-semibold shadow-xs"
+      className="inline-flex items-center rounded-full bg-muted/80 p-0.5 text-[11px] font-semibold"
     >
       <button
         type="button"

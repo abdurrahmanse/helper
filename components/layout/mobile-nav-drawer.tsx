@@ -7,6 +7,7 @@ import { mainNavItems } from "@/config/navigation";
 import { cn } from "@/lib/utils";
 import { useLocale } from "@/providers/locale-provider";
 import { NavIcon } from "@/components/layout/nav-icon";
+import { BdFlagIcon } from "@/components/shared/bd-flag-backdrop";
 import { Button } from "@/components/ui/button";
 import {
   Drawer,
@@ -27,18 +28,21 @@ export function MobileNavDrawer() {
         <Button
           variant="ghost"
           size="icon"
-          className="lg:hidden"
+          className="rounded-full lg:hidden"
           aria-label="Open menu"
         >
           <Menu className="h-5 w-5" />
         </Button>
       </DrawerTrigger>
       <DrawerContent>
-        <DrawerTitle>HELPER</DrawerTitle>
+        <DrawerTitle className="inline-flex items-center gap-2">
+          <span>HELPER</span>
+          <BdFlagIcon />
+        </DrawerTitle>
         <DrawerDescription>
           {locale === "bn"
-            ? "গ্লোবাল ক্যারিয়ার গাইড।"
-            : "Your Guide to Global Careers."}
+            ? "দালাল ছাড়াই লিগ্যাল ও কম খরচে বিদেশ।"
+            : "Legal, Low-Cost Global Careers."}
         </DrawerDescription>
         <nav className="mt-5 flex flex-col gap-2">
           {mainNavItems.map((item) => {
@@ -51,10 +55,10 @@ export function MobileNavDrawer() {
                 <Link
                   href={item.href}
                   className={cn(
-                    "flex items-center gap-3 rounded-xl border px-4 py-3 text-sm font-semibold transition-colors",
+                    "flex items-center gap-3 rounded-2xl px-4 py-3 text-sm font-semibold transition-colors",
                     active
-                      ? "border-primary bg-primary text-primary-foreground"
-                      : "border-border bg-background/60 text-foreground hover:bg-secondary"
+                      ? "bg-primary text-primary-foreground"
+                      : "bg-muted/60 text-foreground hover:bg-secondary"
                   )}
                 >
                   <NavIcon
@@ -73,7 +77,7 @@ export function MobileNavDrawer() {
             <Button asChild size="lg" className="mt-2 w-full rounded-full">
               <Link href="/contact">
                 <Mail className="h-4 w-4" />
-                {locale === "bn" ? "যোগাযোগ করুন" : "Contact Desk"}
+                {locale === "bn" ? "যোগাযোগ করুন" : "Contact"}
                 <ArrowUpRight className="h-4 w-4" />
               </Link>
             </Button>
