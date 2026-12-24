@@ -19,9 +19,9 @@ HELPER helps Bangladeshi doctors, nurses, engineers, IT specialists, and skilled
 
 ## Website & Free Tools
 
-- **Pages**: Home (`/`), About (`/about`), Services (`/services`), Professions (`/professions`), Destinations (`/destinations`), Videos (`/videos`), Contact (`/contact`)
-- **Free Tools**: ATS CV Studio (`/cv-guide`), Document Tracker (`/documents`), Readiness Check (`/assessment`)
-- **Features**: Bilingual (`বাংলা | EN`), Light/Dark Bangladesh Flag theme, 6-device responsive, backend-ready API layer (`TanStack Query` + `Zod` + `Zustand`)
+- **Pages**: Home (`/`), About (`/about`), Services (`/services`), Professions (`/professions`), Destinations (`/destinations`), Videos (`/videos`), Contact (`/contact`), Legal & Privacy (`/legal`)
+- **Free Tools**: ATS CV Studio (`/cv-guide`), Legal Document & Scam Checker (`/documents`), Readiness Check (`/assessment`)
+- **Highlights**: Bilingual (`বাংলা | EN`), Bangladesh Flag Light/Dark theme, 6-device responsive, backend/API-ready (`TanStack Query` + `Zod` + `Zustand` + `config/endpoints.ts`)
 
 ## Tech Stack
 
@@ -31,9 +31,9 @@ HELPER helps Bangladeshi doctors, nurses, engineers, IT specialists, and skilled
 
 ```bash
 npm install
-npm run dev       # http://localhost:3000
-npm run verify    # TypeScript + ESLint check
-npm run build     # Production build
+cp .env.example .env.local   # Optional: API URL & social links
+npm run dev                  # http://localhost:3000
+npm run check                # TypeScript + ESLint + Production build
 ```
 
 ## Contact
