@@ -17,6 +17,7 @@ import {
   Wrench,
 } from "lucide-react";
 import { siteConfig } from "@/config/site";
+import { buildMailtoUrl, buildWhatsAppUrl } from "@/lib/links";
 import { creatorChannels } from "@/modules/media/data";
 import { FacebookIcon, YoutubeIcon } from "@/components/shared/social-icons";
 import type { PageBannerVariant } from "@/components/shared/page-banner";
@@ -141,9 +142,7 @@ export function PageBannerExtras({
   }
 
   if (variant === "contact") {
-    const waHref = `https://wa.me/${siteConfig.whatsappNumber}?text=${encodeURIComponent(
-      "Hello HELPER, I would like guidance on legal overseas job applications."
-    )}`;
+    const waHref = buildWhatsAppUrl();
     return (
       <div className="flex flex-wrap items-center gap-3 pt-1">
         <a
@@ -156,7 +155,7 @@ export function PageBannerExtras({
           {isBn ? "সরাসরি হোয়াটসঅ্যাপ" : "Direct WhatsApp"}
         </a>
         <a
-          href={`mailto:${siteConfig.email}`}
+          href={buildMailtoUrl("HELPER Career Guidance")}
           className="inline-flex items-center gap-2 rounded-full bg-card px-5 py-2.5 text-xs font-bold text-foreground transition-colors hover:text-primary"
         >
           <Mail className="h-4 w-4 text-accent" />

@@ -1,7 +1,7 @@
 "use client";
 
 import { MessageCircle, Send, ShieldCheck } from "lucide-react";
-import { siteConfig } from "@/config/site";
+import { buildWhatsAppUrl } from "@/lib/links";
 import { useLocale } from "@/providers/locale-provider";
 import {
   ActionButton,
@@ -13,9 +13,7 @@ import {
 export function PageCtaBanner() {
   const { locale } = useLocale();
   const isBn = locale === "bn";
-  const waHref = `https://wa.me/${siteConfig.whatsappNumber}?text=${encodeURIComponent(
-    "Hello HELPER, I would like guidance on legal overseas job applications."
-  )}`;
+  const waHref = buildWhatsAppUrl();
 
   return (
     <section className="bg-secondary/35 py-12">

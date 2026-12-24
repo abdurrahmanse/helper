@@ -1,15 +1,12 @@
 "use client";
 
 import { MessageCircle } from "lucide-react";
-import { siteConfig } from "@/config/site";
+import { buildWhatsAppUrl } from "@/lib/links";
 import { useLocale } from "@/providers/locale-provider";
 
 export function WhatsAppFloat() {
   const { locale } = useLocale();
-  const text = encodeURIComponent(
-    "Hello HELPER, I would like guidance on my international career / CV / documentation."
-  );
-  const href = `https://wa.me/${siteConfig.whatsappNumber}?text=${text}`;
+  const href = buildWhatsAppUrl();
 
   return (
     <a

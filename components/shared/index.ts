@@ -10,6 +10,7 @@ export { FilterPills, type FilterOption } from "@/components/shared/filter-pills
 export { AppLoader } from "@/components/shared/app-loader";
 export { FormField } from "@/components/shared/form-field";
 export { QueryBoundary } from "@/components/shared/query-boundary";
+export { SectionErrorBoundary } from "@/components/shared/section-error-boundary";
 export { ErrorState } from "@/components/shared/error-state";
 export { BrandLogo } from "@/components/shared/brand-logo";
 export {

@@ -14,6 +14,7 @@ import {
   Sparkles,
 } from "lucide-react";
 import { siteConfig } from "@/config/site";
+import { buildWhatsAppUrl } from "@/lib/links";
 import { founderProfileData } from "@/data/about-profile";
 import { useLocale } from "@/providers/locale-provider";
 import {
@@ -43,9 +44,9 @@ export function FounderProfileHero() {
   const { locale } = useLocale();
   const isBn = locale === "bn";
   const t = founderProfileData[locale];
-  const waHref = `https://wa.me/${siteConfig.whatsappNumber}?text=${encodeURIComponent(
+  const waHref = buildWhatsAppUrl(
     "Hello Abdur Rahman, I visited your HELPER profile and would like career guidance."
-  )}`;
+  );
 
   return (
     <section className="relative overflow-hidden bg-radial-glow py-12 sm:py-16 lg:py-20">

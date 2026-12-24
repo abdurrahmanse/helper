@@ -14,3 +14,4 @@ export {
   formatCurrencyUSD,
   estimateTargetDeparture,
 } from "@/lib/formatters";
+export { buildWhatsAppUrl, buildMailtoUrl } from "@/lib/links";

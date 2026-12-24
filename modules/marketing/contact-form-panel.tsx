@@ -12,7 +12,7 @@ import {
   ShieldCheck,
   User,
 } from "lucide-react";
-import { siteConfig } from "@/config/site";
+import { buildWhatsAppUrl } from "@/lib/links";
 import { useContactMutation } from "@/modules/marketing/hooks";
 import {
   contactInquirySchema,
@@ -51,11 +51,7 @@ export function ContactFormPanel({ locale }: { locale: Locale }) {
       .filter(Boolean)
       .join("\n");
 
-    window.open(
-      `https://wa.me/${siteConfig.whatsappNumber}?text=${encodeURIComponent(body)}`,
-      "_blank",
-      "noopener,noreferrer"
-    );
+    window.open(buildWhatsAppUrl(body), "_blank", "noopener,noreferrer");
   };
 
   return (

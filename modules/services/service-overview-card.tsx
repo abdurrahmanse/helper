@@ -13,7 +13,7 @@ import {
 } from "lucide-react";
 import { toast } from "sonner";
 import type { ServiceItem } from "@/modules/services/types";
-import { siteConfig } from "@/config/site";
+import { buildWhatsAppUrl } from "@/lib/links";
 import { useCopyToClipboard } from "@/hooks";
 import { ActionButton } from "@/components/shared";
 import { Button } from "@/components/ui/button";
@@ -28,9 +28,9 @@ export function ServiceOverviewCard({
   const [, copy] = useCopyToClipboard();
   const [copied, setCopied] = React.useState(false);
 
-  const waHref = `https://wa.me/${siteConfig.whatsappNumber}?text=${encodeURIComponent(
+  const waHref = buildWhatsAppUrl(
     `Hello HELPER, I would like guidance about: ${service.title}`
-  )}`;
+  );
 
   const handleShare = async () => {
     const ok = await copy(window.location.href);
