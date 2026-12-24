@@ -1,12 +1,20 @@
 "use client";
 
 import * as React from "react";
+import dynamic from "next/dynamic";
 import Image from "next/image";
 import { Clock, Eye, Play, Sparkles } from "lucide-react";
 import type { VideoGuide } from "@/modules/media/types";
 import { FacebookIcon, YoutubeIcon } from "@/components/shared/social-icons";
-import { VideoDetailModal } from "@/modules/media/video-detail-modal";
 import { videosPageData } from "@/data";
+
+const VideoDetailModal = dynamic(
+  () =>
+    import("@/modules/media/video-detail-modal").then(
+      (mod) => mod.VideoDetailModal
+    ),
+  { ssr: false }
+);
 
 export function FeaturedVideoStage({
   video,
@@ -95,12 +103,14 @@ export function FeaturedVideoStage({
         </div>
       </button>
 
-      <VideoDetailModal
-        video={video}
-        open={open}
-        onOpenChange={setOpen}
-        isBn={isBn}
-      />
+      {open && (
+        <VideoDetailModal
+          video={video}
+          open={open}
+          onOpenChange={setOpen}
+          isBn={isBn}
+        />
+      )}
     </>
   );
 }

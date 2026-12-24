@@ -1,11 +1,19 @@
 "use client";
 
 import * as React from "react";
+import dynamic from "next/dynamic";
 import { Eye, Play } from "lucide-react";
 import type { VideoGuide } from "@/modules/media/types";
 import { useLocale } from "@/providers/locale-provider";
 import { VideoThumbnailPreview } from "@/modules/media/video-thumbnail-preview";
-import { VideoDetailModal } from "@/modules/media/video-detail-modal";
+
+const VideoDetailModal = dynamic(
+  () =>
+    import("@/modules/media/video-detail-modal").then(
+      (mod) => mod.VideoDetailModal
+    ),
+  { ssr: false }
+);
 
 export function VideoCard({ video }: { video: VideoGuide }) {
   const [open, setOpen] = React.useState(false);
@@ -45,12 +53,14 @@ export function VideoCard({ video }: { video: VideoGuide }) {
         </div>
       </button>
 
-      <VideoDetailModal
-        video={video}
-        open={open}
-        onOpenChange={setOpen}
-        isBn={isBn}
-      />
+      {open && (
+        <VideoDetailModal
+          video={video}
+          open={open}
+          onOpenChange={setOpen}
+          isBn={isBn}
+        />
+      )}
     </>
   );
 }

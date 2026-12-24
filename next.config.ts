@@ -11,10 +11,12 @@ const securityHeaders = [
 ];
 
 const nextConfig: NextConfig = {
+  reactStrictMode: true,
   compress: true,
   poweredByHeader: false,
   images: {
     formats: ["image/avif", "image/webp"],
+    minimumCacheTTL: 2592000,
   },
   async headers() {
     return [
@@ -31,6 +33,10 @@ const nextConfig: NextConfig = {
       "framer-motion",
       "date-fns",
       "recharts",
+      "@radix-ui/react-dialog",
+      "@radix-ui/react-dropdown-menu",
+      "@radix-ui/react-select",
+      "@radix-ui/react-tabs",
     ],
   },
   cacheComponents: true,

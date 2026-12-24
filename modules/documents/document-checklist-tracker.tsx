@@ -1,7 +1,6 @@
 "use client";
 
 import * as React from "react";
-import confetti from "canvas-confetti";
 import { HelpCircle, RotateCcw, Sparkles } from "lucide-react";
 import { toast } from "sonner";
 import { documentChecklistData } from "@/modules/documents/data";
@@ -50,7 +49,9 @@ export function DocumentChecklistTracker() {
   const prevPercent = React.useRef(percentage);
   React.useEffect(() => {
     if (percentage === 100 && prevPercent.current < 100) {
-      confetti({ particleCount: 90, spread: 70, origin: { y: 0.65 } });
+      void import("canvas-confetti").then(({ default: confetti }) => {
+        confetti({ particleCount: 90, spread: 70, origin: { y: 0.65 } });
+      });
       toast.success("100% Document Packet Ready! You can now file applications.");
     }
     prevPercent.current = percentage;
