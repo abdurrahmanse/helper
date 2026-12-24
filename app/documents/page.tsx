@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { PageBanner, PageCtaBanner } from "@/components/shared";
 import { Container } from "@/components/shared/container";
 import { DocumentChecklistTracker } from "@/modules/documents/document-checklist-tracker";
+import { documentsPageData } from "@/data";
 
 export const metadata: Metadata = {
   title: "Legal Document & BMET Tracker",
@@ -10,19 +11,20 @@ export const metadata: Metadata = {
 };
 
 export default function DocumentsPage() {
+  const { banner } = documentsPageData;
   return (
     <>
       <PageBanner
-        eyebrow="Legal Documents"
-        eyebrowBn="লিগ্যাল ডকুমেন্টস"
-        title="Passport, BMET & Attestation Tracker"
-        titleBn="পাসপোর্ট, BMET ও সত্যায়ন ট্র্যাকার"
-        description="Track every legal document yourself—auto-saved."
-        descriptionBn="পাসপোর্ট, PCC, BMET ও MOFA অগ্রগতি ট্র্যাক করুন।"
-        imageSrc="/images/cv-documents-desk.jpg"
-        imageAlt="Passport and legal document preparation desk"
-        imageBadge="10-Step Tracker"
-        imageBadgeBn="১০টি ধাপ"
+        eyebrow={banner.eyebrow}
+        eyebrowBn={banner.eyebrowBn}
+        title={banner.title}
+        titleBn={banner.titleBn}
+        description={banner.description}
+        descriptionBn={banner.descriptionBn}
+        imageSrc={banner.imageSrc}
+        imageAlt={banner.imageAlt}
+        imageBadge={banner.imageBadge}
+        imageBadgeBn={banner.imageBadgeBn}
       />
       <Container className="py-12 sm:py-16">
         <DocumentChecklistTracker />

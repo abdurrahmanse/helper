@@ -11,6 +11,10 @@ export {
   professionsPageData,
   destinationsPageData,
   videosPageData,
+  cvGuidePageData,
+  documentsPageData,
+  assessmentPageData,
+  contactPageData,
 } from "@/data/visual-pages";
 export {
   freeToolsShowcaseData,

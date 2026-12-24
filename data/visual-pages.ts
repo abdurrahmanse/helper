@@ -144,3 +144,63 @@ export const videosPageData = {
     facebook: { en: "Facebook", bn: "ফেসবুক" },
   },
 } as const;
+
+export const cvGuidePageData = {
+  banner: {
+    eyebrow: "CV Studio",
+    eyebrowBn: "সিভি স্টুডিও",
+    title: "International ATS CV Studio",
+    titleBn: "ইন্টারন্যাশনাল ATS সিভি স্টুডিও",
+    description: "Order your CV sections & check your ATS score.",
+    descriptionBn: "সিভি সেকশন সাজান ও ATS স্কোর যাচাই করুন।",
+    imageSrc: "/images/visual-cv-passport.svg",
+    imageAlt: "International ATS CV illustration",
+    imageBadge: "Free Tool",
+    imageBadgeBn: "ফ্রি টুল",
+  },
+} as const;
+
+export const documentsPageData = {
+  banner: {
+    eyebrow: "Legal Documents",
+    eyebrowBn: "লিগ্যাল ডকুমেন্টস",
+    title: "Passport, BMET & Attestation Tracker",
+    titleBn: "পাসপোর্ট, BMET ও সত্যায়ন ট্র্যাকার",
+    description: "Track every legal document yourself—auto-saved.",
+    descriptionBn: "পাসপোর্ট, PCC, BMET ও MOFA অগ্রগতি ট্র্যাক করুন।",
+    imageSrc: "/images/cv-documents-desk.jpg",
+    imageAlt: "Passport and legal document preparation desk",
+    imageBadge: "10-Step Tracker",
+    imageBadgeBn: "১০টি ধাপ",
+  },
+} as const;
+
+export const assessmentPageData = {
+  banner: {
+    eyebrow: "Readiness Check",
+    eyebrowBn: "প্রস্তুতি যাচাই",
+    title: "Check Your Global Readiness",
+    titleBn: "আপনার বিদেশ প্রস্তুতি যাচাই করুন",
+    description: "Share your skill & country for a clear legal guide.",
+    descriptionBn: "পেশা ও পছন্দের দেশ জানান—সঠিক লিগ্যাল গাইড পাবেন।",
+    imageSrc: "/images/hero-global-routes.svg",
+    imageAlt: "Global career roadmap visualization",
+    imageBadge: "Free Check",
+    imageBadgeBn: "ফ্রি যাচাই",
+  },
+} as const;
+
+export const contactPageData = {
+  banner: {
+    eyebrow: "Contact",
+    eyebrowBn: "যোগাযোগ",
+    title: "Connect With the HELPER Desk",
+    titleBn: "HELPER গাইডেন্স ডেস্কের সাথে যোগাযোগ করুন",
+    description: "Questions on jobs, CVs or legal docs? Message directly.",
+    descriptionBn: "জব খোঁজা, সিভি বা লিগ্যাল ডকুমেন্ট নিয়ে সরাসরি মেসেজ দিন।",
+    imageSrc: "/images/hero-global-routes.svg",
+    imageAlt: "Global career routes visual",
+    imageBadge: "Bangladesh Desk",
+    imageBadgeBn: "বাংলাদেশ ডেস্ক",
+  },
+} as const;
