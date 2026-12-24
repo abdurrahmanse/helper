@@ -15,7 +15,7 @@ import {
 } from "lucide-react";
 import { siteConfig } from "@/config/site";
 import { buildWhatsAppUrl } from "@/lib/links";
-import { founderProfileData } from "@/data/about-profile";
+import { useFounderProfileQuery } from "@/modules/marketing/hooks";
 import { useLocale } from "@/providers/locale-provider";
 import {
   ActionButton,
@@ -43,7 +43,7 @@ const metricValueColors = [
 export function FounderProfileHero() {
   const { locale } = useLocale();
   const isBn = locale === "bn";
-  const t = founderProfileData[locale];
+  const { data: t } = useFounderProfileQuery(locale);
   const waHref = buildWhatsAppUrl(
     "Hello Abdur Rahman, I visited your HELPER profile and would like career guidance."
   );

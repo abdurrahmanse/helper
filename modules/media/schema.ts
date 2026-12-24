@@ -26,3 +26,17 @@ export const videoGuideSchema = z.object({
 });
 
 export const videoListSchema = z.array(videoGuideSchema);
+
+export const creatorChannelSchema = z.object({
+  name: z.string(),
+  handle: z.string(),
+  url: z.string(),
+  focus: z.string(),
+});
+
+export const creatorChannelsSchema = z.object({
+  youtube: creatorChannelSchema,
+  facebook: creatorChannelSchema,
+});
+
+export type CreatorChannels = z.infer<typeof creatorChannelsSchema>;

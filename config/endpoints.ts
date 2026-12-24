@@ -17,6 +17,7 @@ export const API_ENDPOINTS = {
   },
   media: {
     videos: "/videos",
+    channels: "/channels",
   },
   documents: {
     list: "/documents",
@@ -26,6 +27,10 @@ export const API_ENDPOINTS = {
   },
   profile: {
     founder: "/profile",
+  },
+  marketing: {
+    freeTools: "/tools",
+    costComparison: "/cost-comparison",
   },
   inquiries: {
     create: "/inquiries",

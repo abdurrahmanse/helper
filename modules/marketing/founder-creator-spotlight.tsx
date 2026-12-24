@@ -2,8 +2,8 @@
 
 import Image from "next/image";
 import { ArrowUpRight, Play, ShieldCheck, TrendingUp } from "lucide-react";
-import { founderProfileData } from "@/data/about-profile";
-import { creatorChannels } from "@/modules/media/data";
+import { useFounderProfileQuery } from "@/modules/marketing/hooks";
+import { useCreatorChannelsQuery } from "@/modules/media/hooks";
 import { useLocale } from "@/providers/locale-provider";
 import {
   BdFlagBackdrop,
@@ -18,7 +18,8 @@ import { FadeIn } from "@/components/motion/fade-in";
 export function FounderCreatorSpotlight() {
   const { locale } = useLocale();
   const isBn = locale === "bn";
-  const profile = founderProfileData[locale];
+  const { data: profile } = useFounderProfileQuery(locale);
+  const { data: creatorChannels } = useCreatorChannelsQuery();
   const t = profile.creatorHub;
 
   return (

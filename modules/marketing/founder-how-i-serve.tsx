@@ -9,7 +9,7 @@ import {
   PlaySquare,
   ShieldCheck,
 } from "lucide-react";
-import { founderProfileData } from "@/data/about-profile";
+import { useFounderProfileQuery } from "@/modules/marketing/hooks";
 import { useLocale } from "@/providers/locale-provider";
 import { Section, SectionHeader } from "@/components/shared";
 import { FadeIn } from "@/components/motion/fade-in";
@@ -48,7 +48,8 @@ const cardVisuals = [
 
 export function FounderHowIServe() {
   const { locale } = useLocale();
-  const t = founderProfileData[locale].howIServe;
+  const { data: profile } = useFounderProfileQuery(locale);
+  const t = profile.howIServe;
 
   return (
     <Section tone="default" spacing="lg" containerClassName="space-y-10">

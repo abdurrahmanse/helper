@@ -13,6 +13,7 @@ export const queryKeys = {
   media: {
     all: ["media", "videos"] as const,
     list: (platform: string) => ["media", "videos", platform] as const,
+    channels: ["media", "channels"] as const,
   },
   documents: {
     all: ["documents"] as const,
@@ -22,5 +23,10 @@ export const queryKeys = {
   },
   profile: {
     founder: (locale: string) => ["profile", "founder", locale] as const,
+  },
+  marketing: {
+    freeTools: (locale: string) => ["marketing", "free-tools", locale] as const,
+    costComparison: (locale: string) =>
+      ["marketing", "cost-comparison", locale] as const,
   },
 } as const;

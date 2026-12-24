@@ -7,7 +7,7 @@ import {
   MessageSquareHeart,
   PlaneTakeoff,
 } from "lucide-react";
-import { founderProfileData } from "@/data/about-profile";
+import { useFounderProfileQuery } from "@/modules/marketing/hooks";
 import { useLocale } from "@/providers/locale-provider";
 import { Section, SectionHeader } from "@/components/shared";
 import { FadeIn } from "@/components/motion/fade-in";
@@ -21,7 +21,8 @@ const stepIcons = [
 
 export function FounderWorkflowShowcase() {
   const { locale } = useLocale();
-  const t = founderProfileData[locale].workflow;
+  const { data: profile } = useFounderProfileQuery(locale);
+  const t = profile.workflow;
 
   return (
     <Section tone="muted" spacing="lg" containerClassName="space-y-10">

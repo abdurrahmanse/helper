@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight, ClipboardCheck, Compass, FileText } from "lucide-react";
-import { freeToolsShowcaseData } from "@/data/tools-comparison";
+import { useFreeToolsQuery } from "@/modules/marketing/hooks";
 import { useLocale } from "@/providers/locale-provider";
 import { Section, SectionHeader } from "@/components/shared";
 import { FadeIn } from "@/components/motion/fade-in";
@@ -16,7 +16,7 @@ const toolIcons = {
 
 export function FreeToolsStrip() {
   const { locale } = useLocale();
-  const t = freeToolsShowcaseData[locale];
+  const { data: t } = useFreeToolsQuery(locale);
 
   return (
     <Section id="tools" tone="muted" containerClassName="space-y-10">

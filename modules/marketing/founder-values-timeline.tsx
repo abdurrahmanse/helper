@@ -10,7 +10,7 @@ import {
   Send,
   ShieldCheck,
 } from "lucide-react";
-import { founderProfileData } from "@/data/about-profile";
+import { useFounderProfileQuery } from "@/modules/marketing/hooks";
 import { useLocale } from "@/providers/locale-provider";
 import { ActionButton, Section, SectionHeader } from "@/components/shared";
 
@@ -36,7 +36,8 @@ export function FounderValuesTimeline() {
   const [activeIdx, setActiveIdx] = React.useState(0);
   const { locale } = useLocale();
   const isBn = locale === "bn";
-  const t = founderProfileData[locale].principles;
+  const { data: profile } = useFounderProfileQuery(locale);
+  const t = profile.principles;
   const activeItem = t.items[activeIdx] ?? t.items[0];
   const activeVisual =
     principleVisuals[activeIdx % principleVisuals.length];

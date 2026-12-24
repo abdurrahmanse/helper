@@ -1,13 +1,13 @@
 "use client";
 
 import { CheckCircle2, ShieldAlert, ShieldCheck, XCircle } from "lucide-react";
-import { legalVsBrokerData } from "@/data/tools-comparison";
+import { useCostComparisonQuery } from "@/modules/marketing/hooks";
 import { useLocale } from "@/providers/locale-provider";
 import { BdFlagBackdrop, SectionHeader } from "@/components/shared";
 
 export function LegalVsBrokerCard() {
   const { locale } = useLocale();
-  const t = legalVsBrokerData[locale];
+  const { data: t } = useCostComparisonQuery(locale);
 
   return (
     <section className="space-y-8 pt-6">
