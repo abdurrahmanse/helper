@@ -17,7 +17,7 @@ import {
   verticalListSortingStrategy,
 } from "@dnd-kit/sortable";
 import { toast } from "sonner";
-import { atsRuleItems, defaultCvSections } from "@/modules/cv-guide/data";
+import { useCvGuideQuery } from "@/modules/cv-guide/hooks";
 import { SortableSectionRow } from "@/modules/cv-guide/sortable-section-row";
 import { AtsScoreCard } from "@/modules/cv-guide/ats-score-card";
 import { useMounted } from "@/hooks";
@@ -29,13 +29,16 @@ export function CvArchitectureStudio() {
   const mounted = useMounted();
   const { locale } = useLocale();
   const isBn = locale === "bn";
+  const { data: cvConfig } = useCvGuideQuery();
+  const defaultSections = cvConfig.sections;
+  const rules = cvConfig.rules;
   const storedSections = useCvStudioStore((s) => s.sections);
   const storedRules = useCvStudioStore((s) => s.checkedRuleIds);
   const setSections = useCvStudioStore((s) => s.setSections);
   const toggleRule = useCvStudioStore((s) => s.toggleRule);
   const resetOrder = useCvStudioStore((s) => s.resetOrder);
 
-  const sections = mounted ? storedSections : defaultCvSections;
+  const sections = mounted ? storedSections : defaultSections;
   const checkedRules = mounted ? storedRules : ["single-col", "no-personal"];
 
   const sensors = useSensors(
@@ -54,7 +57,7 @@ export function CvArchitectureStudio() {
     }
   };
 
-  const atsScore = atsRuleItems.reduce(
+  const atsScore = rules.reduce(
     (sum, rule) => (checkedRules.includes(rule.id) ? sum + rule.points : sum),
     0
   );
@@ -115,6 +118,7 @@ export function CvArchitectureStudio() {
 
       <div className="space-y-6 lg:col-span-5">
         <AtsScoreCard
+          rules={rules}
           atsScore={atsScore}
           checkedRules={checkedRules}
           onToggleRule={toggleRule}

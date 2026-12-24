@@ -1,0 +1,36 @@
+/**
+ * Centralized REST API Endpoint Contract.
+ * When `NEXT_PUBLIC_API_URL` is configured in `.env.local`, every module
+ * repository automatically fetches/mutates against these endpoints with
+ * runtime Zod validation — zero UI component changes required.
+ */
+export const API_ENDPOINTS = {
+  services: {
+    list: "/services",
+    detail: (slug: string) => `/services/${encodeURIComponent(slug)}`,
+  },
+  professions: {
+    list: "/professions",
+  },
+  destinations: {
+    list: "/destinations",
+  },
+  media: {
+    videos: "/videos",
+  },
+  documents: {
+    list: "/documents",
+  },
+  cvGuide: {
+    config: "/cv-guide",
+  },
+  profile: {
+    founder: "/profile",
+  },
+  inquiries: {
+    create: "/inquiries",
+  },
+  assessments: {
+    create: "/assessments",
+  },
+} as const;

@@ -1,3 +1,4 @@
+import { API_ENDPOINTS } from "@/config/endpoints";
 import { apiPost, hasRemoteApi } from "@/lib/api-client";
 import { submitAssessmentAction } from "@/modules/assessment/actions";
 import {
@@ -11,7 +12,11 @@ export const assessmentRepository = {
     payload: AssessmentFormValues
   ): Promise<AssessmentActionResult> {
     if (hasRemoteApi) {
-      return apiPost("/assessments", payload, assessmentResponseSchema);
+      return apiPost(
+        API_ENDPOINTS.assessments.create,
+        payload,
+        assessmentResponseSchema
+      );
     }
     const result = await submitAssessmentAction(payload);
     return assessmentResponseSchema.parse(result);

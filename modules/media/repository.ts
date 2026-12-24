@@ -1,3 +1,4 @@
+import { API_ENDPOINTS } from "@/config/endpoints";
 import { apiGet, hasRemoteApi } from "@/lib/api-client";
 import { videoGuides } from "@/modules/media/data";
 import { videoListSchema } from "@/modules/media/schema";
@@ -7,7 +8,7 @@ export const mediaRepository = {
   async getVideos(platform: "all" | VideoPlatform = "all"): Promise<VideoGuide[]> {
     if (hasRemoteApi) {
       const params = platform === "all" ? undefined : { platform };
-      return apiGet("/videos", videoListSchema, { params });
+      return apiGet(API_ENDPOINTS.media.videos, videoListSchema, { params });
     }
     const items =
       platform === "all"

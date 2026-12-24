@@ -14,4 +14,13 @@ export const queryKeys = {
     all: ["media", "videos"] as const,
     list: (platform: string) => ["media", "videos", platform] as const,
   },
+  documents: {
+    all: ["documents"] as const,
+  },
+  cvGuide: {
+    config: ["cv-guide", "config"] as const,
+  },
+  profile: {
+    founder: (locale: string) => ["profile", "founder", locale] as const,
+  },
 } as const;

@@ -3,9 +3,11 @@
 import * as React from "react";
 import { RotateCcw, Sparkles } from "lucide-react";
 import { toast } from "sonner";
-import { documentChecklistData } from "@/modules/documents/data";
+import { useDocumentsQuery } from "@/modules/documents/hooks";
 import { useDocumentChecklistStore } from "@/modules/documents/store";
 import { DocumentChecklistRow } from "@/modules/documents/document-checklist-row";
+import { QueryBoundary } from "@/components/shared/query-boundary";
+import { CardGridSkeleton } from "@/components/skeletons";
 import { Progress } from "@/components/ui/progress";
 import { Button } from "@/components/ui/button";
 import {
@@ -32,10 +34,16 @@ export function DocumentChecklistTracker() {
   const mounted = useMounted();
   const { locale } = useLocale();
   const isBn = locale === "bn";
+  const {
+    data: checklist = [],
+    isPending,
+    isError,
+    refetch,
+  } = useDocumentsQuery();
   const { completedIds, toggleItem, resetAll } = useDocumentChecklistStore();
 
   const activeIds = mounted ? completedIds : ["epassport", "nid-birth"];
-  const total = documentChecklistData.length;
+  const total = checklist.length || 1;
   const completedCount = activeIds.length;
   const percentage = Math.round((completedCount / total) * 100);
 
@@ -113,22 +121,29 @@ export function DocumentChecklistTracker() {
         {categoryTabs.map((tab) => {
           const items =
             tab.value === "all"
-              ? documentChecklistData
-              : documentChecklistData.filter((i) => i.category === tab.value);
+              ? checklist
+              : checklist.filter((i) => i.category === tab.value);
 
           return (
             <TabsContent key={tab.value} value={tab.value}>
-              <div className="grid gap-3">
-                {items.map((item) => (
-                  <DocumentChecklistRow
-                    key={item.id}
-                    item={item}
-                    checked={activeIds.includes(item.id)}
-                    isBn={isBn}
-                    onToggle={toggleItem}
-                  />
-                ))}
-              </div>
+              <QueryBoundary
+                isLoading={isPending}
+                isError={isError}
+                onRetry={() => refetch()}
+                fallback={<CardGridSkeleton count={4} columns={2} withMedia={false} />}
+              >
+                <div className="grid gap-3">
+                  {items.map((item) => (
+                    <DocumentChecklistRow
+                      key={item.id}
+                      item={item}
+                      checked={activeIds.includes(item.id)}
+                      isBn={isBn}
+                      onToggle={toggleItem}
+                    />
+                  ))}
+                </div>
+              </QueryBoundary>
             </TabsContent>
           );
         })}

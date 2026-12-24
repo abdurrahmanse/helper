@@ -1,7 +1,7 @@
 "use client";
 
 import { CheckCircle2, Sparkles } from "lucide-react";
-import { atsRuleItems } from "@/modules/cv-guide/data";
+import type { AtsRuleItem } from "@/modules/cv-guide/types";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Progress } from "@/components/ui/progress";
 import {
@@ -13,6 +13,7 @@ import {
 } from "@/components/ui/card";
 
 interface AtsScoreCardProps {
+  rules: AtsRuleItem[];
   atsScore: number;
   checkedRules: string[];
   onToggleRule: (id: string) => void;
@@ -20,6 +21,7 @@ interface AtsScoreCardProps {
 }
 
 export function AtsScoreCard({
+  rules,
   atsScore,
   checkedRules,
   onToggleRule,
@@ -46,7 +48,7 @@ export function AtsScoreCard({
       <CardContent className="space-y-5">
         <Progress value={atsScore} />
         <div className="space-y-3">
-          {atsRuleItems.map((rule) => (
+          {rules.map((rule) => (
             <label
               key={rule.id}
               className="flex cursor-pointer items-start gap-3 rounded-lg bg-muted/50 p-3 text-sm hover:bg-secondary/50"
