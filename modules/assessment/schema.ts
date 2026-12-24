@@ -16,6 +16,7 @@ export const assessmentSchema = z.object({
     "skilled-trade",
   ]),
   targetCountry: z.enum([
+    "Any Country",
     "United Kingdom",
     "Germany",
     "UAE",
