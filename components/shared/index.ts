@@ -4,7 +4,6 @@ export { SectionHeader } from "@/components/shared/section-header";
 export { PageBanner } from "@/components/shared/page-banner";
 export { PageCtaBanner } from "@/components/shared/page-cta-banner";
 export { VisualFrame } from "@/components/shared/visual-frame";
-export { VisualShowcaseCard } from "@/components/shared/visual-showcase-card";
 export { IconBox } from "@/components/shared/icon-box";
 export { ActionButton } from "@/components/shared/action-button";
 export { FilterPills, type FilterOption } from "@/components/shared/filter-pills";
