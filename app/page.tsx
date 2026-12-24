@@ -7,7 +7,12 @@ import {
 } from "@/modules/marketing";
 import { VideoShowcaseSection } from "@/modules/media";
 import { WorldwideGuidanceBanner } from "@/modules/destinations";
-import { Container, PageCtaBanner, Section } from "@/components/shared";
+import {
+  Container,
+  PageCtaBanner,
+  Section,
+  SectionErrorBoundary,
+} from "@/components/shared";
 import {
   BentoSkeleton,
   HeroSkeleton,
@@ -21,19 +26,23 @@ export default function HomePage() {
         <HeroSection />
       </Suspense>
 
-      <Suspense fallback={<BentoSkeleton />}>
-        <ServicesSection />
-      </Suspense>
+      <SectionErrorBoundary>
+        <Suspense fallback={<BentoSkeleton />}>
+          <ServicesSection />
+        </Suspense>
+      </SectionErrorBoundary>
 
-      <Suspense
-        fallback={
-          <Container className="py-16">
-            <VideoGridSkeleton count={3} />
-          </Container>
-        }
-      >
-        <VideoShowcaseSection />
-      </Suspense>
+      <SectionErrorBoundary>
+        <Suspense
+          fallback={
+            <Container className="py-16">
+              <VideoGridSkeleton count={3} />
+            </Container>
+          }
+        >
+          <VideoShowcaseSection />
+        </Suspense>
+      </SectionErrorBoundary>
 
       <Section id="worldwide" tone="muted">
         <WorldwideGuidanceBanner />
