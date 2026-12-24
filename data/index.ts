@@ -1,6 +1,4 @@
 export { translations, getCopy } from "@/data/i18n";
-export { officialPortalsData, type OfficialPortalItem } from "@/data/portals";
-export { testimonialsData, faqItems, careerResources } from "@/data/testimonials";
 export { serviceItems, getServiceById } from "@/data/services";
 export { professionPathways } from "@/data/professions";
 export { destinationCorridors } from "@/data/destinations";

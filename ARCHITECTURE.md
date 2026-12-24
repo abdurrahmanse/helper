@@ -1,44 +1,45 @@
 # HELPER — Architecture Guide
 
-This repository follows a **Root-Level Modular Monolith** architecture on **Next.js 16 (App Router)** designed for zero code duplication, strict domain boundaries, and instant backend/API plug-and-play.
+HELPER uses a **Root-Level Flat Modular Monolith** architecture on Next.js 16 App Router. Every folder has a single clear responsibility and exposes a clean barrel `index.ts`.
 
-## Top-Level Folder Map
-
-| Folder | Responsibility |
-| --- | --- |
-| `app/` | **Thin Next.js Routing Layer** — pages, `layout.tsx`, `template.tsx` (page slide transitions), route-level `loading.tsx` skeletons, SEO (`icon.tsx`, `apple-icon.tsx`, `opengraph-image.tsx`, `sitemap.ts`, `robots.ts`, `manifest.ts`). Contains zero business logic. |
-| `data/` | **Single Source of Truth Content & Seed Data** (`i18n.ts`, `services.ts`, `professions.ts`, `destinations.ts`, `videos.ts`, `portals.ts`, `testimonials.ts`, `documents.ts`, `cv-guide.ts`, `site-content.ts`) — zero hardcoded datasets inside UI components; ready for instant CMS/REST API replacement. |
-| `modules/` | **Self-Contained Domain Modules** (`marketing`, `media`, `services`, `professions`, `destinations`, `documents`, `cv-guide`, `assessment`). Each module exposes a single public barrel (`index.ts`). |
-| `components/ui/` | **22 Shadcn / Radix UI Primitives** — pure, domain-agnostic building blocks (`button`, `card`, `dialog`, `tabs`, `accordion`, `skeleton`, etc.). |
-| `components/layout/` | **Global Chrome** — `site-header`, `site-footer`, `mobile-nav-drawer`, `nav-icon`, `theme-toggle`, `locale-toggle`, `whatsapp-float`, `back-to-top`. |
-| `components/shared/` | **Cross-Domain Reusable Blocks** — `section`, `container`, `section-header`, `page-banner`, `visual-frame`, `icon-box`, `action-button`, `filter-pills`, `app-loader`, `form-field`, `query-boundary`, `error-state`, `social-links-bar`, `json-ld`. |
-| `components/motion/` | **Animation Primitives** — `page-transition`, `fade-in`, `stagger-group`, `scroll-progress`, `corridor-marquee`. |
-| `components/skeletons/` | **12 Granular Skeleton Loaders** — shared across route `loading.tsx`, `<Suspense>`, and `<QueryBoundary>` fallbacks. |
-| `hooks/` | **Shared Custom Hooks** — `useMounted`, `useScrollPast`, and `usehooks-ts` utilities. |
-| `types/` | **Shared Global TypeScript Types** — single barrel exporting domain & UI types. |
-| `constants/` | **App-Wide Constants** — `ROUTES`, `STORAGE_KEYS`. |
-| `lib/` | **Core Infrastructure** — `api-client.ts` (Axios + interceptors + Zod helpers), `query-keys.ts`, `utils.ts`, `formatters.ts`. |
-| `config/` | **Site & Navigation Config** — `site.ts`, `navigation.ts`, `translations.ts` (re-exporting `data/i18n.ts`). |
-| `providers/` | **Global React Providers** — `QueryProvider`, `ThemeProvider`, `LocaleProvider`, `AppProviders`. |
-
-## Domain Module Contract (`modules/<domain>/`)
-
-Every domain module stays flat (no nested `components/` or `data/` folders) with predictable file names:
-
-- `index.ts` — Public API barrel (the only entry point `app/` pages import from)
-- `types.ts` — Domain TypeScript interfaces
-- `schema.ts` — Runtime Zod validation schemas
-- `data.ts` — Local seed/fallback data
-- `repository.ts` — Data-access adapter (`NEXT_PUBLIC_API_URL` remote API vs. validated local fallback)
-- `hooks.ts` — TanStack Query (`useQuery`) & Mutation (`useMutation`) hooks
-- `*.tsx` — Small, single-responsibility UI components
-
-## Data Flow
+## Top-Level Directory Map
 
 ```text
-UI Component
-  └─▶ Custom Hook (TanStack Query / Mutation)
-        └─▶ Domain Repository (modules/<domain>/repository.ts)
-              ├─▶ Remote REST API (lib/api-client.ts + Axios + Zod validation)
-              └─▶ Local Validated Fallback / Next.js Server Action
+helper/
+├── app/                # Next.js App Router pages, layouts, route loading.tsx & SEO assets
+├── modules/            # Self-contained domain modules (flat — no nested components/ folders)
+│   ├── marketing/      # Home sections, Founder About sections, Free Tools, Legal vs Broker, Contact
+│   ├── services/       # Services Bento gallery, detail views, repository & TanStack Query hooks
+│   ├── professions/    # Profession tracks, sector switcher, repository & hooks
+│   ├── destinations/   # Worldwide open-country guidance, regional gallery, repository & hooks
+│   ├── media/          # YouTube/Facebook video studio, lazy detail modal, repository & hooks
+│   ├── cv-guide/       # Drag-and-drop ATS CV studio (@dnd-kit)
+│   ├── documents/      # Persistent 10-step Legal Document & BMET tracker (Zustand)
+│   └── assessment/     # Bilingual readiness assessment form (React Hook Form + Zod)
+├── components/         # Shared UI & layout primitives (all with barrel index.ts)
+│   ├── ui/             # Shadcn / Radix UI primitives
+│   ├── layout/         # SiteHeader, SiteFooter, MobileNavDrawer, ThemeToggle, LocaleToggle, WhatsAppFloat, BackToTop
+│   ├── motion/         # FadeIn, PageTransition, ScrollProgress, StaggerGroup
+│   ├── shared/         # BrandLogo, BdFlagBackdrop, PageBanner, PageCtaBanner, Section, Container, ActionButton, FilterPills, QueryBoundary
+│   └── skeletons/      # Granular skeleton loaders for routes & queries
+├── data/               # Single source of truth for all bilingual (BN/EN) content & domain datasets
+├── stores/             # Zustand persisted stores (app preferences, CV studio)
+├── hooks/              # Shared React hooks (useMounted, useScrollPast, usehooks-ts)
+├── lib/                # Axios + Zod api-client, TanStack query keys, formatters, cn()
+├── config/             # site.ts, navigation.ts, translations.ts
+├── constants/          # Shared constants
+├── types/              # Global TypeScript types
+├── providers/          # AppProviders, QueryProvider, ThemeProvider, LocaleProvider
+└── public/images/      # Founder portrait, photography & vector visuals
 ```
+
+## Module Conventions
+
+Each domain module inside `modules/<domain>/` follows a predictable flat contract:
+- `index.ts` — Public exports
+- `types.ts` — Domain TypeScript interfaces
+- `schema.ts` — Zod runtime validation schemas
+- `data.ts` — Re-export from `@/data`
+- `repository.ts` — Data access (auto-switches to live REST API when `NEXT_PUBLIC_API_URL` is set)
+- `hooks.ts` — TanStack Query (`useQuery`, `useMutation`, prefetching)
+- `*.tsx` — Small, focused UI components

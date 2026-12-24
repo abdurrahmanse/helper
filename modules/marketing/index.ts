@@ -9,12 +9,8 @@ export { FounderWorkflowShowcase } from "@/modules/marketing/founder-workflow-sh
 export { FounderCreatorSpotlight } from "@/modules/marketing/founder-creator-spotlight";
 export { FounderValuesTimeline } from "@/modules/marketing/founder-values-timeline";
 export { ContactSection } from "@/modules/marketing/contact-section";
-export { contactRepository, marketingRepository } from "@/modules/marketing/repository";
-export {
-  useContactMutation,
-  usePortalsQuery,
-  useTestimonialsQuery,
-} from "@/modules/marketing/hooks";
+export { contactRepository } from "@/modules/marketing/repository";
+export { useContactMutation } from "@/modules/marketing/hooks";
 export {
   contactInquirySchema,
   contactResponseSchema,
