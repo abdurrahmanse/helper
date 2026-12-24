@@ -14,8 +14,4 @@ export const queryKeys = {
     all: ["media", "videos"] as const,
     list: (platform: string) => ["media", "videos", platform] as const,
   },
-  marketing: {
-    portals: ["marketing", "portals"] as const,
-    testimonials: ["marketing", "testimonials"] as const,
-  },
 } as const;
