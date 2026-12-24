@@ -2,7 +2,7 @@
 
 import { keepPreviousData, useQuery } from "@tanstack/react-query";
 import { queryKeys } from "@/lib/query-keys";
-import { videoGuides } from "@/modules/media/data";
+import { creatorChannels, videoGuides } from "@/modules/media/data";
 import { mediaRepository } from "@/modules/media/repository";
 import type { VideoPlatform } from "@/modules/media/types";
 
@@ -17,5 +17,13 @@ export function useVideosQuery(platform: "all" | VideoPlatform = "all") {
     queryFn: () => mediaRepository.getVideos(platform),
     initialData,
     placeholderData: keepPreviousData,
+  });
+}
+
+export function useCreatorChannelsQuery() {
+  return useQuery({
+    queryKey: queryKeys.media.channels,
+    queryFn: () => mediaRepository.getChannels(),
+    initialData: creatorChannels,
   });
 }
