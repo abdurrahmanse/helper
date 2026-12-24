@@ -3,7 +3,7 @@
 import * as React from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { Send } from "lucide-react";
+import { Mail, MessageSquareText, Phone, Send, User } from "lucide-react";
 import {
   assessmentSchema,
   type AssessmentFormValues,
@@ -12,6 +12,7 @@ import { useAssessmentMutation } from "@/modules/assessment/hooks";
 import { AssessmentSuccessCard } from "@/modules/assessment/assessment-success-card";
 import { AssessmentSelectFields } from "@/modules/assessment/assessment-select-fields";
 import { ActionButton, FormField } from "@/components/shared";
+import { useLocale } from "@/providers/locale-provider";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import {
@@ -24,6 +25,8 @@ import {
 
 export function AssessmentForm() {
   const [submittedRef, setSubmittedRef] = React.useState<string | null>(null);
+  const { locale } = useLocale();
+  const isBn = locale === "bn";
 
   const {
     register,
@@ -38,7 +41,7 @@ export function AssessmentForm() {
       email: "",
       phone: "+880 ",
       profession: "doctor",
-      targetCountry: "United Kingdom",
+      targetCountry: "Any Country",
       experienceYears: "3-5",
       hasValidPassport: true,
       notes: "",
@@ -62,10 +65,13 @@ export function AssessmentForm() {
   return (
     <Card>
       <CardHeader>
-        <CardTitle>Free Career Readiness Assessment</CardTitle>
+        <CardTitle className="type-section">
+          {isBn ? "ফ্রি বিদেশ প্রস্তুতি যাচাই" : "Free Readiness Assessment"}
+        </CardTitle>
         <CardDescription>
-          Share your profession and target destination for a personalized CV &amp;
-          document roadmap.
+          {isBn
+            ? "আপনার পেশা ও পছন্দের দেশ জানান—সঠিক লিগ্যাল গাইড পাবেন।"
+            : "Share your profession & target country for a clear legal roadmap."}
         </CardDescription>
       </CardHeader>
       <CardContent>
@@ -73,19 +79,21 @@ export function AssessmentForm() {
           <div className="grid gap-4 md:grid-cols-3">
             <FormField
               id="fullName"
-              label="Full Name"
+              label={isBn ? "আপনার নাম" : "Full Name"}
+              icon={<User className="h-3.5 w-3.5 text-primary" />}
               error={errors.fullName?.message}
             >
               <Input
                 id="fullName"
-                placeholder="Dr. Farhana Rahman"
+                placeholder={isBn ? "আপনার পুরো নাম" : "Your full name"}
                 {...register("fullName")}
               />
             </FormField>
 
             <FormField
               id="email"
-              label="Email Address"
+              label={isBn ? "ইমেইল" : "Email"}
+              icon={<Mail className="h-3.5 w-3.5 text-accent" />}
               error={errors.email?.message}
             >
               <Input
@@ -98,7 +106,8 @@ export function AssessmentForm() {
 
             <FormField
               id="phone"
-              label="Phone / WhatsApp"
+              label={isBn ? "ফোন / হোয়াটসঅ্যাপ" : "Phone / WhatsApp"}
+              icon={<Phone className="h-3.5 w-3.5 text-brand-teal" />}
               error={errors.phone?.message}
             >
               <Input
@@ -109,16 +118,21 @@ export function AssessmentForm() {
             </FormField>
           </div>
 
-          <AssessmentSelectFields control={control} />
+          <AssessmentSelectFields control={control} isBn={isBn} />
 
           <FormField
             id="notes"
-            label="Additional Context (Licenses, OET/IELTS, or questions)"
+            label={isBn ? "সংক্ষিপ্ত তথ্য (ঐচ্ছিক)" : "Short Notes (Optional)"}
+            icon={<MessageSquareText className="h-3.5 w-3.5 text-primary" />}
             error={errors.notes?.message}
           >
             <Textarea
               id="notes"
-              placeholder="e.g., Passed OET Grade B, targeting NHS Trust roles..."
+              placeholder={
+                isBn
+                  ? "পছন্দের দেশ, ভাষা বা ডকুমেন্ট নিয়ে কিছু লিখুন..."
+                  : "Target country, language score, or questions..."
+              }
               {...register("notes")}
             />
           </FormField>
@@ -128,9 +142,9 @@ export function AssessmentForm() {
             size="lg"
             className="w-full"
             loading={isPending}
-            loadingText="Submitting..."
+            loadingText={isBn ? "পাঠানো হচ্ছে..." : "Submitting..."}
           >
-            Request Personalized Roadmap
+            {isBn ? "গাইডেন্স অনুরোধ পাঠান" : "Request Legal Roadmap"}
             <Send className="h-4 w-4" />
           </ActionButton>
         </form>
