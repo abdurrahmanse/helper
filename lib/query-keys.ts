@@ -17,6 +17,7 @@ export const queryKeys = {
   },
   documents: {
     all: ["documents"] as const,
+    scamChecks: ["documents", "scam-checks"] as const,
   },
   cvGuide: {
     config: ["cv-guide", "config"] as const,

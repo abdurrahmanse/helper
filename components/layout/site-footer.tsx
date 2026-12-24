@@ -85,6 +85,13 @@ export function SiteFooter() {
               <ClipboardCheck className="h-3.5 w-3.5 text-primary" />
               {copy.footer.docTool}
             </Link>
+            <Link
+              href="/legal"
+              className="inline-flex items-center gap-1.5 hover:text-primary transition-colors"
+            >
+              <ShieldAlert className="h-3.5 w-3.5 text-primary" />
+              {locale === "bn" ? "নীতিমালা ও প্রাইভেসি" : "Legal & Privacy"}
+            </Link>
             <span className="inline-flex items-center gap-1.5">
               <Mail className="h-3.5 w-3.5 text-primary" />
               {siteConfig.email}

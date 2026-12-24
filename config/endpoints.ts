@@ -21,6 +21,7 @@ export const API_ENDPOINTS = {
   },
   documents: {
     list: "/documents",
+    scamChecks: "/documents/scam-checks",
   },
   cvGuide: {
     config: "/cv-guide",

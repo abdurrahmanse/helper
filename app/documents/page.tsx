@@ -1,13 +1,16 @@
 import type { Metadata } from "next";
 import { PageBanner, PageCtaBanner } from "@/components/shared";
 import { Container } from "@/components/shared/container";
-import { DocumentChecklistTracker } from "@/modules/documents/document-checklist-tracker";
+import {
+  DocumentChecklistTracker,
+  ScamRedFlagChecker,
+} from "@/modules/documents";
 import { documentsPageData } from "@/data";
 
 export const metadata: Metadata = {
   title: "Legal Document & BMET Tracker",
   description:
-    "Track your Bangladeshi e-Passport, PCC, BMET clearance, MOFA attestation, and medical checklist.",
+    "Track your Bangladeshi e-Passport, PCC, BMET clearance, MOFA attestation, and verify foreign job offers for scam red flags.",
 };
 
 export default function DocumentsPage() {
@@ -26,8 +29,9 @@ export default function DocumentsPage() {
         imageBadge={banner.imageBadge}
         imageBadgeBn={banner.imageBadgeBn}
       />
-      <Container className="py-12 sm:py-16">
+      <Container className="space-y-14 py-12 sm:py-16">
         <DocumentChecklistTracker />
+        <ScamRedFlagChecker />
       </Container>
       <PageCtaBanner />
     </>

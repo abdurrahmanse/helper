@@ -1,1 +1,1 @@
-export { documentChecklistData } from "@/data/documents";
+export { documentChecklistData, scamRedFlagData } from "@/data/documents";
