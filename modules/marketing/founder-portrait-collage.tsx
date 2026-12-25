@@ -3,13 +3,7 @@
 import Image from "next/image";
 import { BadgeCheck, FileCheck2, Globe2 } from "lucide-react";
 import { SocialLinksBar } from "@/components/shared";
-
-interface FounderPortraitCollageProps {
-  name: string;
-  role: string;
-  locationBadge: string;
-  isBn: boolean;
-}
+import type { FounderPortraitCollageProps } from "@/modules/marketing/types";
 
 export function FounderPortraitCollage({
   name,

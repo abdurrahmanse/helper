@@ -10,7 +10,7 @@ import {
   Globe2,
   Stethoscope,
 } from "lucide-react";
-import type { ServiceItem } from "@/modules/services/types";
+import type { ServiceCardProps, ServiceItem } from "@/modules/services/types";
 import { usePrefetchServiceDetail } from "@/modules/services/hooks";
 import { useLocale } from "@/providers/locale-provider";
 import { cn } from "@/lib/utils";

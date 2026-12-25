@@ -2,13 +2,7 @@
 
 import { CheckCircle2, XCircle } from "lucide-react";
 import { BdFlagBackdrop, BdFlagIcon } from "@/components/shared";
-
-interface LegalCommitmentsStripProps {
-  doTitle: string;
-  doList: readonly string[];
-  dontTitle: string;
-  dontList: readonly string[];
-}
+import type { LegalCommitmentsStripProps } from "@/modules/marketing/types";
 
 export function LegalCommitmentsStrip({
   doTitle,

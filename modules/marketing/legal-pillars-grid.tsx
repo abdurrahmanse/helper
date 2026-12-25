@@ -1,6 +1,7 @@
 "use client";
 
 import { KeyRound, Lock, ShieldCheck } from "lucide-react";
+import type { LegalPillarsGridProps } from "@/modules/marketing/types";
 
 const iconMap = {
   shield: { icon: ShieldCheck, bg: "bg-primary text-primary-foreground", tagClass: "bg-brand-teal-soft text-brand-teal" },
@@ -8,18 +9,7 @@ const iconMap = {
   lock: { icon: Lock, bg: "bg-brand-gold text-white", tagClass: "bg-brand-gold/12 text-brand-gold" },
 } as const;
 
-export interface LegalPillarItem {
-  iconKey: keyof typeof iconMap;
-  tag: string;
-  title: string;
-  text: string;
-}
-
-export function LegalPillarsGrid({
-  pillars,
-}: {
-  pillars: readonly LegalPillarItem[];
-}) {
+export function LegalPillarsGrid({ pillars }: LegalPillarsGridProps) {
   return (
     <div className="grid gap-5 md:grid-cols-3">
       {pillars.map((pillar) => {

@@ -1,6 +1,7 @@
 "use client";
 
 import { CheckCircle2, Eye, Globe2, ShieldCheck } from "lucide-react";
+import type { FounderMetricsGridProps } from "@/modules/marketing/types";
 
 const metricIcons = [Eye, Globe2, CheckCircle2, ShieldCheck];
 const metricColors = [
@@ -16,16 +17,7 @@ const metricValueColors = [
   "text-brand-violet",
 ];
 
-interface MetricItem {
-  value: string;
-  label: string;
-}
-
-export function FounderMetricsGrid({
-  metrics,
-}: {
-  metrics: readonly MetricItem[];
-}) {
+export function FounderMetricsGrid({ metrics }: FounderMetricsGridProps) {
   return (
     <div className="grid grid-cols-2 gap-3 pt-4 sm:grid-cols-4">
       {metrics.map((m, idx) => {

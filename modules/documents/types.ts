@@ -11,3 +11,16 @@ export interface DocumentChecklistItem {
   requiredFor: string;
   tip: string;
 }
+
+export interface DocumentChecklistRowProps {
+  item: DocumentChecklistItem;
+  checked: boolean;
+  isBn: boolean;
+  onToggle: (id: string) => void;
+}
+
+export interface DocumentChecklistState {
+  completedIds: string[];
+  toggleItem: (id: string) => void;
+  resetAll: () => void;
+}

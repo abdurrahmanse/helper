@@ -11,11 +11,7 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
-
-interface AssessmentSuccessCardProps {
-  referenceCode: string;
-  onReset: () => void;
-}
+import type { AssessmentSuccessCardProps } from "@/modules/assessment/types";
 
 export function AssessmentSuccessCard({
   referenceCode,

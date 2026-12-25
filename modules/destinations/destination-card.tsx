@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight, MapPin, Timer } from "lucide-react";
-import type { DestinationCorridor } from "@/modules/destinations/types";
+import type { DestinationCardProps } from "@/modules/destinations/types";
 import { destinationsPageData } from "@/data";
 import { cn } from "@/lib/utils";
 
@@ -15,12 +15,6 @@ const corridorImages: Record<string, string> = {
   canada: "/images/country-gulf-canada.jpg",
   japan: "/images/visual-engineering-tech.svg",
 };
-
-interface DestinationCardProps {
-  item: DestinationCorridor;
-  isBn: boolean;
-  isHeroWide?: boolean;
-}
 
 export function DestinationCard({
   item,

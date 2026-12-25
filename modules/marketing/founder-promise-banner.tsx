@@ -3,12 +3,7 @@
 import Image from "next/image";
 import { Send, ShieldCheck } from "lucide-react";
 import { ActionButton } from "@/components/shared";
-
-interface FounderPromiseBannerProps {
-  title: string;
-  text: string;
-  isBn: boolean;
-}
+import type { FounderPromiseBannerProps } from "@/modules/marketing/types";
 
 export function FounderPromiseBanner({
   title,

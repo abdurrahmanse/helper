@@ -10,3 +10,11 @@ export interface AtsRuleItem {
   label: string;
   points: number;
 }
+
+export interface AtsScoreCardProps {
+  rules: AtsRuleItem[];
+  atsScore: number;
+  checkedRules: string[];
+  onToggleRule: (id: string) => void;
+  isBn: boolean;
+}

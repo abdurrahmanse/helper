@@ -12,3 +12,18 @@ export interface ServiceItem {
   audience: string;
   steps: string[];
 }
+
+export type ServiceCategoryFilter = "all" | ServiceItem["category"];
+
+export interface ServiceCardProps {
+  service: ServiceItem;
+  index?: number;
+  featured?: boolean;
+  className?: string;
+}
+
+export interface ServicePillarsStripProps {
+  activeCategory: ServiceCategoryFilter;
+  onSelect: (category: ServiceCategoryFilter) => void;
+  isBn: boolean;
+}

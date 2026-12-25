@@ -12,3 +12,9 @@ export interface DestinationCorridor {
   languageRequirement: string;
   attestationNote: string;
 }
+
+export interface DestinationCardProps {
+  item: DestinationCorridor;
+  isBn: boolean;
+  isHeroWide?: boolean;
+}

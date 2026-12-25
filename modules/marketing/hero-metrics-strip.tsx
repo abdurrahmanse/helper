@@ -1,6 +1,7 @@
 "use client";
 
 import { BadgeCheck, Globe2, ShieldCheck } from "lucide-react";
+import type { HeroMetricsStripProps } from "@/modules/marketing/types";
 
 const metricStyles = [
   { icon: ShieldCheck, color: "text-brand-teal" },
@@ -8,16 +9,7 @@ const metricStyles = [
   { icon: Globe2, color: "text-primary" },
 ];
 
-interface MetricItem {
-  readonly value: string;
-  readonly label: string;
-}
-
-export function HeroMetricsStrip({
-  metrics,
-}: {
-  metrics: readonly MetricItem[];
-}) {
+export function HeroMetricsStrip({ metrics }: HeroMetricsStripProps) {
   return (
     <div className="grid grid-cols-3 gap-3 pt-4 sm:gap-5">
       {metrics.map((m, idx) => {

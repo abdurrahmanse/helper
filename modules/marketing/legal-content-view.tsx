@@ -2,11 +2,9 @@
 
 import { useLocale } from "@/providers/locale-provider";
 import { Container, PageBanner } from "@/components/shared";
-import {
-  LegalPillarsGrid,
-  type LegalPillarItem,
-} from "@/modules/marketing/legal-pillars-grid";
+import { LegalPillarsGrid } from "@/modules/marketing/legal-pillars-grid";
 import { LegalCommitmentsStrip } from "@/modules/marketing/legal-commitments-strip";
+import type { LegalPillarItem } from "@/modules/marketing/types";
 
 const legalContent: Record<
   "bn" | "en",

@@ -1,7 +1,7 @@
 "use client";
 
 import { Clock, ExternalLink, Eye } from "lucide-react";
-import type { VideoGuide } from "@/modules/media/types";
+import type { VideoDetailModalProps } from "@/modules/media/types";
 import { VideoModalPlayer } from "@/modules/media/video-modal-player";
 import { VideoModalBreakdown } from "@/modules/media/video-modal-breakdown";
 import { Badge } from "@/components/ui/badge";
@@ -13,13 +13,6 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
-
-interface VideoDetailModalProps {
-  video: VideoGuide;
-  open: boolean;
-  onOpenChange: (open: boolean) => void;
-  isBn: boolean;
-}
 
 export function VideoDetailModal({
   video,

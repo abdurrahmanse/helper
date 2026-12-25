@@ -1,7 +1,7 @@
 "use client";
 
 import { HelpCircle } from "lucide-react";
-import type { DocumentChecklistItem } from "@/modules/documents/types";
+import type { DocumentChecklistRowProps } from "@/modules/documents/types";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -11,13 +11,6 @@ import {
   PopoverTrigger,
 } from "@/components/ui/popover";
 import { cn } from "@/lib/utils";
-
-interface DocumentChecklistRowProps {
-  item: DocumentChecklistItem;
-  checked: boolean;
-  isBn: boolean;
-  onToggle: (id: string) => void;
-}
 
 export function DocumentChecklistRow({
   item,

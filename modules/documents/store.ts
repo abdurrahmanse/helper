@@ -2,12 +2,7 @@
 
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
-
-interface DocumentChecklistState {
-  completedIds: string[];
-  toggleItem: (id: string) => void;
-  resetAll: () => void;
-}
+import type { DocumentChecklistState } from "@/modules/documents/types";
 
 export const useDocumentChecklistStore = create<DocumentChecklistState>()(
   persist(

@@ -1,9 +1,7 @@
 "use client";
 
 import { FileBadge2, FileText, Globe2, Stethoscope } from "lucide-react";
-import type { ServiceItem } from "@/modules/services/types";
-
-type ServiceCategoryFilter = "all" | ServiceItem["category"];
+import type { ServicePillarsStripProps } from "@/modules/services/types";
 
 const visualPillars = [
   {
@@ -39,12 +37,6 @@ const visualPillars = [
     color: "text-primary bg-primary/10",
   },
 ];
-
-interface ServicePillarsStripProps {
-  activeCategory: ServiceCategoryFilter;
-  onSelect: (category: ServiceCategoryFilter) => void;
-  isBn: boolean;
-}
 
 export function ServicePillarsStrip({
   activeCategory,

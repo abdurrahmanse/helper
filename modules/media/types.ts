@@ -22,3 +22,10 @@ export interface VideoGuide {
   /** Optional YouTube video ID (e.g. "dQw4w9WgXcQ") to render a live embedded player inside the modal */
   youtubeEmbedId?: string;
 }
+
+export interface VideoDetailModalProps {
+  video: VideoGuide;
+  open: boolean;
+  onOpenChange: (open: boolean) => void;
+  isBn: boolean;
+}

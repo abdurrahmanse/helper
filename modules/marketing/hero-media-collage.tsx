@@ -4,16 +4,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { Play } from "lucide-react";
 import { YoutubeIcon } from "@/components/shared/social-icons";
-
-interface HeroMediaCollageProps {
-  featuredBadge: string;
-  featuredEyebrow: string;
-  featuredTitle: string;
-  miniCard1Title: string;
-  miniCard1Sub: string;
-  miniCard2Title: string;
-  miniCard2Sub: string;
-}
+import type { HeroMediaCollageProps } from "@/modules/marketing/types";
 
 export function HeroMediaCollage({
   featuredBadge,
