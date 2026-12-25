@@ -1,8 +1,10 @@
 import type * as React from "react";
 import type { VariantProps } from "class-variance-authority";
 import type { ButtonProps } from "@/components/ui/types";
-import type { iconBoxVariants } from "@/components/shared/icon-box";
-import type { sectionVariants } from "@/components/shared/section";
+import type {
+  iconBoxVariants,
+  sectionVariants,
+} from "@/components/shared/styles";
 
 export type BdPattern = "flag" | "rivers" | "sunburst" | "horizon";
 

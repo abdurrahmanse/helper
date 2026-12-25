@@ -1,0 +1,71 @@
+:root {
+  /* Bangladesh Flag Inspired Editorial Palette — Bottle Green (#006A4E) + Crimson Sun (#D92638) + Sonar Bangla Gold */
+  --background: #fafbf9;
+  --foreground: #0c1f17;
+  --card: #ffffff;
+  --card-foreground: #0c1f17;
+  --popover: #ffffff;
+  --popover-foreground: #0c1f17;
+
+  --primary: #006a4e;
+  --primary-foreground: #ffffff;
+  --secondary: #e6f4ee;
+  --secondary-foreground: #00543e;
+  --muted: #f0f5f2;
+  --muted-foreground: #445c52;
+  --accent: #d92638;
+  --accent-foreground: #ffffff;
+  --brand-teal: #006a4e;
+  --brand-teal-soft: #e6f4ee;
+  --brand-gold: #c48b1c;
+  --brand-violet: #1e3a5f;
+
+  --destructive: #c81e30;
+  --destructive-foreground: #ffffff;
+  --border: #edf2ef;
+  --input: #d5e0da;
+  --ring: #006a4e;
+  --radius: 0.75rem;
+
+  /* Multi-tone Heritage Chart Palette */
+  --chart-1: #006a4e;
+  --chart-2: #d92638;
+  --chart-3: #c48b1c;
+  --chart-4: #1e3a5f;
+  --chart-5: #445c52;
+}
+
+.dark {
+  /* Deep Forest Obsidian Dark Mode — Luminous Bangladesh Emerald + Crimson Sun + Heritage Gold */
+  --background: #07130e;
+  --foreground: #ecf5f0;
+  --card: #0e1f18;
+  --card-foreground: #ecf5f0;
+  --popover: #0e1f18;
+  --popover-foreground: #ecf5f0;
+
+  --primary: #22c58b;
+  --primary-foreground: #04130d;
+  --secondary: #142b22;
+  --secondary-foreground: #d3ece0;
+  --muted: #10241c;
+  --muted-foreground: #8fa89c;
+  --accent: #f43f5e;
+  --accent-foreground: #ffffff;
+  --brand-teal: #22c58b;
+  --brand-teal-soft: #0f2d22;
+  --brand-gold: #eab308;
+  --brand-violet: #38bdf8;
+
+  --destructive: #f43f5e;
+  --destructive-foreground: #ffffff;
+  --border: #152921;
+  --input: #223f33;
+  --ring: #22c58b;
+
+  --chart-1: #22c58b;
+  --chart-2: #f43f5e;
+  --chart-3: #eab308;
+  --chart-4: #38bdf8;
+  --chart-5: #8fa89c;
+}
