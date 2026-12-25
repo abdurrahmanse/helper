@@ -16,42 +16,14 @@ import {
 import type { ProfessionPathway } from "@/modules/professions/types";
 import { useLocale } from "@/providers/locale-provider";
 import { cn } from "@/lib/utils";
-import { professionsPageData } from "@/data";
+import { professionSectorMedia, professionsPageData } from "@/data";
 
-const sectorVisuals: Record<
-  ProfessionPathway["sector"],
-  { image: string; icon: typeof Stethoscope; badgeBg: string; accent: string }
-> = {
-  healthcare: {
-    image: "/images/visual-healthcare.svg",
-    icon: Stethoscope,
-    badgeBg: "bg-brand-teal text-white",
-    accent: "text-emerald-300",
-  },
-  engineering: {
-    image: "/images/engineering-tech.jpg",
-    icon: HardHat,
-    badgeBg: "bg-accent text-white",
-    accent: "text-amber-300",
-  },
-  technology: {
-    image: "/images/visual-engineering-tech.svg",
-    icon: Cpu,
-    badgeBg: "bg-primary text-primary-foreground",
-    accent: "text-sky-300",
-  },
-  hospitality: {
-    image: "/images/country-gulf-canada.jpg",
-    icon: UtensilsCrossed,
-    badgeBg: "bg-brand-gold text-white",
-    accent: "text-amber-200",
-  },
-  trades: {
-    image: "/images/visual-cv-passport.svg",
-    icon: Wrench,
-    badgeBg: "bg-accent text-white",
-    accent: "text-orange-300",
-  },
+const sectorIcons: Record<ProfessionPathway["sector"], typeof Stethoscope> = {
+  healthcare: Stethoscope,
+  engineering: HardHat,
+  technology: Cpu,
+  hospitality: UtensilsCrossed,
+  trades: Wrench,
 };
 
 export function ProfessionCard({
@@ -63,8 +35,8 @@ export function ProfessionCard({
 }) {
   const { locale } = useLocale();
   const isBn = locale === "bn";
-  const visual = sectorVisuals[item.sector];
-  const SectorIcon = visual.icon;
+  const visual = professionSectorMedia[item.sector];
+  const SectorIcon = sectorIcons[item.sector];
   const demandLabel = professionsPageData.labels.demand[item.demandLevel];
   const primaryLicense = item.keyExamsOrLicenses[0];
   const title = isBn && item.titleBn ? item.titleBn : item.title;

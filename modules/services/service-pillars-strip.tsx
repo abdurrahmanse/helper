@@ -1,42 +1,15 @@
 "use client";
 
 import { FileBadge2, FileText, Globe2, Stethoscope } from "lucide-react";
+import { serviceVisualPillars } from "@/data";
 import type { ServicePillarsStripProps } from "@/modules/services/types";
 
-const visualPillars = [
-  {
-    id: "cv" as const,
-    step: "01",
-    icon: FileText,
-    label: "International CV",
-    labelBn: "ইন্টারন্যাশনাল সিভি",
-    color: "text-brand-teal bg-brand-teal/10",
-  },
-  {
-    id: "documents" as const,
-    step: "02",
-    icon: FileBadge2,
-    label: "Passport & Attestation",
-    labelBn: "পাসপোর্ট ও সত্যায়ন",
-    color: "text-accent bg-accent/10",
-  },
-  {
-    id: "credentialing" as const,
-    step: "03",
-    icon: Stethoscope,
-    label: "Medical & Licensing",
-    labelBn: "লাইসেন্সিং ও ভেরিফিকেশন",
-    color: "text-brand-gold bg-brand-gold/10",
-  },
-  {
-    id: "applications" as const,
-    step: "04",
-    icon: Globe2,
-    label: "Direct Apply & Visa",
-    labelBn: "সরাসরি আবেদন ও ভিসা",
-    color: "text-primary bg-primary/10",
-  },
-];
+const pillarIcons = {
+  cv: FileText,
+  documents: FileBadge2,
+  credentialing: Stethoscope,
+  applications: Globe2,
+} as const;
 
 export function ServicePillarsStrip({
   activeCategory,
@@ -45,8 +18,8 @@ export function ServicePillarsStrip({
 }: ServicePillarsStripProps) {
   return (
     <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
-      {visualPillars.map((pillar) => {
-        const PillarIcon = pillar.icon;
+      {serviceVisualPillars.map((pillar) => {
+        const PillarIcon = pillarIcons[pillar.id];
         const active = activeCategory === pillar.id;
         return (
           <button

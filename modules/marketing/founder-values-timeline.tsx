@@ -8,24 +8,13 @@ import { useFounderProfileQuery } from "@/modules/marketing/hooks";
 import { FounderPromiseBanner } from "@/modules/marketing/founder-promise-banner";
 import { useLocale } from "@/providers/locale-provider";
 import { Section, SectionHeader } from "@/components/shared";
+import { founderPrincipleVisuals } from "@/data";
 
-const principleVisuals = [
-  {
-    image: "/images/visual-healthcare.svg",
-    icon: CheckCircle2,
-    color: "text-brand-teal bg-brand-teal/12",
-  },
-  {
-    image: "/images/visual-cv-passport.svg",
-    icon: KeyRound,
-    color: "text-accent bg-accent/12",
-  },
-  {
-    image: "/images/hero-global-routes.svg",
-    icon: HeartHandshake,
-    color: "text-brand-gold bg-brand-gold/12",
-  },
-] as const;
+const principleIconMap = {
+  verify: CheckCircle2,
+  control: KeyRound,
+  support: HeartHandshake,
+} as const;
 
 export function FounderValuesTimeline() {
   const [activeIdx, setActiveIdx] = React.useState(0);
@@ -34,7 +23,8 @@ export function FounderValuesTimeline() {
   const { data: profile } = useFounderProfileQuery(locale);
   const t = profile.principles;
   const activeItem = t.items[activeIdx] ?? t.items[0];
-  const activeVisual = principleVisuals[activeIdx % principleVisuals.length];
+  const activeVisual =
+    founderPrincipleVisuals[activeIdx % founderPrincipleVisuals.length];
 
   return (
     <Section tone="muted" spacing="lg" containerClassName="space-y-12">
@@ -43,8 +33,9 @@ export function FounderValuesTimeline() {
       <div className="grid items-stretch gap-6 lg:grid-cols-12">
         <div className="flex flex-col justify-between gap-3 lg:col-span-5">
           {t.items.map((item, idx) => {
-            const visual = principleVisuals[idx % principleVisuals.length];
-            const Icon = visual.icon;
+            const visual =
+              founderPrincipleVisuals[idx % founderPrincipleVisuals.length];
+            const Icon = principleIconMap[visual.iconKey];
             const isActive = idx === activeIdx;
 
             return (

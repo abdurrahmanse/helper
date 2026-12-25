@@ -13,38 +13,15 @@ import { useFounderProfileQuery } from "@/modules/marketing/hooks";
 import { useLocale } from "@/providers/locale-provider";
 import { Section, SectionHeader } from "@/components/shared";
 import { FadeIn } from "@/components/motion/fade-in";
+import { founderServiceCardVisuals } from "@/data";
 import { cn } from "@/lib/utils";
 
-const cardVisuals = [
-  {
-    image: "/images/country-gulf-canada.jpg",
-    href: "/videos",
-    icon: PlaySquare,
-    badgeClass: "bg-[#DC2626] text-white",
-    span: "lg:col-span-7",
-  },
-  {
-    image: "/images/cv-documents-desk.jpg",
-    href: "/services",
-    icon: FileCheck2,
-    badgeClass: "bg-brand-teal text-white",
-    span: "lg:col-span-5",
-  },
-  {
-    image: "/images/engineering-tech.jpg",
-    href: "/destinations",
-    icon: Globe2,
-    badgeClass: "bg-accent text-white",
-    span: "lg:col-span-5",
-  },
-  {
-    image: "/images/visual-direct-apply.svg",
-    href: "/contact",
-    icon: ShieldCheck,
-    badgeClass: "bg-brand-gold text-white",
-    span: "lg:col-span-7",
-  },
-] as const;
+const serviceIconMap = {
+  videos: PlaySquare,
+  services: FileCheck2,
+  destinations: Globe2,
+  contact: ShieldCheck,
+} as const;
 
 export function FounderHowIServe() {
   const { locale } = useLocale();
@@ -61,8 +38,9 @@ export function FounderHowIServe() {
 
       <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-12">
         {t.items.map((item, idx) => {
-          const visual = cardVisuals[idx % cardVisuals.length];
-          const Icon = visual.icon;
+          const visual =
+            founderServiceCardVisuals[idx % founderServiceCardVisuals.length];
+          const Icon = serviceIconMap[visual.iconKey];
           const stepNum = String(idx + 1).padStart(2, "0");
 
           return (

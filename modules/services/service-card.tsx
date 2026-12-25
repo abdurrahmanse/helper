@@ -14,36 +14,13 @@ import type { ServiceCardProps, ServiceItem } from "@/modules/services/types";
 import { usePrefetchServiceDetail } from "@/modules/services/hooks";
 import { useLocale } from "@/providers/locale-provider";
 import { cn } from "@/lib/utils";
-import { servicesPageData } from "@/data";
+import { serviceCategoryLabels, servicesPageData } from "@/data";
 
-const categoryMeta: Record<
-  ServiceItem["category"],
-  { icon: typeof FileText; label: string; labelBn: string; accentClass: string }
-> = {
-  cv: {
-    icon: FileText,
-    label: "CV & Profile",
-    labelBn: "সিভি ও প্রোফাইল",
-    accentClass: "text-brand-teal",
-  },
-  documents: {
-    icon: FileBadge2,
-    label: "Documents",
-    labelBn: "পাসপোর্ট ও সত্যায়ন",
-    accentClass: "text-accent",
-  },
-  credentialing: {
-    icon: Stethoscope,
-    label: "Licensing",
-    labelBn: "লাইসেন্সিং",
-    accentClass: "text-brand-gold",
-  },
-  applications: {
-    icon: Globe2,
-    label: "Direct Apply",
-    labelBn: "সরাসরি আবেদন",
-    accentClass: "text-primary",
-  },
+const categoryIcons: Record<ServiceItem["category"], typeof FileText> = {
+  cv: FileText,
+  documents: FileBadge2,
+  credentialing: Stethoscope,
+  applications: Globe2,
 };
 
 export function ServiceCard({
@@ -55,8 +32,8 @@ export function ServiceCard({
   const { locale } = useLocale();
   const isBn = locale === "bn";
   const prefetchDetail = usePrefetchServiceDetail();
-  const meta = categoryMeta[service.category];
-  const Icon = meta.icon;
+  const meta = serviceCategoryLabels[service.category];
+  const Icon = categoryIcons[service.category];
   const title = isBn && service.titleBn ? service.titleBn : service.title;
   const stepNumber =
     typeof index === "number" ? String(index + 1).padStart(2, "0") : null;

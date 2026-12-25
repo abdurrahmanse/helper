@@ -21,14 +21,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { estimateTargetDeparture } from "@/lib/formatters";
 import { useMounted } from "@/hooks";
 import { useLocale } from "@/providers/locale-provider";
-
-const categoryTabs = [
-  { value: "all", label: "All", labelBn: "সব" },
-  { value: "identity", label: "Passport & BMET", labelBn: "পাসপোর্ট ও BMET" },
-  { value: "education", label: "Education", labelBn: "শিক্ষা" },
-  { value: "licensing", label: "Licensing", labelBn: "লাইসেন্স" },
-  { value: "attestation", label: "MOFA & Medical", labelBn: "সত্যায়ন" },
-] as const;
+import { documentCategoryTabs as categoryTabs } from "@/data";
 
 export function DocumentChecklistTracker() {
   const mounted = useMounted();

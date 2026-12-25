@@ -58,3 +58,17 @@ export interface LegalPillarItem {
 export interface LegalPillarsGridProps {
   pillars: readonly LegalPillarItem[];
 }
+
+export interface LegalPageContent {
+  banner: {
+    eyebrow: string;
+    title: string;
+    description: string;
+    badge: string;
+  };
+  pillars: LegalPillarItem[];
+  doTitle: string;
+  doList: string[];
+  dontTitle: string;
+  dontList: string[];
+}

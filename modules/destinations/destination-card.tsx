@@ -4,17 +4,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight, MapPin, Timer } from "lucide-react";
 import type { DestinationCardProps } from "@/modules/destinations/types";
-import { destinationsPageData } from "@/data";
+import { destinationCorridorImages, destinationsPageData } from "@/data";
 import { cn } from "@/lib/utils";
-
-const corridorImages: Record<string, string> = {
-  uk: "/images/country-uk-europe.jpg",
-  germany: "/images/visual-europe-uk.svg",
-  uae: "/images/country-gulf-canada.jpg",
-  saudi: "/images/visual-gulf-canada.svg",
-  canada: "/images/country-gulf-canada.jpg",
-  japan: "/images/visual-engineering-tech.svg",
-};
 
 export function DestinationCard({
   item,
@@ -32,7 +23,7 @@ export function DestinationCard({
       )}
     >
       <Image
-        src={corridorImages[item.id] ?? "/images/visual-europe-uk.svg"}
+        src={destinationCorridorImages[item.id] ?? "/images/visual-europe-uk.svg"}
         alt={`${item.country} career corridor`}
         fill
         sizes={

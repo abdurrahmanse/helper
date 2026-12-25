@@ -1,18 +1,4 @@
-import type { LegalPillarItem } from "@/modules/marketing/types";
-
-export interface LegalPageContent {
-  banner: {
-    eyebrow: string;
-    title: string;
-    description: string;
-    badge: string;
-  };
-  pillars: LegalPillarItem[];
-  doTitle: string;
-  doList: string[];
-  dontTitle: string;
-  dontList: string[];
-}
+import type { LegalPageContent } from "@/modules/marketing/types";
 
 export const legalPageContent: Record<"bn" | "en", LegalPageContent> = {
   bn: {
