@@ -3,10 +3,9 @@
 import Image from "next/image";
 import {
   ArrowCircleBadge,
+  PlatformBadge,
   PlayButtonBadge,
-  StatusPill,
 } from "@/components/atoms";
-import { FacebookIcon, YoutubeIcon } from "@/components/shared";
 
 export function CreatorChannelCard({
   href,
@@ -21,8 +20,6 @@ export function CreatorChannelCard({
   tag: string;
   platform: "youtube" | "facebook";
 }) {
-  const isYoutube = platform === "youtube";
-
   return (
     <a
       href={href}
@@ -39,22 +36,13 @@ export function CreatorChannelCard({
       />
       <div className="absolute inset-0 bg-black/50" />
 
-      <StatusPill
-        tone={isYoutube ? "youtube" : "facebook"}
-        size="xs"
-        icon={
-          isYoutube ? (
-            <YoutubeIcon className="h-3.5 w-3.5" />
-          ) : (
-            <FacebookIcon className="h-3.5 w-3.5" />
-          )
-        }
+      <PlatformBadge
+        platform={platform}
+        label={tag}
         className="absolute left-4 top-4"
-      >
-        {tag}
-      </StatusPill>
+      />
 
-      {isYoutube && (
+      {platform === "youtube" && (
         <div className="absolute inset-0 flex items-center justify-center">
           <PlayButtonBadge />
         </div>

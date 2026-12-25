@@ -46,3 +46,18 @@ export interface ArrowCircleBadgeProps {
   size?: "sm" | "md";
   className?: string;
 }
+
+export interface PlatformBadgeProps {
+  platform: "youtube" | "facebook";
+  label?: string;
+  className?: string;
+}
+
+export interface ChannelLinkButtonProps {
+  platform: "youtube" | "facebook";
+  href: string;
+  label?: string;
+  variant?: "pill" | "icon";
+  size?: "sm" | "md";
+  className?: string;
+}

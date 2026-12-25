@@ -25,3 +25,14 @@ export interface ChecklistCardProps {
   backdropPattern?: BdPattern;
   className?: string;
 }
+
+export interface ImageOverlayTileProps {
+  src: string;
+  alt: string;
+  sizes: string;
+  preload?: boolean;
+  imageClassName?: string;
+  overlayClassName?: string;
+  children?: React.ReactNode;
+  className?: string;
+}

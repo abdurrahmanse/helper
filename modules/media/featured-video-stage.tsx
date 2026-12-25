@@ -4,8 +4,12 @@ import * as React from "react";
 import dynamic from "next/dynamic";
 import Image from "next/image";
 import { Clock, Eye, Play, Sparkles } from "lucide-react";
+import {
+  PlatformBadge,
+  PlayButtonBadge,
+  StatusPill,
+} from "@/components/atoms";
 import type { VideoGuide } from "@/modules/media/types";
-import { FacebookIcon, YoutubeIcon } from "@/components/shared/social-icons";
 import { videosPageData } from "@/data";
 
 const VideoDetailModal = dynamic(
@@ -24,7 +28,6 @@ export function FeaturedVideoStage({
   isBn: boolean;
 }) {
   const [open, setOpen] = React.useState(false);
-  const isYoutube = video.platform === "youtube";
 
   return (
     <>
@@ -42,39 +45,27 @@ export function FeaturedVideoStage({
             sizes="100vw"
             className="object-cover transition-transform duration-700 group-hover:scale-105"
           />
-          <div className="absolute inset-0 bg-linear-to-t from-black/90 via-black/40 to-black/15" />
+          <div className="absolute inset-0 bg-black/48" />
 
-          {/* Top badges */}
           <div className="absolute inset-x-4 top-4 flex items-center justify-between gap-2 sm:inset-x-6 sm:top-6">
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-accent px-3 py-1 text-[11px] font-bold text-accent-foreground shadow-md">
-              <Sparkles className="h-3.5 w-3.5" />
+            <StatusPill
+              tone="accent"
+              size="xs"
+              icon={<Sparkles className="h-3.5 w-3.5" />}
+              className="bg-accent text-accent-foreground"
+            >
               {isBn
                 ? videosPageData.featuredBadge.bn
                 : videosPageData.featuredBadge.en}
-            </span>
+            </StatusPill>
 
-            <span
-              className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[11px] font-bold text-white shadow-md backdrop-blur-md ${
-                isYoutube ? "bg-[#DC2626]/95" : "bg-[#1877F2]/95"
-              }`}
-            >
-              {isYoutube ? (
-                <YoutubeIcon className="h-3.5 w-3.5" />
-              ) : (
-                <FacebookIcon className="h-3.5 w-3.5" />
-              )}
-              {isYoutube ? "YouTube" : "Facebook"}
-            </span>
+            <PlatformBadge platform={video.platform} />
           </div>
 
-          {/* Center cinematic play button */}
           <div className="absolute inset-0 flex items-center justify-center">
-            <span className="flex h-16 w-16 items-center justify-center rounded-full bg-white/95 text-[#0D1117] shadow-2xl ring-8 ring-white/20 transition-all duration-300 group-hover:scale-110 group-hover:bg-accent group-hover:text-white sm:h-20 sm:w-20">
-              <Play className="ml-1 h-7 w-7 fill-current sm:h-8 sm:w-8" />
-            </span>
+            <PlayButtonBadge size="lg" />
           </div>
 
-          {/* Bottom title + visual stats */}
           <div className="absolute inset-x-4 bottom-4 flex flex-col gap-3 sm:inset-x-6 sm:bottom-6 sm:flex-row sm:items-end sm:justify-between">
             <div className="max-w-2xl space-y-1.5">
               <div className="flex flex-wrap items-center gap-2 text-[11px] font-medium text-white/80">
@@ -95,7 +86,7 @@ export function FeaturedVideoStage({
               </h2>
             </div>
 
-            <span className="inline-flex w-fit shrink-0 items-center gap-2 rounded-full bg-white/95 px-4 py-2 text-xs font-bold text-[#0D1117] shadow-md transition-colors group-hover:bg-accent group-hover:text-white">
+            <span className="inline-flex w-fit shrink-0 items-center gap-2 rounded-full bg-white/95 px-4 py-2 text-xs font-bold text-[#0D1117] transition-colors group-hover:bg-accent group-hover:text-white">
               <Play className="h-3.5 w-3.5 fill-current" />
               {isBn ? videosPageData.watchNow.bn : videosPageData.watchNow.en}
             </span>
