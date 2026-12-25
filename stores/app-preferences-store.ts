@@ -2,16 +2,9 @@
 
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
+import type { AppPreferencesState, Locale } from "@/stores/types";
 
-export type Locale = "bn" | "en";
-
-interface AppPreferencesState {
-  locale: Locale;
-  savedServiceIds: string[];
-  setLocale: (locale: Locale) => void;
-  toggleLocale: () => void;
-  toggleSavedService: (id: string) => void;
-}
+export type { Locale };
 
 export const useAppPreferencesStore = create<AppPreferencesState>()(
   persist(

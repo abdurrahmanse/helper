@@ -3,15 +3,7 @@
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
 import { defaultCvSections } from "@/data/cv-guide";
-import type { CvSectionBlock } from "@/modules/cv-guide/types";
-
-interface CvStudioState {
-  sections: CvSectionBlock[];
-  checkedRuleIds: string[];
-  setSections: (sections: CvSectionBlock[]) => void;
-  toggleRule: (id: string) => void;
-  resetOrder: () => void;
-}
+import type { CvStudioState } from "@/stores/types";
 
 export const useCvStudioStore = create<CvStudioState>()(
   persist(

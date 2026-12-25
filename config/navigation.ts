@@ -1,17 +1,6 @@
-export type NavIconName =
-  | "home"
-  | "about"
-  | "services"
-  | "professions"
-  | "destinations"
-  | "videos";
+import type { NavIconName, NavItem } from "@/config/types";
 
-export interface NavItem {
-  label: string;
-  labelBn: string;
-  href: string;
-  icon: NavIconName;
-}
+export type { NavIconName, NavItem };
 
 export const mainNavItems: NavItem[] = [
   { label: "Home", labelBn: "হোম", href: "/", icon: "home" },
