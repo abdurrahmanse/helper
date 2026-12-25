@@ -1,13 +1,7 @@
 import Image from "next/image";
+import { visualFrameAspectClasses } from "@/components/shared/styles";
 import type { VisualFrameProps } from "@/components/shared/types";
 import { cn } from "@/lib/utils";
-
-const aspectClasses = {
-  video: "aspect-video",
-  wide: "aspect-[16/10]",
-  card: "aspect-[16/11]",
-  square: "aspect-square",
-} as const;
 
 export function VisualFrame({
   src,
@@ -22,7 +16,7 @@ export function VisualFrame({
     <div
       className={cn(
         "group relative overflow-hidden rounded-2xl bg-secondary/40",
-        aspectClasses[aspect],
+        visualFrameAspectClasses[aspect],
         className
       )}
     >

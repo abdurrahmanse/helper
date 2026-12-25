@@ -1,16 +1,8 @@
+import { backdropVariantClasses } from "@/components/shared/styles";
 import type { BdFlagBackdropProps, BdPattern } from "@/components/shared/types";
 import { cn } from "@/lib/utils";
 
 export type { BdPattern };
-
-const variantClasses: Record<
-  NonNullable<BdFlagBackdropProps["variant"]>,
-  string
-> = {
-  hero: "absolute inset-0 opacity-[0.16] dark:opacity-[0.18]",
-  banner: "absolute inset-0 opacity-[0.14] dark:opacity-[0.16]",
-  card: "absolute inset-0 opacity-[0.12] dark:opacity-[0.15]",
-};
 
 export function BdFlagBackdrop({
   variant = "hero",
@@ -19,7 +11,7 @@ export function BdFlagBackdrop({
 }: BdFlagBackdropProps) {
   const baseClass = cn(
     "pointer-events-none h-full w-full select-none",
-    variantClasses[variant],
+    backdropVariantClasses[variant],
     className
   );
 

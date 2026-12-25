@@ -1,12 +1,7 @@
 import { Loader2 } from "lucide-react";
+import { loaderSizeClasses } from "@/components/shared/styles";
 import type { AppLoaderProps } from "@/components/shared/types";
 import { cn } from "@/lib/utils";
-
-const sizeMap = {
-  sm: "h-4 w-4",
-  md: "h-6 w-6",
-  lg: "h-8 w-8",
-} as const;
 
 export function AppLoader({
   label,
@@ -22,7 +17,7 @@ export function AppLoader({
         className
       )}
     >
-      <Loader2 className={cn("animate-spin text-primary", sizeMap[size])} />
+      <Loader2 className={cn("animate-spin text-primary", loaderSizeClasses[size])} />
       {label && <span className="text-xs font-medium">{label}</span>}
     </div>
   );

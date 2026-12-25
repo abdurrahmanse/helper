@@ -1,21 +1,13 @@
 "use client";
 
 import { CheckCircle2, Eye, Globe2, ShieldCheck } from "lucide-react";
+import {
+  founderMetricIconClasses,
+  founderMetricValueClasses,
+} from "@/modules/marketing/styles";
 import type { FounderMetricsGridProps } from "@/modules/marketing/types";
 
 const metricIcons = [Eye, Globe2, CheckCircle2, ShieldCheck];
-const metricColors = [
-  "text-brand-teal bg-brand-teal/10",
-  "text-accent bg-accent/10",
-  "text-primary bg-primary/10",
-  "text-brand-violet bg-brand-violet/10",
-];
-const metricValueColors = [
-  "text-brand-teal",
-  "text-accent",
-  "text-primary",
-  "text-brand-violet",
-];
 
 export function FounderMetricsGrid({ metrics }: FounderMetricsGridProps) {
   return (
@@ -28,13 +20,13 @@ export function FounderMetricsGrid({ metrics }: FounderMetricsGridProps) {
             className="flex flex-col gap-2 rounded-2xl bg-card p-3.5 transition-transform duration-200 hover:-translate-y-0.5"
           >
             <span
-              className={`flex h-8 w-8 items-center justify-center rounded-xl ${metricColors[idx % metricColors.length]}`}
+              className={`flex h-8 w-8 items-center justify-center rounded-xl ${founderMetricIconClasses[idx % founderMetricIconClasses.length]}`}
             >
               <Icon className="h-4 w-4" />
             </span>
             <div>
               <p
-                className={`font-display text-xl font-extrabold ${metricValueColors[idx % metricValueColors.length]}`}
+                className={`font-display text-xl font-extrabold ${founderMetricValueClasses[idx % founderMetricValueClasses.length]}`}
               >
                 {m.value}
               </p>

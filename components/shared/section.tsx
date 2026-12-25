@@ -1,28 +1,10 @@
 import * as React from "react";
-import { cva } from "class-variance-authority";
 import { Container } from "@/components/shared/container";
+import { sectionVariants } from "@/components/shared/styles";
 import type { SectionProps } from "@/components/shared/types";
 import { cn } from "@/lib/utils";
 
-export const sectionVariants = cva("relative", {
-  variants: {
-    tone: {
-      default: "bg-transparent",
-      muted: "bg-muted/45",
-      card: "bg-card/85",
-      subtle: "bg-muted/30",
-    },
-    spacing: {
-      sm: "py-12 sm:py-16",
-      md: "py-16 sm:py-20",
-      lg: "py-20 sm:py-24",
-    },
-  },
-  defaultVariants: {
-    tone: "default",
-    spacing: "lg",
-  },
-});
+export { sectionVariants };
 
 export function Section({
   tone,

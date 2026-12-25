@@ -7,26 +7,14 @@ import { BdFlagBackdrop } from "@/components/shared/bd-flag-backdrop";
 import { Container } from "@/components/shared/container";
 import { PageBannerExtras } from "@/components/shared/page-banner-extras";
 import { PageBannerVisual } from "@/components/shared/page-banner-visuals";
+import { pageBannerVariantStyles } from "@/components/shared/styles";
 import type {
-  BdPattern,
   PageBannerProps,
   PageBannerVariant,
 } from "@/components/shared/types";
 import { useLocale } from "@/providers/locale-provider";
 
 export type { PageBannerVariant };
-
-const variantConfig: Record<
-  PageBannerVariant,
-  { bg: string; pattern: BdPattern; leftSpan: string; rightSpan: string }
-> = {
-  services: { bg: "bg-muted/40", pattern: "horizon", leftSpan: "lg:col-span-6", rightSpan: "lg:col-span-6" },
-  professions: { bg: "bg-card", pattern: "sunburst", leftSpan: "lg:col-span-7", rightSpan: "lg:col-span-5" },
-  destinations: { bg: "bg-muted/40", pattern: "rivers", leftSpan: "lg:col-span-6", rightSpan: "lg:col-span-6" },
-  videos: { bg: "bg-card", pattern: "horizon", leftSpan: "lg:col-span-6", rightSpan: "lg:col-span-6" },
-  contact: { bg: "bg-muted/40", pattern: "sunburst", leftSpan: "lg:col-span-7", rightSpan: "lg:col-span-5" },
-  default: { bg: "bg-muted/40", pattern: "horizon", leftSpan: "lg:col-span-7", rightSpan: "lg:col-span-5" },
-};
 
 export function PageBanner({
   variant = "default",
@@ -44,7 +32,7 @@ export function PageBanner({
 }: PageBannerProps) {
   const { locale } = useLocale();
   const isBn = locale === "bn";
-  const cfg = variantConfig[variant];
+  const cfg = pageBannerVariantStyles[variant];
 
   const resolvedEyebrow = isBn && eyebrowBn ? eyebrowBn : eyebrow;
   const resolvedTitle = isBn && titleBn ? titleBn : title;

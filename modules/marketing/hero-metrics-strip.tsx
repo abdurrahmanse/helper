@@ -1,19 +1,17 @@
 "use client";
 
 import { BadgeCheck, Globe2, ShieldCheck } from "lucide-react";
+import { heroMetricColorClasses } from "@/modules/marketing/styles";
 import type { HeroMetricsStripProps } from "@/modules/marketing/types";
 
-const metricStyles = [
-  { icon: ShieldCheck, color: "text-brand-teal" },
-  { icon: BadgeCheck, color: "text-accent" },
-  { icon: Globe2, color: "text-primary" },
-];
+const metricIcons = [ShieldCheck, BadgeCheck, Globe2];
 
 export function HeroMetricsStrip({ metrics }: HeroMetricsStripProps) {
   return (
     <div className="grid grid-cols-3 gap-3 pt-4 sm:gap-5">
       {metrics.map((m, idx) => {
-        const { icon: Icon, color } = metricStyles[idx % metricStyles.length];
+        const Icon = metricIcons[idx % metricIcons.length];
+        const color = heroMetricColorClasses[idx % heroMetricColorClasses.length];
         return (
           <div key={m.label} className="space-y-0.5">
             <div className="flex items-center gap-1.5">

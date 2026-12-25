@@ -1,20 +1,21 @@
 "use client";
 
 import { KeyRound, Lock, ShieldCheck } from "lucide-react";
+import { legalPillarStyles } from "@/modules/marketing/styles";
 import type { LegalPillarsGridProps } from "@/modules/marketing/types";
 
 const iconMap = {
-  shield: { icon: ShieldCheck, bg: "bg-primary text-primary-foreground", tagClass: "bg-brand-teal-soft text-brand-teal" },
-  key: { icon: KeyRound, bg: "bg-accent text-white", tagClass: "bg-accent/10 text-accent" },
-  lock: { icon: Lock, bg: "bg-brand-gold text-white", tagClass: "bg-brand-gold/12 text-brand-gold" },
+  shield: ShieldCheck,
+  key: KeyRound,
+  lock: Lock,
 } as const;
 
 export function LegalPillarsGrid({ pillars }: LegalPillarsGridProps) {
   return (
     <div className="grid gap-5 md:grid-cols-3">
       {pillars.map((pillar) => {
-        const meta = iconMap[pillar.iconKey];
-        const Icon = meta.icon;
+        const Icon = iconMap[pillar.iconKey];
+        const styles = legalPillarStyles[pillar.iconKey];
         return (
           <div
             key={pillar.title}
@@ -22,12 +23,12 @@ export function LegalPillarsGrid({ pillars }: LegalPillarsGridProps) {
           >
             <div className="flex items-center justify-between gap-2">
               <span
-                className={`flex h-12 w-12 items-center justify-center rounded-2xl ${meta.bg}`}
+                className={`flex h-12 w-12 items-center justify-center rounded-2xl ${styles.bg}`}
               >
                 <Icon className="h-5 w-5" />
               </span>
               <span
-                className={`rounded-full px-3 py-1 text-[11px] font-bold ${meta.tagClass}`}
+                className={`rounded-full px-3 py-1 text-[11px] font-bold ${styles.tagClass}`}
               >
                 {pillar.tag}
               </span>

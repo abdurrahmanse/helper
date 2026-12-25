@@ -1,12 +1,7 @@
 import { Skeleton } from "@/components/ui/skeleton";
+import { skeletonColumnClasses } from "@/components/skeletons/styles";
 import type { CardGridSkeletonProps } from "@/components/skeletons/types";
 import { cn } from "@/lib/utils";
-
-const columnClasses = {
-  2: "grid-cols-1 md:grid-cols-2",
-  3: "grid-cols-1 sm:grid-cols-2 lg:grid-cols-3",
-  4: "grid-cols-1 xs:grid-cols-2 lg:grid-cols-4",
-} as const;
 
 export function CardGridSkeleton({
   count = 6,
@@ -14,7 +9,7 @@ export function CardGridSkeleton({
   withMedia = true,
 }: CardGridSkeletonProps) {
   return (
-    <div className={cn("grid gap-5 sm:gap-6", columnClasses[columns])}>
+    <div className={cn("grid gap-5 sm:gap-6", skeletonColumnClasses[columns])}>
       {Array.from({ length: count }).map((_, idx) => (
         <div
           key={idx}

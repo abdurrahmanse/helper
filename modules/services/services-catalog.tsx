@@ -3,24 +3,14 @@
 import * as React from "react";
 import { motion } from "framer-motion";
 import { useServicesQuery } from "@/modules/services/hooks";
-import type { ServiceItem } from "@/modules/services/types";
+import type { ServiceCategoryFilter } from "@/modules/services/types";
+import { serviceBentoSpanClasses } from "@/modules/services/styles";
 import { ServiceCard } from "@/modules/services/service-card";
 import { ServicePillarsStrip } from "@/modules/services/service-pillars-strip";
 import { FilterPills, QueryBoundary } from "@/components/shared";
 import { CardGridSkeleton } from "@/components/skeletons";
 import { useLocale } from "@/providers/locale-provider";
 import { servicesPageData } from "@/data";
-
-type ServiceCategoryFilter = "all" | ServiceItem["category"];
-
-const bentoSpanClasses = [
-  "lg:col-span-7",
-  "lg:col-span-5",
-  "lg:col-span-5",
-  "lg:col-span-7",
-  "lg:col-span-6",
-  "lg:col-span-6",
-];
 
 export function ServicesCatalog() {
   const [category, setCategory] = React.useState<ServiceCategoryFilter>("all");
@@ -79,7 +69,7 @@ export function ServicesCatalog() {
               transition={{ duration: 0.3, delay: idx * 0.04 }}
               className={
                 isBentoMode
-                  ? bentoSpanClasses[idx % bentoSpanClasses.length]
+                  ? serviceBentoSpanClasses[idx % serviceBentoSpanClasses.length]
                   : ""
               }
             >
