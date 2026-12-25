@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import Image from "next/image";
-import { Play } from "lucide-react";
+import { PlayButtonBadge, StatusPill } from "@/components/atoms";
 import { YoutubeIcon } from "@/components/shared/social-icons";
 import type { HeroMediaCollageProps } from "@/modules/marketing/types";
 
@@ -31,15 +31,17 @@ export function HeroMediaCollage({
         />
         <div className="absolute inset-0 bg-black/45" />
 
-        <span className="absolute left-3.5 top-3.5 inline-flex items-center gap-1.5 rounded-full bg-[#DC2626] px-3 py-1 text-[11px] font-bold text-white">
-          <YoutubeIcon className="h-3.5 w-3.5" />
+        <StatusPill
+          tone="youtube"
+          size="xs"
+          icon={<YoutubeIcon className="h-3.5 w-3.5" />}
+          className="absolute left-3.5 top-3.5"
+        >
           {featuredBadge}
-        </span>
+        </StatusPill>
 
         <div className="absolute inset-0 flex items-center justify-center">
-          <span className="flex h-13 w-13 items-center justify-center rounded-full bg-white text-[#07130E] transition-transform duration-300 group-hover:scale-110 sm:h-16 sm:w-16">
-            <Play className="ml-0.5 h-5 w-5 fill-current sm:h-6 sm:w-6" />
-          </span>
+          <PlayButtonBadge />
         </div>
 
         <div className="absolute inset-x-0 bottom-0 p-4 sm:p-5">

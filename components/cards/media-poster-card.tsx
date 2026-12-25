@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowCircleBadge } from "@/components/atoms";
 import type { MediaPosterCardProps } from "@/components/cards/types";
 import { cn } from "@/lib/utils";
 
@@ -63,9 +63,7 @@ export function MediaPosterCard({
             {bottomMeta && <div className="pt-1">{bottomMeta}</div>}
           </div>
 
-          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-white text-[#0D1117] transition-all duration-300 group-hover:scale-110 group-hover:bg-accent group-hover:text-white">
-            <ArrowUpRight className="h-4 w-4" />
-          </span>
+          <ArrowCircleBadge />
         </div>
       </div>
     </Link>

@@ -1,6 +1,7 @@
 "use client";
 
 import { CheckCircle2, Eye, Globe2, ShieldCheck } from "lucide-react";
+import { StatTile } from "@/components/atoms";
 import {
   founderMetricIconClasses,
   founderMetricValueClasses,
@@ -15,26 +16,18 @@ export function FounderMetricsGrid({ metrics }: FounderMetricsGridProps) {
       {metrics.map((m, idx) => {
         const Icon = metricIcons[idx % metricIcons.length];
         return (
-          <div
+          <StatTile
             key={m.label}
-            className="flex flex-col gap-2 rounded-2xl bg-card p-3.5 transition-transform duration-200 hover:-translate-y-0.5"
-          >
-            <span
-              className={`flex h-8 w-8 items-center justify-center rounded-xl ${founderMetricIconClasses[idx % founderMetricIconClasses.length]}`}
-            >
-              <Icon className="h-4 w-4" />
-            </span>
-            <div>
-              <p
-                className={`font-display text-xl font-extrabold ${founderMetricValueClasses[idx % founderMetricValueClasses.length]}`}
-              >
-                {m.value}
-              </p>
-              <p className="text-[11px] leading-tight text-muted-foreground">
-                {m.label}
-              </p>
-            </div>
-          </div>
+            value={m.value}
+            label={m.label}
+            icon={<Icon className="h-4 w-4" />}
+            iconClassName={
+              founderMetricIconClasses[idx % founderMetricIconClasses.length]
+            }
+            valueClassName={
+              founderMetricValueClasses[idx % founderMetricValueClasses.length]
+            }
+          />
         );
       })}
     </div>

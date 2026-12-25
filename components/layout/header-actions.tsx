@@ -1,0 +1,27 @@
+"use client";
+
+import { Mail } from "lucide-react";
+import { ActionButton } from "@/components/shared/action-button";
+import { LocaleToggle } from "@/components/layout/locale-toggle";
+import { ThemeToggle } from "@/components/layout/theme-toggle";
+import { MobileNavDrawer } from "@/components/layout/mobile-nav-drawer";
+import { APP_ROUTES } from "@/constants";
+
+export function HeaderActions({ isBn }: { isBn: boolean }) {
+  return (
+    <div className="flex items-center gap-1.5 sm:gap-2">
+      <LocaleToggle />
+      <ThemeToggle />
+      <ActionButton
+        href={APP_ROUTES.contact}
+        size="sm"
+        showArrow
+        className="hidden px-4 sm:inline-flex"
+      >
+        <Mail className="h-3.5 w-3.5" />
+        {isBn ? "যোগাযোগ" : "Contact"}
+      </ActionButton>
+      <MobileNavDrawer />
+    </div>
+  );
+}
