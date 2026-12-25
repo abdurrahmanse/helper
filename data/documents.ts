@@ -100,3 +100,12 @@ export const scamRedFlagData = [
     labelBn: "ইন্টারভিউ বা যোগ্যতা ছাড়াই '১০০% গ্যারান্টেড ভিসা' দেওয়ার প্রতিশ্রুতি",
   },
 ] as const;
+
+
+export const documentCategoryTabs = [
+  { value: "all", label: "All", labelBn: "সব" },
+  { value: "identity", label: "Passport & BMET", labelBn: "পাসপোর্ট ও BMET" },
+  { value: "education", label: "Education", labelBn: "শিক্ষা" },
+  { value: "licensing", label: "Licensing", labelBn: "লাইসেন্স" },
+  { value: "attestation", label: "MOFA & Medical", labelBn: "সত্যায়ন" },
+] as const;

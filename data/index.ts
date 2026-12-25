@@ -1,11 +1,27 @@
 export { translations, getCopy } from "@/data/i18n";
-export { serviceItems, getServiceById } from "@/data/services";
-export { professionPathways } from "@/data/professions";
-export { destinationCorridors } from "@/data/destinations";
+export {
+  serviceItems,
+  getServiceById,
+  serviceVisualPillars,
+  serviceCategoryLabels,
+} from "@/data/services";
+export { professionPathways, professionSectorMedia } from "@/data/professions";
+export {
+  destinationCorridors,
+  destinationCorridorImages,
+} from "@/data/destinations";
 export { creatorChannels, videoGuides } from "@/data/videos";
-export { documentChecklistData } from "@/data/documents";
+export {
+  documentChecklistData,
+  documentCategoryTabs,
+} from "@/data/documents";
 export { defaultCvSections, atsRuleItems } from "@/data/cv-guide";
-export { founderProfileData } from "@/data/about-profile";
+export {
+  founderProfileData,
+  founderServiceCardVisuals,
+  founderPrincipleVisuals,
+} from "@/data/about-profile";
+export { legalPageContent } from "@/data/legal";
 export {
   servicesPageData,
   professionsPageData,

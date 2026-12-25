@@ -136,3 +136,61 @@ export const serviceItems: ServiceItem[] = [
 export function getServiceById(id: string): ServiceItem | undefined {
   return serviceItems.find((item) => item.id === id);
 }
+
+
+export const serviceVisualPillars = [
+  {
+    id: "cv" as const,
+    step: "01",
+    label: "International CV",
+    labelBn: "ইন্টারন্যাশনাল সিভি",
+    color: "text-brand-teal bg-brand-teal/10",
+  },
+  {
+    id: "documents" as const,
+    step: "02",
+    label: "Passport & Attestation",
+    labelBn: "পাসপোর্ট ও সত্যায়ন",
+    color: "text-accent bg-accent/10",
+  },
+  {
+    id: "credentialing" as const,
+    step: "03",
+    label: "Medical & Licensing",
+    labelBn: "লাইসেন্সিং ও ভেরিফিকেশন",
+    color: "text-brand-gold bg-brand-gold/10",
+  },
+  {
+    id: "applications" as const,
+    step: "04",
+    label: "Direct Apply & Visa",
+    labelBn: "সরাসরি আবেদন ও ভিসা",
+    color: "text-primary bg-primary/10",
+  },
+] as const;
+
+export const serviceCategoryLabels: Record<
+  ServiceItem["category"],
+  { label: string; labelBn: string; accentClass: string }
+> = {
+  cv: {
+    label: "CV & Profile",
+    labelBn: "সিভি ও প্রোফাইল",
+    accentClass: "text-brand-teal",
+  },
+  documents: {
+    label: "Documents",
+    labelBn: "পাসপোর্ট ও সত্যায়ন",
+    accentClass: "text-accent",
+  },
+  credentialing: {
+    label: "Licensing",
+    labelBn: "লাইসেন্সিং",
+    accentClass: "text-brand-gold",
+  },
+  applications: {
+    label: "Direct Apply",
+    labelBn: "সরাসরি আবেদন",
+    accentClass: "text-primary",
+  },
+};

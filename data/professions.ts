@@ -93,3 +93,35 @@ export const professionPathways: ProfessionPathway[] = [
     summaryBn: "NSDA/BTEB, BMET ও কম খরচে লিগ্যাল পথ।",
   },
 ];
+
+
+export const professionSectorMedia: Record<
+  ProfessionPathway["sector"],
+  { image: string; badgeBg: string; accent: string }
+> = {
+  healthcare: {
+    image: "/images/visual-healthcare.svg",
+    badgeBg: "bg-brand-teal text-white",
+    accent: "text-emerald-300",
+  },
+  engineering: {
+    image: "/images/engineering-tech.jpg",
+    badgeBg: "bg-accent text-white",
+    accent: "text-amber-300",
+  },
+  technology: {
+    image: "/images/visual-engineering-tech.svg",
+    badgeBg: "bg-primary text-primary-foreground",
+    accent: "text-sky-300",
+  },
+  hospitality: {
+    image: "/images/country-gulf-canada.jpg",
+    badgeBg: "bg-brand-gold text-white",
+    accent: "text-amber-200",
+  },
+  trades: {
+    image: "/images/visual-cv-passport.svg",
+    badgeBg: "bg-accent text-white",
+    accent: "text-orange-300",
+  },
+};

@@ -116,3 +116,53 @@ export const founderProfileData = {
     },
   },
 } as const;
+
+
+export const founderServiceCardVisuals = [
+  {
+    image: "/images/country-gulf-canada.jpg",
+    href: "/videos",
+    iconKey: "videos" as const,
+    badgeClass: "bg-[#DC2626] text-white",
+    span: "lg:col-span-7",
+  },
+  {
+    image: "/images/cv-documents-desk.jpg",
+    href: "/services",
+    iconKey: "services" as const,
+    badgeClass: "bg-brand-teal text-white",
+    span: "lg:col-span-5",
+  },
+  {
+    image: "/images/engineering-tech.jpg",
+    href: "/destinations",
+    iconKey: "destinations" as const,
+    badgeClass: "bg-accent text-white",
+    span: "lg:col-span-5",
+  },
+  {
+    image: "/images/visual-direct-apply.svg",
+    href: "/contact",
+    iconKey: "contact" as const,
+    badgeClass: "bg-brand-gold text-white",
+    span: "lg:col-span-7",
+  },
+] as const;
+
+export const founderPrincipleVisuals = [
+  {
+    image: "/images/visual-healthcare.svg",
+    iconKey: "verify" as const,
+    color: "text-brand-teal bg-brand-teal/12",
+  },
+  {
+    image: "/images/visual-cv-passport.svg",
+    iconKey: "control" as const,
+    color: "text-accent bg-accent/12",
+  },
+  {
+    image: "/images/hero-global-routes.svg",
+    iconKey: "support" as const,
+    color: "text-brand-gold bg-brand-gold/12",
+  },
+] as const;
