@@ -10,15 +10,7 @@ import {
   ShieldCheck,
   Stethoscope,
 } from "lucide-react";
-import type { PageBannerVariant } from "@/components/shared/page-banner";
-
-interface PageBannerVisualProps {
-  variant: PageBannerVariant;
-  isBn: boolean;
-  imageSrc?: string;
-  imageAlt?: string;
-  badge?: string;
-}
+import type { PageBannerVisualProps } from "@/components/shared/types";
 
 export function PageBannerVisual({
   variant,

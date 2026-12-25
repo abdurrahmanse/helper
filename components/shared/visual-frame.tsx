@@ -1,15 +1,6 @@
 import Image from "next/image";
+import type { VisualFrameProps } from "@/components/shared/types";
 import { cn } from "@/lib/utils";
-
-interface VisualFrameProps {
-  src: string;
-  alt: string;
-  badge?: string;
-  caption?: string;
-  aspect?: "video" | "wide" | "card" | "square";
-  priority?: boolean;
-  className?: string;
-}
 
 const aspectClasses = {
   video: "aspect-video",

@@ -2,15 +2,7 @@
 
 import * as React from "react";
 import { ErrorState } from "@/components/shared/error-state";
-
-interface QueryBoundaryProps {
-  isLoading: boolean;
-  isError?: boolean;
-  errorMessage?: string;
-  onRetry?: () => void;
-  fallback: React.ReactNode;
-  children: React.ReactNode;
-}
+import type { QueryBoundaryProps } from "@/components/shared/types";
 
 /**
  * Standardized data-rendering boundary:

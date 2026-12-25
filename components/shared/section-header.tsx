@@ -1,14 +1,7 @@
 import { Sparkles } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
+import type { SectionHeaderProps } from "@/components/shared/types";
 import { cn } from "@/lib/utils";
-
-interface SectionHeaderProps {
-  eyebrow?: string;
-  title: string;
-  description?: string;
-  align?: "left" | "center";
-  className?: string;
-}
 
 export function SectionHeader({
   eyebrow,

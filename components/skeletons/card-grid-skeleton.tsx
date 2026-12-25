@@ -1,11 +1,6 @@
 import { Skeleton } from "@/components/ui/skeleton";
+import type { CardGridSkeletonProps } from "@/components/skeletons/types";
 import { cn } from "@/lib/utils";
-
-interface CardGridSkeletonProps {
-  count?: number;
-  columns?: 2 | 3 | 4;
-  withMedia?: boolean;
-}
 
 const columnClasses = {
   2: "grid-cols-1 md:grid-cols-2",

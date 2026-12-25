@@ -3,21 +3,18 @@
 import * as React from "react";
 import { QueryErrorResetBoundary } from "@tanstack/react-query";
 import { ErrorState } from "@/components/shared/error-state";
+import type {
+  SectionErrorBoundaryProps,
+  SectionErrorBoundaryState,
+} from "@/components/shared/types";
 
-interface BoundaryProps {
-  children: React.ReactNode;
-  onReset?: () => void;
-  fallbackMessage?: string;
-}
+class ReactErrorBoundary extends React.Component<
+  SectionErrorBoundaryProps,
+  SectionErrorBoundaryState
+> {
+  state: SectionErrorBoundaryState = { hasError: false };
 
-interface BoundaryState {
-  hasError: boolean;
-}
-
-class ReactErrorBoundary extends React.Component<BoundaryProps, BoundaryState> {
-  state: BoundaryState = { hasError: false };
-
-  static getDerivedStateFromError(): BoundaryState {
+  static getDerivedStateFromError(): SectionErrorBoundaryState {
     return { hasError: true };
   }
 

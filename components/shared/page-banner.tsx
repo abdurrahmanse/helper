@@ -3,37 +3,18 @@
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { ChevronRight, Home, Sparkles } from "lucide-react";
-import {
-  BdFlagBackdrop,
-  type BdPattern,
-} from "@/components/shared/bd-flag-backdrop";
+import { BdFlagBackdrop } from "@/components/shared/bd-flag-backdrop";
 import { Container } from "@/components/shared/container";
 import { PageBannerExtras } from "@/components/shared/page-banner-extras";
 import { PageBannerVisual } from "@/components/shared/page-banner-visuals";
+import type {
+  BdPattern,
+  PageBannerProps,
+  PageBannerVariant,
+} from "@/components/shared/types";
 import { useLocale } from "@/providers/locale-provider";
 
-export type PageBannerVariant =
-  | "default"
-  | "services"
-  | "professions"
-  | "destinations"
-  | "videos"
-  | "contact";
-
-interface PageBannerProps {
-  variant?: PageBannerVariant;
-  eyebrow: string;
-  eyebrowBn?: string;
-  title: string;
-  titleBn?: string;
-  description: string;
-  descriptionBn?: string;
-  imageSrc?: string;
-  imageAlt?: string;
-  imageBadge?: string;
-  imageBadgeBn?: string;
-  children?: React.ReactNode;
-}
+export type { PageBannerVariant };
 
 const variantConfig: Record<
   PageBannerVariant,

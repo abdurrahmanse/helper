@@ -1,11 +1,7 @@
 import { siteConfig } from "@/config/site";
 import { FacebookIcon, YoutubeIcon } from "@/components/shared/social-icons";
+import type { SocialLinksBarProps } from "@/components/shared/types";
 import { cn } from "@/lib/utils";
-
-interface SocialLinksBarProps {
-  variant?: "pills" | "icons";
-  className?: string;
-}
 
 export function SocialLinksBar({
   variant = "pills",

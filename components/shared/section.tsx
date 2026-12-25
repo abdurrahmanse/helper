@@ -1,9 +1,10 @@
 import * as React from "react";
-import { cva, type VariantProps } from "class-variance-authority";
+import { cva } from "class-variance-authority";
 import { Container } from "@/components/shared/container";
+import type { SectionProps } from "@/components/shared/types";
 import { cn } from "@/lib/utils";
 
-const sectionVariants = cva("relative", {
+export const sectionVariants = cva("relative", {
   variants: {
     tone: {
       default: "bg-transparent",
@@ -22,12 +23,6 @@ const sectionVariants = cva("relative", {
     spacing: "lg",
   },
 });
-
-interface SectionProps
-  extends React.HTMLAttributes<HTMLElement>,
-    VariantProps<typeof sectionVariants> {
-  containerClassName?: string;
-}
 
 export function Section({
   tone,
