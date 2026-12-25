@@ -1,12 +1,7 @@
+import type { BdFlagBackdropProps, BdPattern } from "@/components/shared/types";
 import { cn } from "@/lib/utils";
 
-export type BdPattern = "flag" | "rivers" | "sunburst" | "horizon";
-
-interface BdFlagBackdropProps {
-  variant?: "hero" | "banner" | "card";
-  pattern?: BdPattern;
-  className?: string;
-}
+export type { BdPattern };
 
 const variantClasses: Record<
   NonNullable<BdFlagBackdropProps["variant"]>,

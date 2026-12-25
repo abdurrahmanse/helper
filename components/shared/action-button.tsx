@@ -3,17 +3,9 @@
 import * as React from "react";
 import Link from "next/link";
 import { ArrowUpRight, Loader2 } from "lucide-react";
-import { Button, type ButtonProps } from "@/components/ui/button";
+import { Button } from "@/components/ui/button";
+import type { ActionButtonProps } from "@/components/shared/types";
 import { cn } from "@/lib/utils";
-
-interface ActionButtonProps extends Omit<ButtonProps, "asChild"> {
-  href?: string;
-  external?: boolean;
-  loading?: boolean;
-  loadingText?: string;
-  showArrow?: boolean;
-  pill?: boolean;
-}
 
 export function ActionButton({
   href,

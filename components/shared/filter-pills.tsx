@@ -1,17 +1,9 @@
 "use client";
 
 import { Button } from "@/components/ui/button";
+import type { FilterOption, FilterPillsProps } from "@/components/shared/types";
 
-export interface FilterOption<T extends string> {
-  value: T;
-  label: string;
-}
-
-interface FilterPillsProps<T extends string> {
-  options: readonly FilterOption<T>[];
-  value: T;
-  onChange: (value: T) => void;
-}
+export type { FilterOption };
 
 export function FilterPills<T extends string>({
   options,

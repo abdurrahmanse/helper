@@ -1,14 +1,7 @@
 import * as React from "react";
 import { AlertCircle } from "lucide-react";
 import { Label } from "@/components/ui/label";
-
-interface FormFieldProps {
-  id?: string;
-  label: string;
-  icon?: React.ReactNode;
-  error?: string;
-  children: React.ReactNode;
-}
+import type { FormFieldProps } from "@/components/shared/types";
 
 export function FormField({
   id,

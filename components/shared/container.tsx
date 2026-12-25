@@ -1,8 +1,5 @@
+import type { ContainerProps } from "@/components/shared/types";
 import { cn } from "@/lib/utils";
-
-interface ContainerProps extends React.HTMLAttributes<HTMLDivElement> {
-  children: React.ReactNode;
-}
 
 /**
  * 6-device fluid container:

@@ -46,13 +46,6 @@ const categoryMeta: Record<
   },
 };
 
-interface ServiceCardProps {
-  service: ServiceItem;
-  index?: number;
-  featured?: boolean;
-  className?: string;
-}
-
 export function ServiceCard({
   service,
   index,

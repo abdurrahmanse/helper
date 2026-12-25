@@ -1,8 +1,9 @@
 import * as React from "react";
-import { cva, type VariantProps } from "class-variance-authority";
+import { cva } from "class-variance-authority";
+import type { IconBoxProps } from "@/components/shared/types";
 import { cn } from "@/lib/utils";
 
-const iconBoxVariants = cva(
+export const iconBoxVariants = cva(
   "inline-flex shrink-0 items-center justify-center rounded-xl transition-colors",
   {
     variants: {
@@ -25,10 +26,6 @@ const iconBoxVariants = cva(
     },
   }
 );
-
-interface IconBoxProps
-  extends React.HTMLAttributes<HTMLSpanElement>,
-    VariantProps<typeof iconBoxVariants> {}
 
 export function IconBox({
   variant,

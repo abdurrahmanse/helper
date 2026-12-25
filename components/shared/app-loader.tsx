@@ -1,11 +1,6 @@
 import { Loader2 } from "lucide-react";
+import type { AppLoaderProps } from "@/components/shared/types";
 import { cn } from "@/lib/utils";
-
-interface AppLoaderProps {
-  label?: string;
-  size?: "sm" | "md" | "lg";
-  className?: string;
-}
 
 const sizeMap = {
   sm: "h-4 w-4",

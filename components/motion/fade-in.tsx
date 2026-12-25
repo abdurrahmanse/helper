@@ -2,13 +2,7 @@
 
 import * as React from "react";
 import { motion } from "framer-motion";
-
-interface FadeInProps {
-  children: React.ReactNode;
-  delay?: number;
-  y?: number;
-  className?: string;
-}
+import type { FadeInProps } from "@/components/motion/types";
 
 export function FadeIn({
   children,

@@ -3,11 +3,7 @@
 import { AlertTriangle, RefreshCw } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useLocale } from "@/providers/locale-provider";
-
-interface ErrorStateProps {
-  message?: string;
-  onRetry?: () => void;
-}
+import type { ErrorStateProps } from "@/components/shared/types";
 
 export function ErrorState({ message, onRetry }: ErrorStateProps) {
   const { locale } = useLocale();
