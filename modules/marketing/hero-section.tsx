@@ -11,7 +11,7 @@ import {
   TrendingUp,
 } from "lucide-react";
 import { siteConfig } from "@/config/site";
-import { getCopy } from "@/config/translations";
+import { getCopy } from "@/data";
 import { useLocale } from "@/providers/locale-provider";
 import { Container } from "@/components/shared/container";
 import { BdFlagBackdrop } from "@/components/shared/bd-flag-backdrop";

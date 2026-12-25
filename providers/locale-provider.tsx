@@ -24,10 +24,15 @@ export function useLocale() {
   const storedLocale = useAppPreferencesStore((s) => s.locale);
   const setLocale = useAppPreferencesStore((s) => s.setLocale);
   const toggleLocale = useAppPreferencesStore((s) => s.toggleLocale);
+  const locale: Locale = mounted ? storedLocale : "bn";
+  const isBn = locale === "bn";
 
   return {
-    locale: mounted ? storedLocale : ("bn" as Locale),
+    locale,
+    isBn,
     setLocale,
     toggleLocale,
+    pick: <T,>(pair: { readonly bn: T; readonly en: T }): T =>
+      isBn ? pair.bn : pair.en,
   };
 }

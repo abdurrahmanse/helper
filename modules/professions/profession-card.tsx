@@ -1,9 +1,6 @@
 "use client";
 
-import Image from "next/image";
-import Link from "next/link";
 import {
-  ArrowUpRight,
   Award,
   CalendarClock,
   Cpu,
@@ -13,9 +10,13 @@ import {
   UtensilsCrossed,
   Wrench,
 } from "lucide-react";
-import type { ProfessionPathway } from "@/modules/professions/types";
+import { MediaPosterCard } from "@/components/cards";
+import { APP_ROUTES } from "@/constants";
+import type {
+  ProfessionCardProps,
+  ProfessionPathway,
+} from "@/modules/professions/types";
 import { useLocale } from "@/providers/locale-provider";
-import { cn } from "@/lib/utils";
 import { professionSectorMedia, professionsPageData } from "@/data";
 
 const sectorIcons: Record<ProfessionPathway["sector"], typeof Stethoscope> = {
@@ -26,15 +27,8 @@ const sectorIcons: Record<ProfessionPathway["sector"], typeof Stethoscope> = {
   trades: Wrench,
 };
 
-export function ProfessionCard({
-  item,
-  featured = false,
-}: {
-  item: ProfessionPathway;
-  featured?: boolean;
-}) {
-  const { locale } = useLocale();
-  const isBn = locale === "bn";
+export function ProfessionCard({ item, featured = false }: ProfessionCardProps) {
+  const { isBn, pick } = useLocale();
   const visual = professionSectorMedia[item.sector];
   const SectorIcon = sectorIcons[item.sector];
   const demandLabel = professionsPageData.labels.demand[item.demandLevel];
@@ -42,77 +36,47 @@ export function ProfessionCard({
   const title = isBn && item.titleBn ? item.titleBn : item.title;
 
   return (
-    <Link
-      href="/contact"
-      className={cn(
-        "group relative flex h-full flex-col justify-end overflow-hidden rounded-3xl bg-[#0D1117] transition-transform duration-300 hover:-translate-y-1",
-        featured ? "min-h-96" : "min-h-84"
-      )}
-    >
-      {/* Full-bleed editorial portrait visual */}
-      <Image
-        src={visual.image}
-        alt={title}
-        fill
-        sizes={
-          featured
-            ? "(max-width: 1024px) 100vw, 50vw"
-            : "(max-width: 768px) 100vw, 33vw"
-        }
-        className="object-cover transition-transform duration-700 group-hover:scale-105"
-      />
-      <div className="absolute inset-0 bg-linear-to-t from-[#080D16]/95 via-[#080D16]/45 to-[#080D16]/15" />
-
-      {/* Top pills */}
-      <div className="absolute inset-x-4 top-4 flex items-center justify-between gap-2 sm:inset-x-5 sm:top-5">
+    <MediaPosterCard
+      href={APP_ROUTES.contact}
+      imageSrc={visual.image}
+      imageAlt={title}
+      imageSizes={
+        featured
+          ? "(max-width: 1024px) 100vw, 50vw"
+          : "(max-width: 768px) 100vw, 33vw"
+      }
+      title={title}
+      minHeightClassName={featured ? "min-h-96" : "min-h-84"}
+      overlayClassName="bg-black/52"
+      topLeft={
         <span
-          className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[11px] font-bold capitalize shadow-md ${visual.badgeBg}`}
+          className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[11px] font-bold ${visual.badgeBg}`}
         >
           <SectorIcon className="h-3.5 w-3.5" />
-          {item.sector}
+          {item.sector.toUpperCase()}
         </span>
-
-        <span className="inline-flex items-center gap-1.5 rounded-full bg-black/55 px-2.5 py-1 text-[10px] font-semibold text-white backdrop-blur-md">
-          <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
-          {isBn ? demandLabel.bn : demandLabel.en}
+      }
+      topRight={
+        <span className="inline-flex items-center gap-1 rounded-full bg-black/55 px-2.5 py-1 text-[10px] font-semibold text-white backdrop-blur-md">
+          <CalendarClock className="h-3 w-3 text-amber-300" />
+          ~{item.typicalTimelineMonths}{" "}
+          {isBn ? "মাস" : "mos"}
         </span>
-      </div>
-
-      {/* Bottom full-bleed content */}
-      <div className="relative z-10 space-y-3.5 p-5 sm:p-6">
-        <h3 className="type-card text-white transition-colors group-hover:text-emerald-200">
-          {title}
-        </h3>
-
-        {primaryLicense && (
-          <div className="inline-flex max-w-full items-center gap-1.5 rounded-full border border-white/15 bg-white/10 px-3 py-1 text-[11px] font-medium text-white/95 backdrop-blur-md">
-            <Award className={`h-3.5 w-3.5 shrink-0 ${visual.accent}`} />
-            <span className="truncate">{primaryLicense}</span>
-          </div>
-        )}
-
-        <div className="flex items-center justify-between gap-2 border-t border-white/15 pt-3.5">
-          <div className="flex items-center gap-3 text-[11px] font-medium text-white/85">
-            <span className="inline-flex items-center gap-1">
-              <CalendarClock className="h-3.5 w-3.5 text-amber-300" />~
-              {item.typicalTimelineMonths}{" "}
-              {isBn
-                ? professionsPageData.labels.months.bn
-                : professionsPageData.labels.months.en}
+      }
+      bottomMeta={
+        <div className="flex flex-wrap items-center gap-1.5">
+          {primaryLicense && (
+            <span className="inline-flex items-center gap-1 rounded-full bg-white/15 px-2.5 py-1 text-[11px] font-medium text-white backdrop-blur-md">
+              <Award className={`h-3 w-3 ${visual.accent}`} />
+              {primaryLicense}
             </span>
-            <span className="inline-flex items-center gap-1">
-              <Globe2 className="h-3.5 w-3.5 text-emerald-300" />
-              {isBn
-                ? professionsPageData.labels.worldwide.bn
-                : professionsPageData.labels.worldwide.en}
-            </span>
-          </div>
-
-          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-white/95 text-[#0D1117] shadow-lg transition-all duration-300 group-hover:scale-110 group-hover:bg-brand-teal group-hover:text-white">
-            <ArrowUpRight className="h-4.5 w-4.5" />
+          )}
+          <span className="inline-flex items-center gap-1 rounded-full bg-white/15 px-2.5 py-1 text-[11px] font-medium text-white/90 backdrop-blur-md">
+            <Globe2 className="h-3 w-3 text-emerald-300" />
+            {pick(demandLabel)}
           </span>
         </div>
-      </div>
-    </Link>
+      }
+    />
   );
 }

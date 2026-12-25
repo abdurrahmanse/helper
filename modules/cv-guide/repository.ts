@@ -1,6 +1,6 @@
 import { API_ENDPOINTS } from "@/config/endpoints";
 import { apiGet, hasRemoteApi } from "@/lib/api-client";
-import { atsRuleItems, defaultCvSections } from "@/modules/cv-guide/data";
+import { atsRuleItems, defaultCvSections } from "@/data/cv-guide";
 import {
   cvGuideConfigSchema,
   type CvGuideConfig,

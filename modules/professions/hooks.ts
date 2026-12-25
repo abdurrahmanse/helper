@@ -2,7 +2,7 @@
 
 import { keepPreviousData, useQuery } from "@tanstack/react-query";
 import { queryKeys } from "@/lib/query-keys";
-import { professionPathways } from "@/modules/professions/data";
+import { professionPathways } from "@/data/professions";
 import { professionsRepository } from "@/modules/professions/repository";
 import type { ProfessionSector } from "@/modules/professions/types";
 

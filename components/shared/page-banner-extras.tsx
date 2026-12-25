@@ -18,7 +18,7 @@ import {
 } from "lucide-react";
 import { siteConfig } from "@/config/site";
 import { buildMailtoUrl, buildWhatsAppUrl } from "@/lib/links";
-import { creatorChannels } from "@/modules/media/data";
+import { creatorChannels } from "@/data";
 import { FacebookIcon, YoutubeIcon } from "@/components/shared/social-icons";
 import type { PageBannerVariant } from "@/components/shared/page-banner";
 

@@ -1,19 +1,17 @@
 "use client";
 
-import Image from "next/image";
-import Link from "next/link";
 import {
-  ArrowUpRight,
   Clock,
   FileBadge2,
   FileText,
   Globe2,
   Stethoscope,
 } from "lucide-react";
+import { MediaPosterCard } from "@/components/cards";
+import { APP_ROUTES } from "@/constants";
 import type { ServiceCardProps, ServiceItem } from "@/modules/services/types";
 import { usePrefetchServiceDetail } from "@/modules/services/hooks";
 import { useLocale } from "@/providers/locale-provider";
-import { cn } from "@/lib/utils";
 import { serviceCategoryLabels, servicesPageData } from "@/data";
 
 const categoryIcons: Record<ServiceItem["category"], typeof FileText> = {
@@ -29,8 +27,7 @@ export function ServiceCard({
   featured = false,
   className,
 }: ServiceCardProps) {
-  const { locale } = useLocale();
-  const isBn = locale === "bn";
+  const { isBn, pick } = useLocale();
   const prefetchDetail = usePrefetchServiceDetail();
   const meta = serviceCategoryLabels[service.category];
   const Icon = categoryIcons[service.category];
@@ -39,39 +36,30 @@ export function ServiceCard({
     typeof index === "number" ? String(index + 1).padStart(2, "0") : null;
 
   return (
-    <Link
-      href={`/services/${service.id}`}
+    <MediaPosterCard
+      href={APP_ROUTES.serviceDetail(service.id)}
       onMouseEnter={() => prefetchDetail(service.id)}
-      className={cn(
-        "group relative flex h-full flex-col justify-end overflow-hidden rounded-3xl bg-[#0D1117] transition-transform duration-300 hover:-translate-y-1",
-        featured ? "min-h-88 sm:min-h-96" : "min-h-72 sm:min-h-80",
-        className
-      )}
-    >
-      {/* Full-bleed background visual */}
-      <Image
-        src={service.image}
-        alt={title}
-        fill
-        sizes={
-          featured
-            ? "(max-width: 1024px) 100vw, 58vw"
-            : "(max-width: 768px) 100vw, 33vw"
-        }
-        className="object-cover transition-transform duration-700 group-hover:scale-105"
-      />
-      <div className="absolute inset-0 bg-linear-to-t from-[#090E17]/95 via-[#090E17]/45 to-[#090E17]/15 transition-opacity duration-300 group-hover:via-[#090E17]/35" />
-
-      {/* Top visual metadata bar */}
-      <div className="absolute inset-x-4 top-4 flex items-center justify-between gap-2 sm:inset-x-5 sm:top-5">
-        <span className="inline-flex items-center gap-1.5 rounded-full bg-background/90 px-3 py-1 text-[11px] font-semibold text-foreground shadow-sm backdrop-blur-md">
+      imageSrc={service.image}
+      imageAlt={title}
+      imageSizes={
+        featured
+          ? "(max-width: 1024px) 100vw, 58vw"
+          : "(max-width: 768px) 100vw, 33vw"
+      }
+      title={title}
+      minHeightClassName={featured ? "min-h-88 sm:min-h-96" : "min-h-72 sm:min-h-80"}
+      overlayClassName="bg-black/48"
+      className={className}
+      topLeft={
+        <span className="inline-flex items-center gap-1.5 rounded-full bg-background/90 px-3 py-1 text-[11px] font-semibold text-foreground backdrop-blur-md">
           <Icon className={`h-3.5 w-3.5 ${meta.accentClass}`} />
           {isBn ? meta.labelBn : meta.label}
         </span>
-
+      }
+      topRight={
         <div className="flex items-center gap-2">
           {service.highlight && (
-            <span className="rounded-full bg-accent px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-accent-foreground shadow-sm">
+            <span className="rounded-full bg-accent px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-accent-foreground">
               {service.highlight}
             </span>
           )}
@@ -81,35 +69,18 @@ export function ServiceCard({
             </span>
           )}
         </div>
-      </div>
-
-      {/* Bottom full-bleed editorial overlay */}
-      <div className="relative z-10 flex flex-col gap-3 p-5 sm:p-6">
-        <div className="flex items-end justify-between gap-4">
-          <div className="space-y-2">
-            <h3 className="type-card text-white transition-colors group-hover:text-amber-200">
-              {title}
-            </h3>
-
-            {/* Compact visual micro-chips */}
-            <div className="flex flex-wrap items-center gap-2">
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-white/12 px-2.5 py-1 text-[11px] font-medium text-white/90 backdrop-blur-md">
-                <Clock className="h-3 w-3 text-amber-300" />
-                {service.turnaround}
-              </span>
-              <span className="inline-flex items-center gap-1 rounded-full bg-white/12 px-2.5 py-1 text-[11px] font-medium text-white/85 backdrop-blur-md">
-                {isBn
-                  ? servicesPageData.cardCta.bn
-                  : servicesPageData.cardCta.en}
-              </span>
-            </div>
-          </div>
-
-          <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-white/95 text-[#0D1117] shadow-lg transition-all duration-300 group-hover:scale-110 group-hover:bg-accent group-hover:text-white">
-            <ArrowUpRight className="h-5 w-5" />
+      }
+      bottomMeta={
+        <div className="flex flex-wrap items-center gap-2">
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-2.5 py-1 text-[11px] font-medium text-white/90 backdrop-blur-md">
+            <Clock className="h-3 w-3 text-amber-300" />
+            {service.turnaround}
+          </span>
+          <span className="inline-flex items-center gap-1 rounded-full bg-white/15 px-2.5 py-1 text-[11px] font-medium text-white/85 backdrop-blur-md">
+            {pick(servicesPageData.cardCta)}
           </span>
         </div>
-      </div>
-    </Link>
+      }
+    />
   );
 }

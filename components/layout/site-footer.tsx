@@ -6,7 +6,7 @@ import { SocialLinksBar } from "@/components/shared/social-links-bar";
 import { NavIcon } from "@/components/layout/nav-icon";
 import { siteConfig } from "@/config/site";
 import { mainNavItems } from "@/config/navigation";
-import { getCopy } from "@/config/translations";
+import { getCopy } from "@/data";
 import { useLocale } from "@/providers/locale-provider";
 import { BrandLogo } from "@/components/shared/brand-logo";
 import { BdFlagBackdrop, BdFlagIcon } from "@/components/shared/bd-flag-backdrop";

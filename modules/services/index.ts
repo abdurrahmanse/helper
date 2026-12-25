@@ -1,7 +1,7 @@
 export { ServicesCatalog } from "@/modules/services/services-catalog";
 export { ServiceCard } from "@/modules/services/service-card";
 export { ServiceDetailView } from "@/modules/services/service-detail-view";
-export { serviceItems, getServiceById } from "@/modules/services/data";
+export { serviceItems, getServiceById } from "@/data/services";
 export { servicesRepository } from "@/modules/services/repository";
 export {
   useServicesQuery,

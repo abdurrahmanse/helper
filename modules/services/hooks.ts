@@ -3,7 +3,7 @@
 import * as React from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { queryKeys } from "@/lib/query-keys";
-import { serviceItems } from "@/modules/services/data";
+import { serviceItems } from "@/data/services";
 import { servicesRepository } from "@/modules/services/repository";
 
 export function useServicesQuery() {

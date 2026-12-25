@@ -18,3 +18,8 @@ export interface ProfessionPathway {
   summary: string;
   summaryBn?: string;
 }
+
+export interface ProfessionCardProps {
+  item: ProfessionPathway;
+  featured?: boolean;
+}

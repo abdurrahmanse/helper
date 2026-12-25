@@ -1,12 +1,11 @@
 export { HeroSkeleton } from "@/components/skeletons/hero-skeleton";
 export { PageBannerSkeleton } from "@/components/skeletons/page-banner-skeleton";
-export { BentoSkeleton } from "@/components/skeletons/bento-skeleton";
+export { PageLoadingShell } from "@/components/skeletons/page-loading-shell";
 export { CardGridSkeleton } from "@/components/skeletons/card-grid-skeleton";
-export { ChartSkeleton } from "@/components/skeletons/chart-skeleton";
 export { VideoGridSkeleton } from "@/components/skeletons/video-grid-skeleton";
+export { BentoSkeleton } from "@/components/skeletons/bento-skeleton";
+export { ChartSkeleton } from "@/components/skeletons/chart-skeleton";
 export { ProcessSkeleton } from "@/components/skeletons/process-skeleton";
-export { PortalsSkeleton } from "@/components/skeletons/portals-skeleton";
-export { TestimonialsSkeleton } from "@/components/skeletons/testimonials-skeleton";
 export { FaqSkeleton } from "@/components/skeletons/faq-skeleton";
-export { DetailPageSkeleton } from "@/components/skeletons/detail-page-skeleton";
 export { ContactSkeleton } from "@/components/skeletons/contact-skeleton";
+export { DetailPageSkeleton } from "@/components/skeletons/detail-page-skeleton";

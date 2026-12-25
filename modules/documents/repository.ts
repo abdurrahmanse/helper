@@ -3,7 +3,7 @@ import { apiGet, hasRemoteApi } from "@/lib/api-client";
 import {
   documentChecklistData,
   scamRedFlagData,
-} from "@/modules/documents/data";
+} from "@/data/documents";
 import {
   documentChecklistSchema,
   scamRedFlagListSchema,

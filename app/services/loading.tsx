@@ -1,17 +1,10 @@
-import { Container } from "@/components/shared/container";
-import {
-  CardGridSkeleton,
-  PageBannerSkeleton,
-} from "@/components/skeletons";
+import { CardGridSkeleton, PageLoadingShell } from "@/components/skeletons";
 
 export default function ServicesLoading() {
   return (
-    <>
-      <PageBannerSkeleton />
-      <Container className="py-16 space-y-10">
-        <CardGridSkeleton count={3} columns={3} withMedia />
-        <CardGridSkeleton count={6} columns={3} withMedia={false} />
-      </Container>
-    </>
+    <PageLoadingShell containerClassName="space-y-10 py-16">
+      <CardGridSkeleton count={3} columns={3} withMedia />
+      <CardGridSkeleton count={6} columns={3} withMedia={false} />
+    </PageLoadingShell>
   );
 }
