@@ -10,7 +10,7 @@ import {
 } from "lucide-react";
 import { getCopy } from "@/data/i18n";
 import { useLocale } from "@/providers/locale-provider";
-import { AboutFounderCollage } from "@/modules/marketing/about-founder-collage";
+import { AboutFounderCollage } from "@/modules/marketing/home/about-founder-collage";
 import {
   ActionButton,
   BdFlagBackdrop,

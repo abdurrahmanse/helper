@@ -1,45 +1,52 @@
-# HELPER — Architecture Guide
+# HELPER — Frontend Architecture Guide
 
-HELPER uses a **Root-Level Flat Modular Monolith** architecture on Next.js 16 App Router. Every folder has a single clear responsibility and exposes a clean barrel `index.ts`.
+A clean, DRY, API-ready Next.js 16 (App Router) Modular Monolith with Atomic Design layering.
 
-## Top-Level Directory Map
+## Folder Structure
 
 ```text
 helper/
-├── app/                # Next.js App Router pages, layouts, route loading.tsx & SEO assets
-├── modules/            # Self-contained domain modules (flat — no nested components/ folders)
-│   ├── marketing/      # Home sections, Founder About sections, Free Tools, Legal vs Broker, Contact
-│   ├── services/       # Services Bento gallery, detail views, repository & TanStack Query hooks
-│   ├── professions/    # Profession tracks, sector switcher, repository & hooks
-│   ├── destinations/   # Worldwide open-country guidance, regional gallery, repository & hooks
-│   ├── media/          # YouTube/Facebook video studio, lazy detail modal, repository & hooks
-│   ├── cv-guide/       # Drag-and-drop ATS CV studio (@dnd-kit)
-│   ├── documents/      # Persistent 10-step Legal Document & BMET tracker (Zustand)
-│   └── assessment/     # Bilingual readiness assessment form (React Hook Form + Zod)
-├── components/         # Shared UI & layout primitives (all with barrel index.ts)
-│   ├── ui/             # Shadcn / Radix UI primitives
-│   ├── layout/         # SiteHeader, SiteFooter, MobileNavDrawer, ThemeToggle, LocaleToggle, WhatsAppFloat, BackToTop
-│   ├── motion/         # FadeIn, PageTransition, ScrollProgress, StaggerGroup
-│   ├── shared/         # BrandLogo, BdFlagBackdrop, PageBanner, PageCtaBanner, Section, Container, ActionButton, FilterPills, QueryBoundary
-│   └── skeletons/      # Granular skeleton loaders for routes & queries
-├── data/               # Single source of truth for all bilingual (BN/EN) content & domain datasets
-├── stores/             # Zustand persisted stores (app preferences, CV studio)
-├── hooks/              # Shared React hooks (useMounted, useScrollPast, usehooks-ts)
-├── lib/                # Axios + Zod api-client, TanStack query keys, formatters, cn()
-├── config/             # site.ts, navigation.ts, translations.ts
-├── constants/          # Shared constants
-├── types/              # Global TypeScript types
-├── providers/          # AppProviders, QueryProvider, ThemeProvider, LocaleProvider
-└── public/images/      # Founder portrait, photography & vector visuals
+├── app/                     # Next.js App Router pages, layouts, metadata, OG & icons
+├── components/              # Domain-agnostic reusable UI library
+│   ├── atoms/               # Micro UI primitives (StatusPill, StatTile, PlatformBadge, ChannelLinkButton, PlayButtonBadge, ArrowCircleBadge, FounderAvatarBadge)
+│   ├── cards/               # Reusable card primitives (MediaPosterCard, ChecklistCard, ImageOverlayTile)
+│   ├── layout/              # SiteHeader (BdTopRibbon, HeaderNavLinks, HeaderActions, MobileNavDrawer) & SiteFooter (FooterNav, FooterDisclaimer, FooterBottomBar)
+│   ├── motion/              # FadeIn, StaggerGroup, PageTransition, ScrollProgress
+│   ├── shared/              # Section, SectionHeader, Container, PageBanner (banner/*), BdFlagBackdrop (bd-patterns/*), RelatedPagesStrip, QueryBoundary, AnalyticsSlot
+│   ├── skeletons/           # PageLoadingShell & route/section skeleton loaders
+│   └── ui/                  # Radix + Tailwind primitives (Button, Input, Dialog, Tabs, etc.)
+├── modules/                 # Domain-driven feature modules (each with schema, repository, hooks, types, styles)
+│   ├── marketing/           # home/, founder/, contact/, legal/ + actions, hooks, repository, schema
+│   ├── services/            # Service catalog, detail views, pillars strip
+│   ├── professions/         # Profession pathways & sector explorer
+│   ├── destinations/        # Worldwide open-country guidance & destination grid
+│   ├── media/               # Video showcase, featured stage, lazy-loaded detail modal
+│   ├── documents/           # Persistent document tracker & scam red-flag checker
+│   ├── cv-guide/            # Drag-and-drop ATS CV studio & readiness scorer
+│   └── assessment/          # Bilingual free readiness assessment form & server action
+├── data/                    # Single source of truth for all bilingual content & domain seed data
+├── styles/                  # Modular CSS layers (tokens.css, theme.css, base.css, typography.css, animations.css)
+├── constants/               # Centralized image asset paths (APP_IMAGES) & route builders (APP_ROUTES)
+├── config/                  # Site config, navigation, REST API endpoints (API_ENDPOINTS)
+├── lib/                     # Axios API client, TanStack query keys, formatters, links, email notifications
+├── hooks/                   # Shared React hooks (useMounted, useScrollPast, useCopyToClipboard)
+├── providers/               # AppProviders (ThemeProvider, QueryProvider, LocaleProvider)
+├── stores/                  # Zustand persisted client stores (preferences, CV studio)
+├── types/                   # Central TypeScript interface barrel re-exporting all domain & UI types
+└── tests/                   # Automated Node unit test suite (formatters, Zod schemas, config, assets)
 ```
 
-## Module Conventions
+## Key Engineering Conventions
 
-Each domain module inside `modules/<domain>/` follows a predictable flat contract:
-- `index.ts` — Public exports
-- `types.ts` — Domain TypeScript interfaces
-- `schema.ts` — Zod runtime validation schemas
-- `data.ts` — Re-export from `@/data`
-- `repository.ts` — Data access (auto-switches to live REST API when `NEXT_PUBLIC_API_URL` is set)
-- `hooks.ts` — TanStack Query (`useQuery`, `useMutation`, prefetching)
-- `*.tsx` — Small, focused UI components
+1. **Strict Separation of Concerns**:
+   - All TypeScript `interface` declarations live in `types.ts` files (re-exported via `types/index.ts`).
+   - All CSS layers live in `styles/*.css`; all `cva` variants and style maps live in `styles.ts`.
+   - All copy, catalogs, and bilingual labels live in `data/` (zero hardcoded data in components).
+   - All image paths and route builders live in `constants/`.
+2. **Backend / API Readiness**:
+   - Set `NEXT_PUBLIC_API_URL` in `.env.local` to connect any REST backend matching `config/endpoints.ts`.
+   - Set `RESEND_API_KEY` to deliver Contact & Assessment Server Action submissions by email.
+   - Set `NEXT_PUBLIC_GA_ID` or `NEXT_PUBLIC_PLAUSIBLE_DOMAIN` to enable privacy-friendly analytics.
+3. **Quality Gates**:
+   - `npm run verify` runs `tsc --noEmit && eslint && node --test tests/*.test.ts`.
+   - `npm run check` runs `npm run verify && npm run build`.

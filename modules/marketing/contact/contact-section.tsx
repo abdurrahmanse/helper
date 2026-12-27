@@ -2,8 +2,8 @@
 
 import { useLocale } from "@/providers/locale-provider";
 import { Container } from "@/components/shared/container";
-import { ContactInfoPanel } from "@/modules/marketing/contact-info-panel";
-import { ContactFormPanel } from "@/modules/marketing/contact-form-panel";
+import { ContactInfoPanel } from "@/modules/marketing/contact/contact-info-panel";
+import { ContactFormPanel } from "@/modules/marketing/contact/contact-form-panel";
 
 export function ContactSection() {
   const { locale } = useLocale();

@@ -2,8 +2,8 @@
 
 import { useLocale } from "@/providers/locale-provider";
 import { Container, PageBanner } from "@/components/shared";
-import { LegalPillarsGrid } from "@/modules/marketing/legal-pillars-grid";
-import { LegalCommitmentsStrip } from "@/modules/marketing/legal-commitments-strip";
+import { LegalPillarsGrid } from "@/modules/marketing/legal/legal-pillars-grid";
+import { LegalCommitmentsStrip } from "@/modules/marketing/legal/legal-commitments-strip";
 import { legalPageContent } from "@/data";
 
 export function LegalContentView() {

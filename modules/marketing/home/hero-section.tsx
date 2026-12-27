@@ -17,9 +17,9 @@ import { Container } from "@/components/shared/container";
 import { BdFlagBackdrop } from "@/components/shared/bd-flag-backdrop";
 import { Button } from "@/components/ui/button";
 import { FadeIn } from "@/components/motion/fade-in";
-import { HeroMentorBar } from "@/modules/marketing/hero-mentor-bar";
-import { HeroMetricsStrip } from "@/modules/marketing/hero-metrics-strip";
-import { HeroMediaCollage } from "@/modules/marketing/hero-media-collage";
+import { HeroMentorBar } from "@/modules/marketing/home/hero-mentor-bar";
+import { HeroMetricsStrip } from "@/modules/marketing/home/hero-metrics-strip";
+import { HeroMediaCollage } from "@/modules/marketing/home/hero-media-collage";
 
 export function HeroSection() {
   const { locale } = useLocale();

@@ -2,8 +2,8 @@
 
 import { useFounderProfileQuery } from "@/modules/marketing/hooks";
 import { useCreatorChannelsQuery } from "@/modules/media/hooks";
-import { CreatorChannelCard } from "@/modules/marketing/creator-channel-card";
-import { CreatorImpactCard } from "@/modules/marketing/creator-impact-card";
+import { CreatorChannelCard } from "@/modules/marketing/founder/creator-channel-card";
+import { CreatorImpactCard } from "@/modules/marketing/founder/creator-impact-card";
 import { useLocale } from "@/providers/locale-provider";
 import { Section, SectionHeader } from "@/components/shared";
 import { FadeIn } from "@/components/motion/fade-in";

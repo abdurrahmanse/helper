@@ -5,7 +5,7 @@ import Image from "next/image";
 import { AnimatePresence, motion } from "framer-motion";
 import { CheckCircle2, HeartHandshake, KeyRound } from "lucide-react";
 import { useFounderProfileQuery } from "@/modules/marketing/hooks";
-import { FounderPromiseBanner } from "@/modules/marketing/founder-promise-banner";
+import { FounderPromiseBanner } from "@/modules/marketing/founder/founder-promise-banner";
 import { useLocale } from "@/providers/locale-provider";
 import { Section, SectionHeader } from "@/components/shared";
 import { founderPrincipleVisuals } from "@/data";

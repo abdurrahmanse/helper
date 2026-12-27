@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { PageCtaBanner, RelatedPagesStrip } from "@/components/shared";
-import { LegalContentView } from "@/modules/marketing/legal-content-view";
+import { LegalContentView } from "@/modules/marketing";
 
 export const metadata: Metadata = {
   title: "Disclaimer & Privacy Policy",

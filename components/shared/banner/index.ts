@@ -1,0 +1,12 @@
+export { ServicesBannerVisual } from "@/components/shared/banner/services-banner-visual";
+export { ProfessionsBannerVisual } from "@/components/shared/banner/professions-banner-visual";
+export { DestinationsBannerVisual } from "@/components/shared/banner/destinations-banner-visual";
+export { VideosBannerVisual } from "@/components/shared/banner/videos-banner-visual";
+export { ContactBannerVisual } from "@/components/shared/banner/contact-banner-visual";
+export { DefaultBannerVisual } from "@/components/shared/banner/default-banner-visual";
+export { ServicesBannerExtras } from "@/components/shared/banner/services-banner-extras";
+export { ProfessionsBannerExtras } from "@/components/shared/banner/professions-banner-extras";
+export { DestinationsBannerExtras } from "@/components/shared/banner/destinations-banner-extras";
+export { VideosBannerExtras } from "@/components/shared/banner/videos-banner-extras";
+export { ContactBannerExtras } from "@/components/shared/banner/contact-banner-extras";
+export { DefaultBannerExtras } from "@/components/shared/banner/default-banner-extras";

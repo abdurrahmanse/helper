@@ -1,16 +1,17 @@
-export { HeroSection } from "@/modules/marketing/hero-section";
-export { LegalRoutesTicker } from "@/modules/marketing/legal-routes-ticker";
-export { SavingsCalculatorCard } from "@/modules/marketing/savings-calculator-card";
-export { ServicesSection } from "@/modules/marketing/services-section";
-export { AboutUsSection } from "@/modules/marketing/about-us-section";
-export { FreeToolsStrip } from "@/modules/marketing/free-tools-strip";
-export { LegalVsBrokerCard } from "@/modules/marketing/legal-vs-broker-card";
-export { FounderProfileHero } from "@/modules/marketing/founder-profile-hero";
-export { FounderHowIServe } from "@/modules/marketing/founder-how-i-serve";
-export { FounderWorkflowShowcase } from "@/modules/marketing/founder-workflow-showcase";
-export { FounderCreatorSpotlight } from "@/modules/marketing/founder-creator-spotlight";
-export { FounderValuesTimeline } from "@/modules/marketing/founder-values-timeline";
-export { ContactSection } from "@/modules/marketing/contact-section";
+export { HeroSection } from "@/modules/marketing/home/hero-section";
+export { LegalRoutesTicker } from "@/modules/marketing/home/legal-routes-ticker";
+export { SavingsCalculatorCard } from "@/modules/marketing/home/savings-calculator-card";
+export { ServicesSection } from "@/modules/marketing/home/services-section";
+export { AboutUsSection } from "@/modules/marketing/home/about-us-section";
+export { FreeToolsStrip } from "@/modules/marketing/home/free-tools-strip";
+export { LegalVsBrokerCard } from "@/modules/marketing/home/legal-vs-broker-card";
+export { FounderProfileHero } from "@/modules/marketing/founder/founder-profile-hero";
+export { FounderHowIServe } from "@/modules/marketing/founder/founder-how-i-serve";
+export { FounderWorkflowShowcase } from "@/modules/marketing/founder/founder-workflow-showcase";
+export { FounderCreatorSpotlight } from "@/modules/marketing/founder/founder-creator-spotlight";
+export { FounderValuesTimeline } from "@/modules/marketing/founder/founder-values-timeline";
+export { ContactSection } from "@/modules/marketing/contact/contact-section";
+export { LegalContentView } from "@/modules/marketing/legal/legal-content-view";
 export {
   contactRepository,
   marketingContentRepository,

@@ -8,7 +8,7 @@ import { siteConfig } from "@/config/site";
 import { useCopyToClipboard } from "@/hooks";
 import { BdFlagBackdrop, BdFlagIcon } from "@/components/shared/bd-flag-backdrop";
 import { SocialLinksBar } from "@/components/shared/social-links-bar";
-import { ContactCopyRow } from "@/modules/marketing/contact-copy-row";
+import { ContactCopyRow } from "@/modules/marketing/contact/contact-copy-row";
 import type { Locale } from "@/providers/locale-provider";
 
 export function ContactInfoPanel({ locale }: { locale: Locale }) {
