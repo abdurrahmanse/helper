@@ -1,5 +1,9 @@
 import type { Metadata } from "next";
-import { PageBanner, PageCtaBanner } from "@/components/shared";
+import {
+  PageBanner,
+  PageCtaBanner,
+  RelatedPagesStrip,
+} from "@/components/shared";
 import { Container } from "@/components/shared/container";
 import { VideoHubExplorer } from "@/modules/media";
 import { videosPageData } from "@/data";
@@ -30,6 +34,9 @@ export default function VideosPage() {
       <Container className="py-14">
         <VideoHubExplorer />
       </Container>
+      <RelatedPagesStrip
+        routes={["services", "destinations", "documents", "contact"]}
+      />
       <PageCtaBanner />
     </>
   );

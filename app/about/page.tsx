@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { PageCtaBanner } from "@/components/shared";
+import { PageCtaBanner, RelatedPagesStrip } from "@/components/shared";
 import {
   FounderProfileHero,
   FounderHowIServe,
@@ -22,6 +22,7 @@ export default function AboutPage() {
       <FounderWorkflowShowcase />
       <FounderCreatorSpotlight />
       <FounderValuesTimeline />
+      <RelatedPagesStrip routes={["services", "videos", "professions", "contact"]} />
       <PageCtaBanner />
     </>
   );

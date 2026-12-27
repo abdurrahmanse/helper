@@ -1,5 +1,9 @@
 import type { Metadata } from "next";
-import { PageBanner, PageCtaBanner } from "@/components/shared";
+import {
+  PageBanner,
+  PageCtaBanner,
+  RelatedPagesStrip,
+} from "@/components/shared";
 import { Container } from "@/components/shared/container";
 import { ServicesCatalog } from "@/modules/services";
 import { LegalVsBrokerCard } from "@/modules/marketing";
@@ -32,6 +36,9 @@ export default function ServicesPage() {
         <ServicesCatalog />
         <LegalVsBrokerCard />
       </Container>
+      <RelatedPagesStrip
+        routes={["professions", "documents", "cvGuide", "assessment"]}
+      />
       <PageCtaBanner />
     </>
   );

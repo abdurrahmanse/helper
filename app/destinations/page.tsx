@@ -1,5 +1,9 @@
 import type { Metadata } from "next";
-import { PageBanner, PageCtaBanner } from "@/components/shared";
+import {
+  PageBanner,
+  PageCtaBanner,
+  RelatedPagesStrip,
+} from "@/components/shared";
 import { Container } from "@/components/shared/container";
 import {
   DestinationsGrid,
@@ -34,6 +38,9 @@ export default function DestinationsPage() {
         <WorldwideGuidanceBanner />
         <DestinationsGrid />
       </Container>
+      <RelatedPagesStrip
+        routes={["services", "professions", "documents", "videos"]}
+      />
       <PageCtaBanner />
     </>
   );

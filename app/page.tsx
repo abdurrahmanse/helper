@@ -11,6 +11,7 @@ import { WorldwideGuidanceBanner } from "@/modules/destinations";
 import {
   Container,
   PageCtaBanner,
+  RelatedPagesStrip,
   Section,
   SectionErrorBoundary,
 } from "@/components/shared";
@@ -56,6 +57,13 @@ export default function HomePage() {
       </Suspense>
 
       <FreeToolsStrip />
+
+      <RelatedPagesStrip
+        routes={["services", "professions", "destinations", "contact"]}
+        title="Explore Every Guide"
+        titleBn="প্রয়োজনীয় পেজগুলোতে সরাসরি যান"
+        showHomeLink={false}
+      />
 
       <PageCtaBanner />
     </>

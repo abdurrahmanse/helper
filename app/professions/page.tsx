@@ -1,5 +1,9 @@
 import type { Metadata } from "next";
-import { PageBanner, PageCtaBanner } from "@/components/shared";
+import {
+  PageBanner,
+  PageCtaBanner,
+  RelatedPagesStrip,
+} from "@/components/shared";
 import { Container } from "@/components/shared/container";
 import { ProfessionsExplorer } from "@/modules/professions";
 import { professionsPageData } from "@/data";
@@ -30,6 +34,9 @@ export default function ProfessionsPage() {
       <Container className="py-14">
         <ProfessionsExplorer />
       </Container>
+      <RelatedPagesStrip
+        routes={["services", "destinations", "cvGuide", "assessment"]}
+      />
       <PageCtaBanner />
     </>
   );
