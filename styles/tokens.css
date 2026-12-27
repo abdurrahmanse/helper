@@ -1,71 +1,82 @@
 :root {
-  /* Bangladesh Flag Inspired Editorial Palette — Bottle Green (#006A4E) + Crimson Sun (#D92638) + Sonar Bangla Gold */
-  --background: #fafbf9;
-  --foreground: #0c1f17;
+  /* Editorial Bengal Heritage Palette — Warm Muslin Paper + Bottle Green + Vermilion Sun + River Teal + Ochre Gold + Maritime Indigo */
+  --background: #f6f5f0;
+  --foreground: #10201a;
   --card: #ffffff;
-  --card-foreground: #0c1f17;
+  --card-foreground: #10201a;
   --popover: #ffffff;
-  --popover-foreground: #0c1f17;
+  --popover-foreground: #10201a;
 
   --primary: #006a4e;
   --primary-foreground: #ffffff;
-  --secondary: #e6f4ee;
-  --secondary-foreground: #00543e;
-  --muted: #f0f5f2;
-  --muted-foreground: #445c52;
-  --accent: #d92638;
+  --secondary: #e3f1eb;
+  --secondary-foreground: #004d38;
+  --muted: #ebeae2;
+  --muted-foreground: #4d5e56;
+  --accent: #c82333;
   --accent-foreground: #ffffff;
-  --brand-teal: #006a4e;
-  --brand-teal-soft: #e6f4ee;
-  --brand-gold: #c48b1c;
-  --brand-violet: #1e3a5f;
 
-  --destructive: #c81e30;
+  /* Distinct Multi-Tone Brand Accents */
+  --brand-teal: #0f766e;
+  --brand-teal-soft: #e0f2f1;
+  --brand-gold: #b47616;
+  --brand-gold-soft: #faf0dc;
+  --brand-violet: #1e3a5f;
+  --brand-violet-soft: #e4ecf5;
+  --brand-terracotta: #b84a27;
+
+  --destructive: #b91c2c;
   --destructive-foreground: #ffffff;
-  --border: #edf2ef;
-  --input: #d5e0da;
+  --border: #e5e4dc;
+  --input: #d2d4cb;
   --ring: #006a4e;
   --radius: 0.75rem;
 
-  /* Multi-tone Heritage Chart Palette */
+  /* Multi-Tone Editorial Chart Palette */
   --chart-1: #006a4e;
-  --chart-2: #d92638;
-  --chart-3: #c48b1c;
+  --chart-2: #c82333;
+  --chart-3: #b47616;
   --chart-4: #1e3a5f;
-  --chart-5: #445c52;
+  --chart-5: #0f766e;
 }
 
 .dark {
-  /* Deep Forest Obsidian Dark Mode — Luminous Bangladesh Emerald + Crimson Sun + Heritage Gold */
-  --background: #07130e;
-  --foreground: #ecf5f0;
-  --card: #0e1f18;
-  --card-foreground: #ecf5f0;
-  --popover: #0e1f18;
-  --popover-foreground: #ecf5f0;
+  /* Deep Sundarbans Obsidian — Calm Editorial Dark Mode with Refined Multi-Tone Accents (Zero Neon) */
+  --background: #09110e;
+  --foreground: #eef4f0;
+  --card: #111d18;
+  --card-foreground: #eef4f0;
+  --popover: #111d18;
+  --popover-foreground: #eef4f0;
 
-  --primary: #22c58b;
-  --primary-foreground: #04130d;
-  --secondary: #142b22;
-  --secondary-foreground: #d3ece0;
-  --muted: #10241c;
-  --muted-foreground: #8fa89c;
-  --accent: #f43f5e;
+  --primary: #2eb886;
+  --primary-foreground: #05140e;
+  --secondary: #142a21;
+  --secondary-foreground: #d2ebe0;
+  --muted: #16251f;
+  --muted-foreground: #93aba0;
+  --accent: #e84c5e;
   --accent-foreground: #ffffff;
-  --brand-teal: #22c58b;
-  --brand-teal-soft: #0f2d22;
-  --brand-gold: #eab308;
-  --brand-violet: #38bdf8;
 
-  --destructive: #f43f5e;
+  /* Distinct Luminous Editorial Brand Accents */
+  --brand-teal: #2dd4bf;
+  --brand-teal-soft: #102c2a;
+  --brand-gold: #e2a83b;
+  --brand-gold-soft: #2b2212;
+  --brand-violet: #6da4e8;
+  --brand-violet-soft: #142336;
+  --brand-terracotta: #e07a5f;
+
+  --destructive: #e84c5e;
   --destructive-foreground: #ffffff;
-  --border: #152921;
-  --input: #223f33;
-  --ring: #22c58b;
+  --border: #1b2e26;
+  --input: #253d33;
+  --ring: #2eb886;
 
-  --chart-1: #22c58b;
-  --chart-2: #f43f5e;
-  --chart-3: #eab308;
-  --chart-4: #38bdf8;
-  --chart-5: #8fa89c;
+  /* Multi-Tone Editorial Chart Palette */
+  --chart-1: #2eb886;
+  --chart-2: #e84c5e;
+  --chart-3: #e2a83b;
+  --chart-4: #6da4e8;
+  --chart-5: #2dd4bf;
 }

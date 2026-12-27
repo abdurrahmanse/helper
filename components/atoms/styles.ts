@@ -2,10 +2,10 @@ import type { AtomTone } from "@/components/atoms/types";
 
 export const statusPillToneClasses: Record<AtomTone, string> = {
   teal: "bg-brand-teal-soft text-brand-teal",
-  accent: "bg-accent/10 text-accent",
-  primary: "bg-primary/10 text-primary",
-  gold: "bg-brand-gold/10 text-brand-gold",
-  violet: "bg-brand-violet/10 text-brand-violet",
+  accent: "bg-accent/12 text-accent",
+  primary: "bg-secondary text-primary",
+  gold: "bg-brand-gold-soft text-brand-gold",
+  violet: "bg-brand-violet-soft text-brand-violet",
   muted: "bg-muted text-foreground",
   glass: "bg-white/15 text-white backdrop-blur-md",
   youtube: "bg-[#DC2626] text-white",
