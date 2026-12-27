@@ -1,6 +1,7 @@
 "use server";
 
 import { z } from "zod";
+import { sendDeskNotificationEmail } from "@/lib/notifications";
 
 const contactActionSchema = z.object({
   name: z.string().min(2),
@@ -20,8 +21,18 @@ export async function submitContactInquiry(payload: ContactPayload) {
     };
   }
 
-  // Hook point for Resend / email provider or CRM webhook:
-  // if (process.env.RESEND_API_KEY) { ... }
+  await sendDeskNotificationEmail({
+    subject: `[HELPER Contact] ${parsed.data.topic} — ${parsed.data.name}`,
+    replyTo: parsed.data.email,
+    text: [
+      `Name: ${parsed.data.name}`,
+      `Email: ${parsed.data.email}`,
+      `Topic: ${parsed.data.topic}`,
+      "",
+      parsed.data.message,
+    ].join("\n"),
+  });
+
   return {
     ok: true,
     message: `Thank you, ${parsed.data.name}! Your inquiry has been received by the HELPER desk.`,

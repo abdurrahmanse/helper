@@ -5,6 +5,7 @@ import {
   type AssessmentActionResult,
   type AssessmentFormValues,
 } from "@/modules/assessment/schema";
+import { sendDeskNotificationEmail } from "@/lib/notifications";
 
 export async function submitAssessmentAction(
   payload: AssessmentFormValues
@@ -18,12 +19,30 @@ export async function submitAssessmentAction(
     };
   }
 
-  // Simulated desk intake reference generation (replace with DB / CRM insert)
   const numericPin = String(Math.floor(100000 + Math.random() * 900000));
+  const referenceCode = `HLP-${numericPin}`;
+
+  await sendDeskNotificationEmail({
+    subject: `[HELPER Assessment ${referenceCode}] ${parsed.data.fullName} — ${parsed.data.targetCountry}`,
+    replyTo: parsed.data.email,
+    text: [
+      `Reference: ${referenceCode}`,
+      `Name: ${parsed.data.fullName}`,
+      `Email: ${parsed.data.email}`,
+      `WhatsApp: ${parsed.data.whatsapp}`,
+      `Profession: ${parsed.data.profession}`,
+      `Experience: ${parsed.data.experienceYears} years`,
+      `Target Country: ${parsed.data.targetCountry}`,
+      `English Level: ${parsed.data.englishLevel}`,
+      `Passport Ready: ${parsed.data.hasValidPassport ? "Yes" : "No"}`,
+      "",
+      parsed.data.notes || "(No additional notes)",
+    ].join("\n"),
+  });
 
   return {
     ok: true,
-    referenceCode: `HLP-${numericPin}`,
+    referenceCode,
     message: `Thank you, ${parsed.data.fullName}. The HELPER guidance desk received your ${parsed.data.targetCountry} roadmap request.`,
   };
 }
