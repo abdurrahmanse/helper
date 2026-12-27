@@ -1,5 +1,9 @@
 import type { Metadata } from "next";
-import { PageBanner, PageCtaBanner } from "@/components/shared";
+import {
+  PageBanner,
+  PageCtaBanner,
+  RelatedPagesStrip,
+} from "@/components/shared";
 import { Container } from "@/components/shared/container";
 import { AssessmentForm } from "@/modules/assessment/assessment-form";
 import { assessmentPageData } from "@/data";
@@ -29,6 +33,9 @@ export default function AssessmentPage() {
       <Container className="max-w-3xl py-12 sm:py-16">
         <AssessmentForm />
       </Container>
+      <RelatedPagesStrip
+        routes={["services", "documents", "cvGuide", "contact"]}
+      />
       <PageCtaBanner />
     </>
   );

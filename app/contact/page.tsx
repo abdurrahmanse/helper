@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { PageBanner } from "@/components/shared/page-banner";
+import { PageBanner, RelatedPagesStrip } from "@/components/shared";
 import { ContactSection } from "@/modules/marketing";
 import { contactPageData } from "@/data";
 
@@ -27,6 +27,7 @@ export default function ContactPage() {
         imageBadgeBn={banner.imageBadgeBn}
       />
       <ContactSection />
+      <RelatedPagesStrip routes={["services", "assessment", "videos", "about"]} />
     </>
   );
 }

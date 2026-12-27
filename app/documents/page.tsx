@@ -1,5 +1,9 @@
 import type { Metadata } from "next";
-import { PageBanner, PageCtaBanner } from "@/components/shared";
+import {
+  PageBanner,
+  PageCtaBanner,
+  RelatedPagesStrip,
+} from "@/components/shared";
 import { Container } from "@/components/shared/container";
 import {
   DocumentChecklistTracker,
@@ -33,6 +37,9 @@ export default function DocumentsPage() {
         <DocumentChecklistTracker />
         <ScamRedFlagChecker />
       </Container>
+      <RelatedPagesStrip
+        routes={["cvGuide", "services", "assessment", "contact"]}
+      />
       <PageCtaBanner />
     </>
   );

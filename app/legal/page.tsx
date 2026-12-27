@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { PageCtaBanner } from "@/components/shared";
+import { PageCtaBanner, RelatedPagesStrip } from "@/components/shared";
 import { LegalContentView } from "@/modules/marketing/legal-content-view";
 
 export const metadata: Metadata = {
@@ -12,6 +12,7 @@ export default function LegalPage() {
   return (
     <>
       <LegalContentView />
+      <RelatedPagesStrip routes={["about", "services", "documents", "contact"]} />
       <PageCtaBanner />
     </>
   );

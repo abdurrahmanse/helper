@@ -1,5 +1,9 @@
 import type { Metadata } from "next";
-import { PageBanner, PageCtaBanner } from "@/components/shared";
+import {
+  PageBanner,
+  PageCtaBanner,
+  RelatedPagesStrip,
+} from "@/components/shared";
 import { Container } from "@/components/shared/container";
 import { CvArchitectureStudio } from "@/modules/cv-guide/cv-architecture-studio";
 import { cvGuidePageData } from "@/data";
@@ -29,6 +33,9 @@ export default function CvGuidePage() {
       <Container className="py-12 sm:py-16">
         <CvArchitectureStudio />
       </Container>
+      <RelatedPagesStrip
+        routes={["documents", "services", "assessment", "contact"]}
+      />
       <PageCtaBanner />
     </>
   );
