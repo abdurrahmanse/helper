@@ -1,6 +1,6 @@
 import { API_ENDPOINTS } from "@/config/endpoints";
 import { apiGet, hasRemoteApi } from "@/lib/api-client";
-import { creatorChannels, videoGuides } from "@/data/videos";
+import { creatorChannels, videoGuides } from "@/data";
 import {
   creatorChannelsSchema,
   videoListSchema,

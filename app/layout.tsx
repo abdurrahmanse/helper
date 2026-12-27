@@ -7,10 +7,12 @@ import {
 } from "next/font/google";
 import { siteConfig } from "@/config/site";
 import { AppProviders } from "@/providers/app-providers";
-import { SiteHeader } from "@/components/layout/site-header";
-import { SiteFooter } from "@/components/layout/site-footer";
-import { WhatsAppFloat } from "@/components/layout/whatsapp-float";
-import { BackToTop } from "@/components/layout/back-to-top";
+import {
+  SiteHeader,
+  SiteFooter,
+  WhatsAppFloat,
+  BackToTop,
+} from "@/components/layout";
 import { JsonLd } from "@/components/shared/json-ld";
 import { AnalyticsSlot } from "@/components/shared/analytics-slot";
 import "./globals.css";

@@ -3,18 +3,18 @@ import assert from "node:assert/strict";
 import { existsSync } from "node:fs";
 import { join } from "node:path";
 import { APP_IMAGES } from "../constants/images.ts";
-import { siteJourneyPages } from "../data/journey.ts";
-import { legalPageContent } from "../data/legal.ts";
+import { siteJourneyPages } from "../data/pages/journey.ts";
+import { legalPageContent } from "../data/pages/legal.ts";
 import {
   documentChecklistData,
   scamRedFlagData,
   documentCategoryTabs,
-} from "../data/documents.ts";
-import { defaultCvSections, atsRuleItems } from "../data/cv-guide.ts";
+} from "../data/domains/documents.ts";
+import { defaultCvSections, atsRuleItems } from "../data/domains/cv-guide.ts";
 import {
   savingsCalculatorRegions,
   legalRouteTickerItems,
-} from "../data/tools-comparison.ts";
+} from "../data/pages/tools-comparison.ts";
 import {
   documentChecklistSchema,
   scamRedFlagListSchema,

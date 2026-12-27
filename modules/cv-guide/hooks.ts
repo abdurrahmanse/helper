@@ -2,7 +2,7 @@
 
 import { useQuery } from "@tanstack/react-query";
 import { queryKeys } from "@/lib/query-keys";
-import { atsRuleItems, defaultCvSections } from "@/data/cv-guide";
+import { atsRuleItems, defaultCvSections } from "@/data";
 import { cvGuideRepository } from "@/modules/cv-guide/repository";
 
 export function useCvGuideQuery() {

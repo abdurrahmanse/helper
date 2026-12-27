@@ -6,10 +6,10 @@ import { serviceListSchema } from "../modules/services/schema.ts";
 import { destinationListSchema } from "../modules/destinations/schema.ts";
 import { videoListSchema } from "../modules/media/schema.ts";
 import { professionListSchema } from "../modules/professions/schema.ts";
-import { serviceItems } from "../data/services.ts";
-import { destinationCorridors } from "../data/destinations.ts";
-import { videoGuides } from "../data/videos.ts";
-import { professionPathways } from "../data/professions.ts";
+import { serviceItems } from "../data/domains/services.ts";
+import { destinationCorridors } from "../data/domains/destinations.ts";
+import { videoGuides } from "../data/domains/videos.ts";
+import { professionPathways } from "../data/domains/professions.ts";
 
 describe("Zod schemas & data integrity", () => {
   it("validates a complete assessment submission", () => {

@@ -1,6 +1,6 @@
 import { API_ENDPOINTS } from "@/config/endpoints";
 import { apiGet, hasRemoteApi } from "@/lib/api-client";
-import { professionPathways } from "@/data/professions";
+import { professionPathways } from "@/data";
 import { professionListSchema } from "@/modules/professions/schema";
 import type { ProfessionPathway, ProfessionSector } from "@/modules/professions/types";
 

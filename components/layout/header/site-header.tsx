@@ -3,9 +3,9 @@
 import { BrandLogo } from "@/components/shared/brand-logo";
 import { Container } from "@/components/shared/container";
 import { ScrollProgress } from "@/components/motion/scroll-progress";
-import { BdTopRibbon } from "@/components/layout/bd-top-ribbon";
-import { HeaderNavLinks } from "@/components/layout/header-nav-links";
-import { HeaderActions } from "@/components/layout/header-actions";
+import { BdTopRibbon } from "@/components/layout/header/bd-top-ribbon";
+import { HeaderNavLinks } from "@/components/layout/header/header-nav-links";
+import { HeaderActions } from "@/components/layout/header/header-actions";
 import { useLocale } from "@/providers/locale-provider";
 
 export function SiteHeader() {

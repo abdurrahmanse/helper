@@ -17,7 +17,7 @@ import {
 } from "lucide-react";
 import { Container } from "@/components/shared/container";
 import type { RelatedPagesStripProps } from "@/components/shared/types";
-import { siteJourneyPages, type JourneyPageKey } from "@/data/journey";
+import { siteJourneyPages, type JourneyPageKey } from "@/data";
 import { APP_ROUTES } from "@/constants";
 import { useLocale } from "@/providers/locale-provider";
 

@@ -1,10 +1,10 @@
 import { API_ENDPOINTS } from "@/config/endpoints";
 import { apiGet, apiPost, hasRemoteApi } from "@/lib/api-client";
-import { founderProfileData } from "@/data/about-profile";
+import { founderProfileData } from "@/data";
 import {
   freeToolsShowcaseData,
   legalVsBrokerData,
-} from "@/data/tools-comparison";
+} from "@/data";
 import type { Locale } from "@/stores";
 import { submitContactInquiry } from "@/modules/marketing/actions";
 import {

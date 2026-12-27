@@ -2,7 +2,7 @@
 
 import { useVideosQuery } from "@/modules/media/hooks";
 import { VideoCard } from "@/modules/media/video-card";
-import { getCopy } from "@/data/i18n";
+import { getCopy } from "@/data";
 import { useLocale } from "@/providers/locale-provider";
 import {
   ActionButton,

@@ -10,7 +10,7 @@ helper/
 ├── components/              # Domain-agnostic reusable UI library
 │   ├── atoms/               # Micro UI primitives (StatusPill, StatTile, PlatformBadge, ChannelLinkButton, PlayButtonBadge, ArrowCircleBadge, FounderAvatarBadge)
 │   ├── cards/               # Reusable card primitives (MediaPosterCard, ChecklistCard, ImageOverlayTile)
-│   ├── layout/              # SiteHeader (BdTopRibbon, HeaderNavLinks, HeaderActions, MobileNavDrawer) & SiteFooter (FooterNav, FooterDisclaimer, FooterBottomBar)
+│   ├── layout/              # header/ (SiteHeader, Nav, Actions, Toggles), footer/ (SiteFooter, Nav, Disclaimer, BottomBar), floating/ (BackToTop, WhatsAppFloat)
 │   ├── motion/              # FadeIn, StaggerGroup, PageTransition, ScrollProgress
 │   ├── shared/              # Section, SectionHeader, Container, PageBanner (banner/*), BdFlagBackdrop (bd-patterns/*), RelatedPagesStrip, QueryBoundary, AnalyticsSlot
 │   ├── skeletons/           # PageLoadingShell & route/section skeleton loaders
@@ -24,7 +24,7 @@ helper/
 │   ├── documents/           # Persistent document tracker & scam red-flag checker
 │   ├── cv-guide/            # Drag-and-drop ATS CV studio & readiness scorer
 │   └── assessment/          # Bilingual free readiness assessment form & server action
-├── data/                    # Single source of truth for all bilingual content & domain seed data
+├── data/                    # domains/ (services, professions, destinations, documents, videos, cv-guide) & pages/ (about-profile, legal, visual-pages, tools-comparison, journey, i18n)
 ├── styles/                  # Modular CSS layers (tokens.css, theme.css, base.css, typography.css, animations.css)
 ├── constants/               # Centralized image asset paths (APP_IMAGES) & route builders (APP_ROUTES)
 ├── config/                  # Site config, navigation, REST API endpoints (API_ENDPOINTS)

@@ -3,9 +3,9 @@
 import { BrandLogo } from "@/components/shared/brand-logo";
 import { BdFlagBackdrop } from "@/components/shared/bd-flag-backdrop";
 import { Container } from "@/components/shared/container";
-import { FooterNav } from "@/components/layout/footer-nav";
-import { FooterDisclaimer } from "@/components/layout/footer-disclaimer";
-import { FooterBottomBar } from "@/components/layout/footer-bottom-bar";
+import { FooterNav } from "@/components/layout/footer/footer-nav";
+import { FooterDisclaimer } from "@/components/layout/footer/footer-disclaimer";
+import { FooterBottomBar } from "@/components/layout/footer/footer-bottom-bar";
 import { getCopy } from "@/data";
 import { useLocale } from "@/providers/locale-provider";
 

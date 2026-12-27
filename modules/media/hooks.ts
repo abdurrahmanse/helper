@@ -2,7 +2,7 @@
 
 import { keepPreviousData, useQuery } from "@tanstack/react-query";
 import { queryKeys } from "@/lib/query-keys";
-import { creatorChannels, videoGuides } from "@/data/videos";
+import { creatorChannels, videoGuides } from "@/data";
 import { mediaRepository } from "@/modules/media/repository";
 import type { VideoPlatform } from "@/modules/media/types";
 

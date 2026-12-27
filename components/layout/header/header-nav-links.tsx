@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { motion } from "framer-motion";
 import { mainNavItems } from "@/config/navigation";
-import { NavIcon } from "@/components/layout/nav-icon";
+import { NavIcon } from "@/components/layout/header/nav-icon";
 import { cn } from "@/lib/utils";
 
 export function HeaderNavLinks({ isBn }: { isBn: boolean }) {

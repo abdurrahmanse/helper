@@ -1,7 +1,7 @@
 export { DocumentChecklistTracker } from "@/modules/documents/document-checklist-tracker";
 export { DocumentChecklistRow } from "@/modules/documents/document-checklist-row";
 export { ScamRedFlagChecker } from "@/modules/documents/scam-red-flag-checker";
-export { documentChecklistData, scamRedFlagData } from "@/data/documents";
+export { documentChecklistData, scamRedFlagData } from "@/data";
 export { documentsRepository } from "@/modules/documents/repository";
 export {
   useDocumentsQuery,

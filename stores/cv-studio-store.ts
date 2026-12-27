@@ -2,7 +2,7 @@
 
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
-import { defaultCvSections } from "@/data/cv-guide";
+import { defaultCvSections } from "@/data";
 import type { CvStudioState } from "@/stores/types";
 
 export const useCvStudioStore = create<CvStudioState>()(

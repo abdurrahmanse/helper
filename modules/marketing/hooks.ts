@@ -3,11 +3,11 @@
 import { useMutation, useQuery } from "@tanstack/react-query";
 import { toast } from "sonner";
 import { queryKeys } from "@/lib/query-keys";
-import { founderProfileData } from "@/data/about-profile";
+import { founderProfileData } from "@/data";
 import {
   freeToolsShowcaseData,
   legalVsBrokerData,
-} from "@/data/tools-comparison";
+} from "@/data";
 import type { Locale } from "@/stores";
 import {
   contactRepository,

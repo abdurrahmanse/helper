@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { mainNavItems } from "@/config/navigation";
 import { APP_ROUTES } from "@/constants";
-import { NavIcon } from "@/components/layout/nav-icon";
+import { NavIcon } from "@/components/layout/header/nav-icon";
 import { SocialLinksBar } from "@/components/shared/social-links-bar";
 
 export function FooterNav({

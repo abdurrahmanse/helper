@@ -2,9 +2,9 @@
 
 import { Mail } from "lucide-react";
 import { ActionButton } from "@/components/shared/action-button";
-import { LocaleToggle } from "@/components/layout/locale-toggle";
-import { ThemeToggle } from "@/components/layout/theme-toggle";
-import { MobileNavDrawer } from "@/components/layout/mobile-nav-drawer";
+import { LocaleToggle } from "@/components/layout/header/locale-toggle";
+import { ThemeToggle } from "@/components/layout/header/theme-toggle";
+import { MobileNavDrawer } from "@/components/layout/header/mobile-nav-drawer";
 import { APP_ROUTES } from "@/constants";
 
 export function HeaderActions({ isBn }: { isBn: boolean }) {

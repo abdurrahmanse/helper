@@ -1,6 +1,6 @@
 import { API_ENDPOINTS } from "@/config/endpoints";
 import { apiGet, hasRemoteApi } from "@/lib/api-client";
-import { destinationCorridors } from "@/data/destinations";
+import { destinationCorridors } from "@/data";
 import { destinationListSchema } from "@/modules/destinations/schema";
 import type { DestinationCorridor } from "@/modules/destinations/types";
 

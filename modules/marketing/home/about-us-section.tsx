@@ -8,7 +8,7 @@ import {
   TrendingUp,
   UserCheck,
 } from "lucide-react";
-import { getCopy } from "@/data/i18n";
+import { getCopy } from "@/data";
 import { useLocale } from "@/providers/locale-provider";
 import { AboutFounderCollage } from "@/modules/marketing/home/about-founder-collage";
 import {

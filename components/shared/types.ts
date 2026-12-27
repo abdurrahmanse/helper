@@ -141,7 +141,7 @@ export interface VisualFrameProps {
 }
 
 export interface RelatedPagesStripProps {
-  routes: readonly import("@/data/journey").JourneyPageKey[];
+  routes: readonly import("@/data/pages/journey").JourneyPageKey[];
   title?: string;
   titleBn?: string;
   showHomeLink?: boolean;

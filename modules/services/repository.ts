@@ -1,6 +1,6 @@
 import { API_ENDPOINTS } from "@/config/endpoints";
 import { apiGet, hasRemoteApi } from "@/lib/api-client";
-import { serviceItems } from "@/data/services";
+import { serviceItems } from "@/data";
 import { serviceItemSchema, serviceListSchema } from "@/modules/services/schema";
 import type { ServiceItem } from "@/modules/services/types";
 

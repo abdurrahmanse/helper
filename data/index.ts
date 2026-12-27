@@ -1,28 +1,32 @@
-export { translations, getCopy } from "@/data/i18n";
+export { translations, getCopy } from "@/data/pages/i18n";
 export {
   serviceItems,
   getServiceById,
   serviceVisualPillars,
   serviceCategoryLabels,
-} from "@/data/services";
-export { professionPathways, professionSectorMedia } from "@/data/professions";
+} from "@/data/domains/services";
+export {
+  professionPathways,
+  professionSectorMedia,
+} from "@/data/domains/professions";
 export {
   destinationCorridors,
   destinationCorridorImages,
-} from "@/data/destinations";
-export { creatorChannels, videoGuides } from "@/data/videos";
+} from "@/data/domains/destinations";
+export { creatorChannels, videoGuides } from "@/data/domains/videos";
 export {
   documentChecklistData,
+  scamRedFlagData,
   documentCategoryTabs,
-} from "@/data/documents";
-export { defaultCvSections, atsRuleItems } from "@/data/cv-guide";
+} from "@/data/domains/documents";
+export { defaultCvSections, atsRuleItems } from "@/data/domains/cv-guide";
 export {
   founderProfileData,
   founderServiceCardVisuals,
   founderPrincipleVisuals,
-} from "@/data/about-profile";
-export { legalPageContent } from "@/data/legal";
-export { siteJourneyPages, type JourneyPageKey } from "@/data/journey";
+} from "@/data/pages/about-profile";
+export { legalPageContent } from "@/data/pages/legal";
+export { siteJourneyPages, type JourneyPageKey } from "@/data/pages/journey";
 export {
   servicesPageData,
   professionsPageData,
@@ -32,10 +36,10 @@ export {
   documentsPageData,
   assessmentPageData,
   contactPageData,
-} from "@/data/visual-pages";
+} from "@/data/pages/visual-pages";
 export {
   freeToolsShowcaseData,
   legalVsBrokerData,
   savingsCalculatorRegions,
   legalRouteTickerItems,
-} from "@/data/tools-comparison";
+} from "@/data/pages/tools-comparison";

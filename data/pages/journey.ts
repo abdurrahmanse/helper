@@ -1,4 +1,4 @@
-import { APP_ROUTES } from "../constants/routes.ts";
+import { APP_ROUTES } from "../../constants/routes.ts";
 
 export type JourneyPageKey =
   | "home"

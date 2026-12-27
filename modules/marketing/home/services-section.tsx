@@ -1,6 +1,6 @@
 "use client";
 
-import { getCopy } from "@/data/i18n";
+import { getCopy } from "@/data";
 import { useLocale } from "@/providers/locale-provider";
 import { useServicesQuery, ServiceCard } from "@/modules/services";
 import {

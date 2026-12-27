@@ -5,7 +5,7 @@ import { queryKeys } from "@/lib/query-keys";
 import {
   documentChecklistData,
   scamRedFlagData,
-} from "@/data/documents";
+} from "@/data";
 import { documentsRepository } from "@/modules/documents/repository";
 
 export function useDocumentsQuery() {

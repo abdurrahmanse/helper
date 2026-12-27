@@ -6,7 +6,7 @@ import { ArrowUpRight, Mail, Menu } from "lucide-react";
 import { mainNavItems } from "@/config/navigation";
 import { cn } from "@/lib/utils";
 import { useLocale } from "@/providers/locale-provider";
-import { NavIcon } from "@/components/layout/nav-icon";
+import { NavIcon } from "@/components/layout/header/nav-icon";
 import { BdFlagIcon } from "@/components/shared/bd-flag-backdrop";
 import { Button } from "@/components/ui/button";
 import {
