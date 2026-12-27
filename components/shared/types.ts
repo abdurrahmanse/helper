@@ -139,3 +139,10 @@ export interface VisualFrameProps {
   priority?: boolean;
   className?: string;
 }
+
+export interface RelatedPagesStripProps {
+  routes: readonly import("@/data/journey").JourneyPageKey[];
+  title?: string;
+  titleBn?: string;
+  showHomeLink?: boolean;
+}

@@ -22,6 +22,7 @@ export {
   founderPrincipleVisuals,
 } from "@/data/about-profile";
 export { legalPageContent } from "@/data/legal";
+export { siteJourneyPages, type JourneyPageKey } from "@/data/journey";
 export {
   servicesPageData,
   professionsPageData,

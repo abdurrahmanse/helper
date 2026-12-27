@@ -3,6 +3,7 @@ export { Section } from "@/components/shared/section";
 export { SectionHeader } from "@/components/shared/section-header";
 export { PageBanner } from "@/components/shared/page-banner";
 export { PageCtaBanner } from "@/components/shared/page-cta-banner";
+export { RelatedPagesStrip } from "@/components/shared/related-pages-strip";
 export { VisualFrame } from "@/components/shared/visual-frame";
 export { IconBox } from "@/components/shared/icon-box";
 export { ActionButton } from "@/components/shared/action-button";
