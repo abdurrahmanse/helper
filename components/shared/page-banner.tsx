@@ -12,7 +12,7 @@ import type {
   PageBannerProps,
   PageBannerVariant,
 } from "@/components/shared/types";
-import { useLocale } from "@/providers/locale-provider";
+import { useI18n } from "@/providers/locale-provider";
 
 export type { PageBannerVariant };
 
@@ -30,8 +30,7 @@ export function PageBanner({
   imageBadgeBn,
   children,
 }: PageBannerProps) {
-  const { locale } = useLocale();
-  const isBn = locale === "bn";
+  const { isBn, t } = useI18n();
   const cfg = pageBannerVariantStyles[variant];
 
   const resolvedEyebrow = isBn && eyebrowBn ? eyebrowBn : eyebrow;
@@ -59,7 +58,7 @@ export function PageBanner({
                 className="inline-flex items-center gap-1 rounded-full bg-background/90 px-2.5 py-1 text-[11px] font-medium text-muted-foreground transition-colors hover:text-primary"
               >
                 <Home className="h-3 w-3" />
-                {isBn ? "হোম" : "Home"}
+                {t("common.home")}
               </Link>
               <ChevronRight className="h-3.5 w-3.5 text-muted-foreground/60" />
               <span className="inline-flex items-center gap-1.5 rounded-full bg-brand-teal-soft px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-brand-teal">
@@ -71,7 +70,7 @@ export function PageBanner({
             <h1 className="type-hero text-foreground">{resolvedTitle}</h1>
             <p className="type-lead max-w-xl">{resolvedDescription}</p>
 
-            <PageBannerExtras variant={variant} isBn={isBn} />
+            <PageBannerExtras variant={variant} />
             {children && <div className="pt-2">{children}</div>}
           </motion.div>
 
@@ -84,7 +83,6 @@ export function PageBanner({
             >
               <PageBannerVisual
                 variant={variant}
-                isBn={isBn}
                 imageSrc={imageSrc}
                 imageAlt={imageAlt ?? resolvedTitle}
                 badge={resolvedBadge}

@@ -4,8 +4,11 @@ import Image from "next/image";
 import { Play } from "lucide-react";
 import { PlayButtonBadge, StatusPill } from "@/components/atoms";
 import { APP_IMAGES } from "@/constants";
+import { useI18n } from "@/providers/locale-provider";
 
-export function VideosBannerVisual({ isBn }: { isBn: boolean }) {
+export function VideosBannerVisual() {
+  const { t } = useI18n();
+
   return (
     <div className="relative aspect-16/10 overflow-hidden rounded-3xl bg-[#0D1117]">
       <Image
@@ -23,7 +26,7 @@ export function VideosBannerVisual({ isBn }: { isBn: boolean }) {
         icon={<Play className="h-3 w-3 fill-current" />}
         className="absolute left-4 top-4"
       >
-        {isBn ? "ফ্রি ভিডিও গাইড" : "Free Video Guides"}
+        {t("banners.videos.freeGuides")}
       </StatusPill>
       <div className="absolute inset-0 flex items-center justify-center">
         <PlayButtonBadge size="lg" />

@@ -6,11 +6,8 @@ import { ScrollProgress } from "@/components/motion/scroll-progress";
 import { BdTopRibbon } from "@/components/layout/header/bd-top-ribbon";
 import { HeaderNavLinks } from "@/components/layout/header/header-nav-links";
 import { HeaderActions } from "@/components/layout/header/header-actions";
-import { useLocale } from "@/providers/locale-provider";
 
 export function SiteHeader() {
-  const { isBn } = useLocale();
-
   return (
     <>
       <ScrollProgress />
@@ -18,8 +15,8 @@ export function SiteHeader() {
         <BdTopRibbon />
         <Container className="flex h-16 items-center justify-between gap-2 sm:gap-4">
           <BrandLogo />
-          <HeaderNavLinks isBn={isBn} />
-          <HeaderActions isBn={isBn} />
+          <HeaderNavLinks />
+          <HeaderActions />
         </Container>
       </header>
     </>

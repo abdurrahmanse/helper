@@ -5,10 +5,12 @@ import { usePathname } from "next/navigation";
 import { motion } from "framer-motion";
 import { mainNavItems } from "@/config/navigation";
 import { NavIcon } from "@/components/layout/header/nav-icon";
+import { useI18n } from "@/providers/locale-provider";
 import { cn } from "@/lib/utils";
 
-export function HeaderNavLinks({ isBn }: { isBn: boolean }) {
+export function HeaderNavLinks() {
   const pathname = usePathname();
+  const { localize } = useI18n();
 
   return (
     <nav
@@ -40,7 +42,7 @@ export function HeaderNavLinks({ isBn }: { isBn: boolean }) {
             )}
             <span className="relative z-10 inline-flex items-center gap-1.5">
               <NavIcon name={item.icon} />
-              {isBn ? item.labelBn : item.label}
+              {localize(item as unknown as Record<string, unknown>, "label")}
             </span>
           </Link>
         );

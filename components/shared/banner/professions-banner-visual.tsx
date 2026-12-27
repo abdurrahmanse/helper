@@ -3,8 +3,11 @@
 import { Briefcase, Stethoscope } from "lucide-react";
 import { ImageOverlayTile } from "@/components/cards";
 import { APP_IMAGES } from "@/constants";
+import { useI18n } from "@/providers/locale-provider";
 
-export function ProfessionsBannerVisual({ isBn }: { isBn: boolean }) {
+export function ProfessionsBannerVisual() {
+  const { t } = useI18n();
+
   return (
     <div className="grid grid-cols-2 gap-3.5">
       <ImageOverlayTile
@@ -16,7 +19,7 @@ export function ProfessionsBannerVisual({ isBn }: { isBn: boolean }) {
       >
         <span className="absolute bottom-3 left-3 inline-flex items-center gap-1 rounded-full bg-brand-teal px-2.5 py-1 text-[10px] font-bold text-white">
           <Stethoscope className="h-3 w-3" />
-          {isBn ? "হেলথকেয়ার" : "Healthcare"}
+          {t("banners.professions.healthcare")}
         </span>
       </ImageOverlayTile>
 
@@ -28,7 +31,7 @@ export function ProfessionsBannerVisual({ isBn }: { isBn: boolean }) {
       >
         <span className="absolute bottom-3 left-3 inline-flex items-center gap-1 rounded-full bg-accent px-2.5 py-1 text-[10px] font-bold text-white">
           <Briefcase className="h-3 w-3" />
-          {isBn ? "ইঞ্জিনিয়ারিং ও টেক" : "Eng & Tech"}
+          {t("banners.professions.engTechShort")}
         </span>
       </ImageOverlayTile>
     </div>

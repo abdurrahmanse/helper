@@ -2,21 +2,25 @@
 
 import { MapPin } from "lucide-react";
 import { StatusPill, type AtomTone } from "@/components/atoms";
+import { useI18n } from "@/providers/locale-provider";
+import type { DictionaryKey } from "@/i18n";
 
-export function DestinationsBannerExtras({ isBn }: { isBn: boolean }) {
-  const regions: { label: string; tone: AtomTone }[] = [
-    { label: isBn ? "ইউরোপ" : "Europe", tone: "primary" },
-    { label: isBn ? "মধ্যপ্রাচ্য" : "Middle East", tone: "accent" },
-    { label: isBn ? "উত্তর আমেরিকা" : "North America", tone: "teal" },
-    { label: isBn ? "এশিয়া-প্যাসিফিক" : "Asia-Pacific", tone: "gold" },
-    { label: isBn ? "+ যেকোনো দেশ" : "+ Any Country", tone: "violet" },
-  ];
+const regionChips: { key: DictionaryKey; tone: AtomTone }[] = [
+  { key: "banners.destinations.europe", tone: "primary" },
+  { key: "banners.destinations.middleEast", tone: "accent" },
+  { key: "banners.destinations.northAmerica", tone: "teal" },
+  { key: "banners.destinations.asiaPacific", tone: "gold" },
+  { key: "banners.destinations.anyCountry", tone: "violet" },
+];
+
+export function DestinationsBannerExtras() {
+  const { t } = useI18n();
 
   return (
     <div className="flex flex-wrap gap-2 pt-1">
-      {regions.map((r) => (
-        <StatusPill key={r.label} tone={r.tone} icon={<MapPin className="h-3 w-3" />}>
-          {r.label}
+      {regionChips.map((r) => (
+        <StatusPill key={r.key} tone={r.tone} icon={<MapPin className="h-3 w-3" />}>
+          {t(r.key)}
         </StatusPill>
       ))}
     </div>

@@ -1,9 +1,8 @@
 "use client";
 
 import * as React from "react";
-import { useQuery } from "@tanstack/react-query";
 import { useMounted } from "@/hooks";
-import { queryKeys } from "@/lib/query-keys";
+import { hasRemoteApi } from "@/lib/api-client";
 import {
   DEFAULT_LOCALE,
   LOCALE_META,
@@ -17,6 +16,7 @@ import {
   syncLocalePersistence,
   translate,
   type BilingualPair,
+  type Dictionary,
   type DictionaryKey,
   type Locale,
   type TranslateParams,
@@ -25,14 +25,43 @@ import { useAppPreferencesStore } from "@/stores/app-preferences-store";
 
 export type { Locale };
 
+const DictionaryContext = React.createContext<Dictionary | null>(null);
+
 export function LocaleProvider({ children }: { children: React.ReactNode }) {
   const locale = useAppPreferencesStore((s) => s.locale);
+  const [remoteDict, setRemoteDict] = React.useState<
+    Partial<Record<Locale, Dictionary>>
+  >({});
 
   React.useEffect(() => {
     syncLocalePersistence(locale);
-  }, [locale]);
 
-  return <>{children}</>;
+    if (!hasRemoteApi || remoteDict[locale]) return;
+
+    let cancelled = false;
+    void i18nRepository
+      .getDictionary(locale)
+      .then((dict) => {
+        if (!cancelled) {
+          setRemoteDict((prev) => ({ ...prev, [locale]: dict }));
+        }
+      })
+      .catch(() => {
+        // Fallback silently to local dictionary
+      });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [locale, remoteDict]);
+
+  const activeDictionary = remoteDict[locale] ?? localDictionaries[locale];
+
+  return (
+    <DictionaryContext.Provider value={activeDictionary}>
+      {children}
+    </DictionaryContext.Provider>
+  );
 }
 
 /**
@@ -45,15 +74,13 @@ export function useI18n() {
   const storedLocale = useAppPreferencesStore((s) => s.locale);
   const setLocale = useAppPreferencesStore((s) => s.setLocale);
   const toggleLocale = useAppPreferencesStore((s) => s.toggleLocale);
+  const contextDict = React.useContext(DictionaryContext);
+
   const locale: Locale = mounted ? storedLocale : DEFAULT_LOCALE;
   const isBn = locale === "bn";
-
-  const { data: dictionary = localDictionaries[locale] } = useQuery({
-    queryKey: queryKeys.i18n.dictionary(locale),
-    queryFn: () => i18nRepository.getDictionary(locale),
-    initialData: localDictionaries[locale],
-    staleTime: 1000 * 60 * 30,
-  });
+  const dictionary = mounted
+    ? (contextDict ?? localDictionaries[locale])
+    : localDictionaries[DEFAULT_LOCALE];
 
   return {
     locale,

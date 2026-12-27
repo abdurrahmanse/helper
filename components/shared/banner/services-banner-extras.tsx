@@ -2,29 +2,32 @@
 
 import { FileCheck2, ShieldCheck, Stamp } from "lucide-react";
 import { StatTile } from "@/components/atoms";
+import { useI18n } from "@/providers/locale-provider";
 
-export function ServicesBannerExtras({ isBn }: { isBn: boolean }) {
+export function ServicesBannerExtras() {
+  const { t } = useI18n();
+
   return (
     <div className="grid grid-cols-1 gap-2.5 pt-2 xs:grid-cols-3 sm:gap-3">
       <StatTile
-        value={isBn ? "৬টি" : "6"}
-        label={isBn ? "সার্ভিস ট্র্যাক" : "Service Tracks"}
+        value={t("banners.services.tracksValue")}
+        label={t("banners.services.tracksLabel")}
         icon={<FileCheck2 className="h-4 w-4" />}
-        iconClassName="bg-brand-teal/10 text-brand-teal"
+        iconClassName="bg-brand-teal-soft text-brand-teal"
         valueClassName="text-brand-teal"
       />
       <StatTile
-        value={isBn ? "১০০%" : "100%"}
-        label={isBn ? "লিগ্যাল প্রসেস" : "Legal Process"}
+        value={t("banners.services.legalValue")}
+        label={t("banners.services.legalLabel")}
         icon={<ShieldCheck className="h-4 w-4" />}
-        iconClassName="bg-primary/10 text-primary"
+        iconClassName="bg-secondary text-primary"
         valueClassName="text-primary"
       />
       <StatTile
-        value={isBn ? "০৳" : "$0"}
-        label={isBn ? "দালাল ফি" : "Broker Fees"}
+        value={t("banners.services.feeValue")}
+        label={t("banners.services.feeLabel")}
         icon={<Stamp className="h-4 w-4" />}
-        iconClassName="bg-accent/10 text-accent"
+        iconClassName="bg-accent/12 text-accent"
         valueClassName="text-accent"
       />
     </div>

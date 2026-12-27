@@ -3,7 +3,7 @@
 import * as React from "react";
 import { useTheme } from "next-themes";
 import { Monitor, Moon, Sun } from "lucide-react";
-import { useLocale } from "@/providers/locale-provider";
+import { useI18n } from "@/providers/locale-provider";
 import { Button } from "@/components/ui/button";
 import {
   DropdownMenu,
@@ -20,8 +20,7 @@ type ViewTransitionDocument = Document & {
 
 export function ThemeToggle() {
   const { setTheme } = useTheme();
-  const { locale } = useLocale();
-  const isBn = locale === "bn";
+  const { t } = useI18n();
   const triggerRef = React.useRef<HTMLButtonElement>(null);
 
   const switchThemeWithAnimation = (nextTheme: "light" | "dark" | "system") => {
@@ -89,15 +88,15 @@ export function ThemeToggle() {
       <DropdownMenuContent align="end">
         <DropdownMenuItem onClick={() => switchThemeWithAnimation("light")}>
           <Sun className="h-4 w-4 text-amber-500" />
-          {isBn ? "লাইট" : "Light"}
+          {t("theme.light")}
         </DropdownMenuItem>
         <DropdownMenuItem onClick={() => switchThemeWithAnimation("dark")}>
           <Moon className="h-4 w-4 text-primary" />
-          {isBn ? "ডার্ক" : "Dark"}
+          {t("theme.dark")}
         </DropdownMenuItem>
         <DropdownMenuItem onClick={() => switchThemeWithAnimation("system")}>
           <Monitor className="h-4 w-4 text-muted-foreground" />
-          {isBn ? "সিস্টেম" : "System"}
+          {t("theme.system")}
         </DropdownMenuItem>
       </DropdownMenuContent>
     </DropdownMenu>

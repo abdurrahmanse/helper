@@ -3,20 +3,23 @@
 import { TrendingUp } from "lucide-react";
 import { ChannelLinkButton, StatusPill } from "@/components/atoms";
 import { creatorChannels } from "@/data";
+import { useI18n } from "@/providers/locale-provider";
 
-export function VideosBannerExtras({ isBn }: { isBn: boolean }) {
+export function VideosBannerExtras() {
+  const { t } = useI18n();
+
   return (
     <div className="flex flex-wrap items-center gap-3 pt-1">
       <ChannelLinkButton
         platform="youtube"
         href={creatorChannels.youtube.url}
-        label={isBn ? "ইউটিউব চ্যানেল" : "YouTube Channel"}
+        label={t("banners.videos.youtubeChannel")}
         size="md"
       />
       <ChannelLinkButton
         platform="facebook"
         href={creatorChannels.facebook.url}
-        label={isBn ? "ফেসবুক পেজ" : "Facebook Page"}
+        label={t("banners.videos.facebookPage")}
         size="md"
       />
       <StatusPill
@@ -24,7 +27,7 @@ export function VideosBannerExtras({ isBn }: { isBn: boolean }) {
         icon={<TrendingUp className="h-3.5 w-3.5 text-brand-teal" />}
         className="py-2"
       >
-        {isBn ? "১৭০K+ ভিউ" : "170K+ Views"}
+        {t("banners.videos.viewsBadge")}
       </StatusPill>
     </div>
   );

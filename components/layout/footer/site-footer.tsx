@@ -7,10 +7,10 @@ import { FooterNav } from "@/components/layout/footer/footer-nav";
 import { FooterDisclaimer } from "@/components/layout/footer/footer-disclaimer";
 import { FooterBottomBar } from "@/components/layout/footer/footer-bottom-bar";
 import { getCopy } from "@/data";
-import { useLocale } from "@/providers/locale-provider";
+import { useI18n } from "@/providers/locale-provider";
 
 export function SiteFooter() {
-  const { locale, isBn } = useLocale();
+  const { locale } = useI18n();
   const copy = getCopy(locale);
 
   return (
@@ -24,7 +24,7 @@ export function SiteFooter() {
               {copy.footer.subtitle}
             </p>
           </div>
-          <FooterNav contactLabel={copy.footer.contactLabel} isBn={isBn} />
+          <FooterNav contactLabel={copy.footer.contactLabel} />
         </div>
 
         <FooterDisclaimer text={copy.about.disclaimer} />
@@ -33,7 +33,6 @@ export function SiteFooter() {
           copyright={copy.footer.copyright}
           cvToolLabel={copy.footer.cvTool}
           docToolLabel={copy.footer.docTool}
-          isBn={isBn}
         />
       </Container>
     </footer>

@@ -1,32 +1,32 @@
 "use client";
 
 import type { PageBannerVariant } from "@/components/shared/types";
-import { ServicesBannerExtras } from "@/components/shared/banner/services-banner-extras";
-import { ProfessionsBannerExtras } from "@/components/shared/banner/professions-banner-extras";
-import { DestinationsBannerExtras } from "@/components/shared/banner/destinations-banner-extras";
-import { VideosBannerExtras } from "@/components/shared/banner/videos-banner-extras";
-import { ContactBannerExtras } from "@/components/shared/banner/contact-banner-extras";
-import { DefaultBannerExtras } from "@/components/shared/banner/default-banner-extras";
+import {
+  ServicesBannerExtras,
+  ProfessionsBannerExtras,
+  DestinationsBannerExtras,
+  VideosBannerExtras,
+  ContactBannerExtras,
+  DefaultBannerExtras,
+} from "@/components/shared/banner";
 
 export function PageBannerExtras({
   variant,
-  isBn,
 }: {
   variant: PageBannerVariant;
-  isBn: boolean;
 }) {
   switch (variant) {
     case "services":
-      return <ServicesBannerExtras isBn={isBn} />;
+      return <ServicesBannerExtras />;
     case "professions":
-      return <ProfessionsBannerExtras isBn={isBn} />;
+      return <ProfessionsBannerExtras />;
     case "destinations":
-      return <DestinationsBannerExtras isBn={isBn} />;
+      return <DestinationsBannerExtras />;
     case "videos":
-      return <VideosBannerExtras isBn={isBn} />;
+      return <VideosBannerExtras />;
     case "contact":
-      return <ContactBannerExtras isBn={isBn} />;
+      return <ContactBannerExtras />;
     default:
-      return <DefaultBannerExtras isBn={isBn} />;
+      return <DefaultBannerExtras />;
   }
 }

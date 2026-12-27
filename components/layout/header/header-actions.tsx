@@ -6,8 +6,11 @@ import { LocaleToggle } from "@/components/layout/header/locale-toggle";
 import { ThemeToggle } from "@/components/layout/header/theme-toggle";
 import { MobileNavDrawer } from "@/components/layout/header/mobile-nav-drawer";
 import { APP_ROUTES } from "@/constants";
+import { useI18n } from "@/providers/locale-provider";
 
-export function HeaderActions({ isBn }: { isBn: boolean }) {
+export function HeaderActions() {
+  const { t } = useI18n();
+
   return (
     <div className="flex items-center gap-1.5 sm:gap-2">
       <LocaleToggle />
@@ -19,7 +22,7 @@ export function HeaderActions({ isBn }: { isBn: boolean }) {
         className="hidden px-4 sm:inline-flex"
       >
         <Mail className="h-3.5 w-3.5" />
-        {isBn ? "যোগাযোগ" : "Contact"}
+        {t("common.contact")}
       </ActionButton>
       <MobileNavDrawer />
     </div>

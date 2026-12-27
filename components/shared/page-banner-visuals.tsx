@@ -1,31 +1,32 @@
 "use client";
 
 import type { PageBannerVisualProps } from "@/components/shared/types";
-import { ServicesBannerVisual } from "@/components/shared/banner/services-banner-visual";
-import { ProfessionsBannerVisual } from "@/components/shared/banner/professions-banner-visual";
-import { DestinationsBannerVisual } from "@/components/shared/banner/destinations-banner-visual";
-import { VideosBannerVisual } from "@/components/shared/banner/videos-banner-visual";
-import { ContactBannerVisual } from "@/components/shared/banner/contact-banner-visual";
-import { DefaultBannerVisual } from "@/components/shared/banner/default-banner-visual";
+import {
+  ServicesBannerVisual,
+  ProfessionsBannerVisual,
+  DestinationsBannerVisual,
+  VideosBannerVisual,
+  ContactBannerVisual,
+  DefaultBannerVisual,
+} from "@/components/shared/banner";
 
 export function PageBannerVisual({
   variant,
-  isBn,
   imageSrc,
   imageAlt,
   badge,
-}: PageBannerVisualProps) {
+}: Omit<PageBannerVisualProps, "isBn">) {
   switch (variant) {
     case "services":
-      return <ServicesBannerVisual isBn={isBn} />;
+      return <ServicesBannerVisual />;
     case "professions":
-      return <ProfessionsBannerVisual isBn={isBn} />;
+      return <ProfessionsBannerVisual />;
     case "destinations":
-      return <DestinationsBannerVisual isBn={isBn} />;
+      return <DestinationsBannerVisual />;
     case "videos":
-      return <VideosBannerVisual isBn={isBn} />;
+      return <VideosBannerVisual />;
     case "contact":
-      return <ContactBannerVisual isBn={isBn} />;
+      return <ContactBannerVisual />;
     default:
       return imageSrc ? (
         <DefaultBannerVisual

@@ -19,7 +19,7 @@ import { Container } from "@/components/shared/container";
 import type { RelatedPagesStripProps } from "@/components/shared/types";
 import { siteJourneyPages, type JourneyPageKey } from "@/data";
 import { APP_ROUTES } from "@/constants";
-import { useLocale } from "@/providers/locale-provider";
+import { useI18n } from "@/providers/locale-provider";
 
 const pageIcons: Record<JourneyPageKey, typeof Layers> = {
   home: Home,
@@ -45,18 +45,23 @@ const toneIconClasses = {
 
 export function RelatedPagesStrip({
   routes,
-  title = "Continue Exploring",
-  titleBn = "পরবর্তী ধাপ — আরও দেখুন",
+  title,
+  titleBn,
   showHomeLink = true,
 }: RelatedPagesStripProps) {
-  const { isBn } = useLocale();
+  const { isBn, t, localize } = useI18n();
+  const heading = title
+    ? isBn && titleBn
+      ? titleBn
+      : title
+    : t("common.continueExploring");
 
   return (
     <section className="bg-muted/40 py-12 sm:py-14">
       <Container className="space-y-6">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <h2 className="font-display text-lg font-bold text-foreground sm:text-xl">
-            {isBn ? titleBn : title}
+            {heading}
           </h2>
           {showHomeLink && (
             <Link
@@ -64,7 +69,7 @@ export function RelatedPagesStrip({
               className="inline-flex items-center gap-1.5 rounded-full bg-card px-3.5 py-1.5 text-xs font-semibold text-muted-foreground transition-colors hover:text-primary"
             >
               <Home className="h-3.5 w-3.5 text-primary" />
-              {isBn ? "হোম পেজে ফিরুন" : "Back to Home"}
+              {t("common.backHome")}
             </Link>
           )}
         </div>
@@ -73,6 +78,7 @@ export function RelatedPagesStrip({
           {routes.map((key) => {
             const page = siteJourneyPages[key];
             const Icon = pageIcons[key];
+            const pageRecord = page as unknown as Record<string, unknown>;
             return (
               <Link
                 key={key}
@@ -87,10 +93,10 @@ export function RelatedPagesStrip({
                   </span>
                   <div className="min-w-0">
                     <p className="truncate font-display text-sm font-bold text-foreground transition-colors group-hover:text-primary">
-                      {isBn ? page.titleBn : page.title}
+                      {localize(pageRecord, "title")}
                     </p>
                     <p className="truncate text-[11px] text-muted-foreground">
-                      {isBn ? page.subtitleBn : page.subtitle}
+                      {localize(pageRecord, "subtitle")}
                     </p>
                   </div>
                 </div>

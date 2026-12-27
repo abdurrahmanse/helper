@@ -5,9 +5,10 @@ import type { Dictionary, Locale } from "@/i18n/types";
 import { localDictionaries } from "@/i18n/translator";
 
 const dictionarySchema = z.object({
-  common: z.record(z.string(), z.string()),
-  status: z.record(z.string(), z.string()),
-  actions: z.record(z.string(), z.string()),
+  common: z.record(z.string(), z.string()).optional(),
+  theme: z.record(z.string(), z.string()).optional(),
+  status: z.record(z.string(), z.string()).optional(),
+  actions: z.record(z.string(), z.string()).optional(),
 });
 
 export const i18nRepository = {
@@ -17,10 +18,13 @@ export const i18nRepository = {
         API_ENDPOINTS.i18n.dictionary(locale),
         dictionarySchema
       );
+      const base = localDictionaries[locale];
       return {
-        common: { ...localDictionaries[locale].common, ...remote.common },
-        status: { ...localDictionaries[locale].status, ...remote.status },
-        actions: { ...localDictionaries[locale].actions, ...remote.actions },
+        ...base,
+        common: { ...base.common, ...remote.common },
+        theme: { ...base.theme, ...remote.theme },
+        status: { ...base.status, ...remote.status },
+        actions: { ...base.actions, ...remote.actions },
       } as Dictionary;
     }
     return localDictionaries[locale];

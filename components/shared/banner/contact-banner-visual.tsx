@@ -3,8 +3,11 @@
 import Image from "next/image";
 import { FounderAvatarBadge } from "@/components/atoms";
 import { APP_IMAGES } from "@/constants";
+import { useI18n } from "@/providers/locale-provider";
 
-export function ContactBannerVisual({ isBn }: { isBn: boolean }) {
+export function ContactBannerVisual() {
+  const { t } = useI18n();
+
   return (
     <div className="relative aspect-16/10 overflow-hidden rounded-3xl bg-card">
       <Image
@@ -16,8 +19,8 @@ export function ContactBannerVisual({ isBn }: { isBn: boolean }) {
         className="object-cover"
       />
       <FounderAvatarBadge
-        name={isBn ? "আবদুর রহমান" : "Abdur Rahman"}
-        subtitle={isBn ? "ম্যানপাওয়ার গাইডেন্স ডেস্ক" : "Manpower Guidance Desk"}
+        name={t("common.founderName")}
+        subtitle={t("common.founderDesk")}
         trailing={
           <span className="h-2.5 w-2.5 shrink-0 rounded-full bg-brand-teal" />
         }
