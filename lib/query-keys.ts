@@ -1,4 +1,7 @@
 export const queryKeys = {
+  i18n: {
+    dictionary: (locale: string) => ["i18n", "dictionary", locale] as const,
+  },
   services: {
     all: ["services"] as const,
     detail: (slug: string) => ["services", "detail", slug] as const,

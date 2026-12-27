@@ -1,5 +1,7 @@
 import axios, { AxiosError, type AxiosRequestConfig } from "axios";
 import type { ZodType } from "zod";
+import { DEFAULT_LOCALE, isSupportedLocale, LOCALE_META } from "@/i18n/config";
+import { useAppPreferencesStore } from "@/stores/app-preferences-store";
 
 export const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL?.trim() || "";
 export const hasRemoteApi = Boolean(API_BASE_URL);
@@ -33,10 +35,16 @@ export const apiClient = axios.create({
 });
 
 apiClient.interceptors.request.use((config) => {
-  if (typeof window !== "undefined") {
-    const locale = window.localStorage.getItem("helper-locale") ?? "bn";
-    config.headers.set("X-Locale", locale);
+  const storeLocale = useAppPreferencesStore.getState().locale;
+  const activeLocale = isSupportedLocale(storeLocale)
+    ? storeLocale
+    : DEFAULT_LOCALE;
+  const bcp47 = LOCALE_META[activeLocale].bcp47;
 
+  config.headers.set("Accept-Language", `${bcp47},${activeLocale};q=0.9`);
+  config.headers.set("X-Locale", activeLocale);
+
+  if (typeof window !== "undefined") {
     const token = window.localStorage.getItem("helper-auth-token");
     if (token) {
       config.headers.set("Authorization", `Bearer ${token}`);

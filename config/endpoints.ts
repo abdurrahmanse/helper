@@ -5,6 +5,9 @@
  * runtime Zod validation — zero UI component changes required.
  */
 export const API_ENDPOINTS = {
+  i18n: {
+    dictionary: (locale: string) => `/i18n/${encodeURIComponent(locale)}`,
+  },
   services: {
     list: "/services",
     detail: (slug: string) => `/services/${encodeURIComponent(slug)}`,

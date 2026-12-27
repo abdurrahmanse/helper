@@ -2,6 +2,7 @@
 
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
+import { syncLocalePersistence } from "@/i18n/translator";
 import type { AppPreferencesState, Locale } from "@/stores/types";
 
 export type { Locale };
@@ -12,17 +13,13 @@ export const useAppPreferencesStore = create<AppPreferencesState>()(
       locale: "bn",
       savedServiceIds: [],
       setLocale: (locale) => {
-        if (typeof document !== "undefined") {
-          document.documentElement.lang = locale;
-        }
+        syncLocalePersistence(locale);
         set({ locale });
       },
       toggleLocale: () =>
         set((state) => {
           const next: Locale = state.locale === "bn" ? "en" : "bn";
-          if (typeof document !== "undefined") {
-            document.documentElement.lang = next;
-          }
+          syncLocalePersistence(next);
           return { locale: next };
         }),
       toggleSavedService: (id) =>
