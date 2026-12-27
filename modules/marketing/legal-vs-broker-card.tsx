@@ -2,6 +2,7 @@
 
 import { CheckCircle2, ShieldAlert, ShieldCheck, XCircle } from "lucide-react";
 import { useCostComparisonQuery } from "@/modules/marketing/hooks";
+import { SavingsCalculatorCard } from "@/modules/marketing/savings-calculator-card";
 import { useLocale } from "@/providers/locale-provider";
 import { BdFlagBackdrop, SectionHeader } from "@/components/shared";
 
@@ -74,6 +75,8 @@ export function LegalVsBrokerCard() {
           </ul>
         </div>
       </div>
+
+      <SavingsCalculatorCard />
     </section>
   );
 }

@@ -35,4 +35,6 @@ export {
 export {
   freeToolsShowcaseData,
   legalVsBrokerData,
+  savingsCalculatorRegions,
+  legalRouteTickerItems,
 } from "@/data/tools-comparison";

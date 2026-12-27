@@ -1,6 +1,7 @@
 import { Suspense } from "react";
 import {
   HeroSection,
+  LegalRoutesTicker,
   ServicesSection,
   AboutUsSection,
   FreeToolsStrip,
@@ -25,6 +26,8 @@ export default function HomePage() {
       <Suspense fallback={<HeroSkeleton />}>
         <HeroSection />
       </Suspense>
+
+      <LegalRoutesTicker />
 
       <SectionErrorBoundary>
         <Suspense fallback={<BentoSkeleton />}>

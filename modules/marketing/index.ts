@@ -1,4 +1,6 @@
 export { HeroSection } from "@/modules/marketing/hero-section";
+export { LegalRoutesTicker } from "@/modules/marketing/legal-routes-ticker";
+export { SavingsCalculatorCard } from "@/modules/marketing/savings-calculator-card";
 export { ServicesSection } from "@/modules/marketing/services-section";
 export { AboutUsSection } from "@/modules/marketing/about-us-section";
 export { FreeToolsStrip } from "@/modules/marketing/free-tools-strip";

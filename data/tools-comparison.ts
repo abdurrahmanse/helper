@@ -115,3 +115,62 @@ export const legalVsBrokerData = {
     ],
   },
 } as const;
+
+
+export const savingsCalculatorRegions = [
+  {
+    id: "europe" as const,
+    label: "Europe / UK",
+    labelBn: "ইউরোপ ও ইউকে",
+    brokerCostBdt: 1450000,
+    legalCostBdt: 280000,
+    note: "NHS / Chancenkarte direct portal + embassy fee",
+    noteBn: "অফিশিয়াল জব পোর্টাল + ভিসা ও এম্বাসি ফি",
+  },
+  {
+    id: "gcc" as const,
+    label: "Middle East / GCC",
+    labelBn: "মধ্যপ্রাচ্য (GCC)",
+    brokerCostBdt: 650000,
+    legalCostBdt: 120000,
+    note: "Direct employer offer + BMET & medical clearance",
+    noteBn: "সরাসরি কোম্পানি অফার + BMET ও মেডিকেল",
+  },
+  {
+    id: "north-america" as const,
+    label: "Canada / USA",
+    labelBn: "কানাডা ও আমেরিকা",
+    brokerCostBdt: 2200000,
+    legalCostBdt: 360000,
+    note: "Express Entry / employer sponsorship official fees",
+    noteBn: "অফিশিয়াল সরকারি ফি ও ডকুমেন্ট সত্যায়ন",
+  },
+  {
+    id: "asia" as const,
+    label: "Japan / Asia-Pacific",
+    labelBn: "জাপান ও এশিয়া",
+    brokerCostBdt: 900000,
+    legalCostBdt: 175000,
+    note: "SSW / skilled direct track + language exam",
+    noteBn: "SSW / দক্ষ কর্মী সরাসরি আবেদন ও ভাষা পরীক্ষা",
+  },
+] as const;
+
+export const legalRouteTickerItems = {
+  bn: [
+    "ঢাকা → UK NHS হেলথকেয়ার",
+    "ঢাকা → জার্মানি Opportunity Card",
+    "ঢাকা → কানাডা Express Entry",
+    "ঢাকা → জাপান SSW স্কিল্ড ট্র্যাক",
+    "ঢাকা → UAE ও GCC ডিরেক্ট অফার",
+    "০৳ দালাল ফি • ১০০% লিগ্যাল ও কম খরচে বিদেশ",
+  ],
+  en: [
+    "Dhaka → UK NHS Healthcare",
+    "Dhaka → Germany Opportunity Card",
+    "Dhaka → Canada Express Entry",
+    "Dhaka → Japan SSW Skilled Track",
+    "Dhaka → UAE & GCC Direct Offers",
+    "$0 Broker Fee • 100% Legal & Low-Cost Worldwide",
+  ],
+} as const;
