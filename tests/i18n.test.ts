@@ -26,14 +26,14 @@ describe("i18n system", () => {
 
   it("resolves dot-notation keys and interpolates parameters", () => {
     assert.equal(translate("en", "common.backHome"), "Back to Home");
-    assert.equal(translate("bn", "common.backHome"), "হোম পেজে ফিরুন");
+    assert.equal(translate("bn", "common.backHome"), "হোমে ফিরে যান");
     assert.equal(
       translate("en", "status.savedCount", { count: 4 }),
       "4 saved"
     );
     assert.equal(
       translate("bn", "status.weeksApprox", { weeks: 6 }),
-      "~6 সপ্তাহ"
+      "প্রায় 6 সপ্তাহ"
     );
   });
 

@@ -29,7 +29,7 @@ export const iconBoxVariants = cva(
   }
 );
 
-export const sectionVariants = cva("relative", {
+export const sectionVariants = cva("relative overflow-x-clip", {
   variants: {
     tone: {
       default: "bg-transparent",

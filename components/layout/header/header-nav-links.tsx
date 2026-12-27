@@ -2,7 +2,6 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { motion } from "framer-motion";
 import { mainNavItems } from "@/config/navigation";
 import { NavIcon } from "@/components/layout/header/nav-icon";
 import { useI18n } from "@/providers/locale-provider";
@@ -27,21 +26,14 @@ export function HeaderNavLinks() {
             key={item.href}
             href={item.href}
             className={cn(
-              "relative inline-flex items-center rounded-full px-3.5 py-1.5 text-sm font-medium transition-colors",
+              "inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full px-3.5 py-1.5 text-sm font-medium transition-colors duration-150",
               active
-                ? "font-semibold text-primary-foreground"
+                ? "bg-primary font-semibold text-primary-foreground"
                 : "text-foreground/75 hover:bg-secondary hover:text-primary"
             )}
           >
-            {active && (
-              <motion.span
-                layoutId="active-nav-pill"
-                transition={{ type: "spring", stiffness: 380, damping: 32 }}
-                className="absolute inset-0 z-0 rounded-full bg-primary shadow-xs"
-              />
-            )}
-            <span className="relative z-10 inline-flex items-center gap-1.5">
-              <NavIcon name={item.icon} />
+            <NavIcon name={item.icon} />
+            <span>
               {localize(item as unknown as Record<string, unknown>, "label")}
             </span>
           </Link>

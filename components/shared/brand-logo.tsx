@@ -3,17 +3,17 @@
 import Link from "next/link";
 import { siteConfig } from "@/config/site";
 import { BdFlagIcon } from "@/components/shared/bd-flag-backdrop";
-import { useLocale } from "@/providers/locale-provider";
+import { useI18n } from "@/providers/locale-provider";
 import { cn } from "@/lib/utils";
 
 export function BrandLogo({ className }: { className?: string }) {
-  const { locale } = useLocale();
+  const { t } = useI18n();
 
   return (
     <Link
       href="/"
       aria-label={siteConfig.name}
-      className={cn("group inline-flex items-center gap-2.5", className)}
+      className={cn("group inline-flex shrink-0 items-center gap-2.5", className)}
     >
       {/* Ultra-Simple Hand-Drawable Mark: Green Square + Red Sun + Clean H */}
       <svg
@@ -40,8 +40,8 @@ export function BrandLogo({ className }: { className?: string }) {
           {siteConfig.name}
           <BdFlagIcon className="h-3 w-4" />
         </span>
-        <span className="mt-0.5 text-[10px] font-semibold tracking-wider text-muted-foreground">
-          {locale === "bn" ? "বাংলাদেশ থেকে বিশ্বব্যাপী" : "From Bangladesh"}
+        <span className="mt-0.5 min-w-[130px] whitespace-nowrap text-[10px] font-semibold tracking-wider text-muted-foreground">
+          {t("common.fromBangladesh")}
         </span>
       </span>
     </Link>

@@ -19,7 +19,7 @@ export function HeaderActions() {
         href={APP_ROUTES.contact}
         size="sm"
         showArrow
-        className="hidden px-4 sm:inline-flex"
+        className="hidden min-w-[112px] justify-center whitespace-nowrap px-4 sm:inline-flex"
       >
         <Mail className="h-3.5 w-3.5" />
         {t("common.contact")}

@@ -11,7 +11,7 @@ export function SiteHeader() {
   return (
     <>
       <ScrollProgress />
-      <header className="sticky top-0 z-40 w-full bg-background/85 backdrop-blur-xl">
+      <header className="sticky top-0 z-40 w-full overflow-x-clip bg-background/85 backdrop-blur-xl">
         <BdTopRibbon />
         <Container className="flex h-16 items-center justify-between gap-2 sm:gap-4">
           <BrandLogo />
