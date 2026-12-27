@@ -1,10 +1,10 @@
 import type { LegalPillarIconKey } from "@/modules/marketing/types";
 
 export const founderMetricIconClasses = [
-  "text-brand-teal bg-brand-teal/10",
-  "text-accent bg-accent/10",
-  "text-primary bg-primary/10",
-  "text-brand-violet bg-brand-violet/10",
+  "text-brand-teal bg-brand-teal-soft",
+  "text-accent bg-accent/12",
+  "text-primary bg-secondary",
+  "text-brand-violet bg-brand-violet-soft",
 ] as const;
 
 export const founderMetricValueClasses = [
@@ -15,9 +15,9 @@ export const founderMetricValueClasses = [
 ] as const;
 
 export const heroMetricColorClasses = [
-  "text-brand-teal",
-  "text-accent",
   "text-primary",
+  "text-accent",
+  "text-brand-gold",
 ] as const;
 
 export const legalPillarStyles: Record<
@@ -26,14 +26,14 @@ export const legalPillarStyles: Record<
 > = {
   shield: {
     bg: "bg-primary text-primary-foreground",
-    tagClass: "bg-brand-teal-soft text-brand-teal",
+    tagClass: "bg-secondary text-primary",
   },
   key: {
     bg: "bg-accent text-white",
-    tagClass: "bg-accent/10 text-accent",
+    tagClass: "bg-accent/12 text-accent",
   },
   lock: {
     bg: "bg-brand-gold text-white",
-    tagClass: "bg-brand-gold/12 text-brand-gold",
+    tagClass: "bg-brand-gold-soft text-brand-gold",
   },
 };
