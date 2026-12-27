@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { RotateCcw, Sparkles } from "lucide-react";
+import { Printer, RotateCcw, Sparkles } from "lucide-react";
 import { toast } from "sonner";
 import { useDocumentsQuery } from "@/modules/documents/hooks";
 import { useDocumentChecklistStore } from "@/modules/documents/store";
@@ -85,8 +85,18 @@ export function DocumentChecklistTracker() {
               </p>
             </div>
             <Button
+              variant="secondary"
+              size="sm"
+              className="no-print"
+              onClick={() => window.print()}
+            >
+              <Printer className="h-3.5 w-3.5" />
+              {isBn ? "প্রিন্ট / PDF" : "Print / PDF"}
+            </Button>
+            <Button
               variant="outline"
               size="sm"
+              className="no-print"
               onClick={() => {
                 resetAll();
                 toast.info(isBn ? "চেকলিস্ট রিসেট হয়েছে।" : "Checklist reset.");
