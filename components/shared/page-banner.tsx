@@ -43,7 +43,7 @@ export function PageBanner({
   const hasVisual = variant !== "default" || Boolean(imageSrc);
 
   return (
-    <section className={`relative overflow-hidden py-12 sm:py-16 ${cfg.bg}`}>
+    <section className={`relative overflow-hidden py-8 xs:py-10 sm:py-14 lg:py-16 ${cfg.bg}`}>
       <BdFlagBackdrop variant="banner" pattern={cfg.pattern} />
       <Container className="relative z-10">
         <div className="grid items-center gap-8 lg:grid-cols-12 lg:gap-10">

@@ -1,14 +1,14 @@
-/* Unified Enterprise Typography Scale */
+/* Unified Enterprise Typography Scale (6-device fluid) */
 .type-hero {
-  @apply font-display text-3xl font-extrabold tracking-tight leading-[1.12] sm:text-4xl lg:text-5xl;
+  @apply font-display text-2xl font-extrabold tracking-tight leading-[1.14] xs:text-3xl sm:text-4xl lg:text-5xl;
 }
 
 .type-section {
-  @apply font-display text-2xl font-bold tracking-tight leading-[1.2] sm:text-3xl;
+  @apply font-display text-xl font-bold tracking-tight leading-[1.2] xs:text-2xl sm:text-3xl;
 }
 
 .type-card {
-  @apply font-display text-lg font-bold leading-snug;
+  @apply font-display text-base font-bold leading-snug sm:text-lg;
 }
 
 .type-lead {

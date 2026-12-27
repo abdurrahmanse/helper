@@ -39,7 +39,7 @@ export function FooterNav({
       </nav>
       <SocialLinksBar
         variant="icons"
-        className="border-l border-border pl-4"
+        className="sm:border-l sm:border-border sm:pl-4"
       />
     </div>
   );

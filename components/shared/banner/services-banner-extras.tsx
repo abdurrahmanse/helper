@@ -5,7 +5,7 @@ import { StatTile } from "@/components/atoms";
 
 export function ServicesBannerExtras({ isBn }: { isBn: boolean }) {
   return (
-    <div className="grid grid-cols-3 gap-2.5 pt-2 sm:gap-3">
+    <div className="grid grid-cols-1 gap-2.5 pt-2 xs:grid-cols-3 sm:gap-3">
       <StatTile
         value={isBn ? "৬টি" : "6"}
         label={isBn ? "সার্ভিস ট্র্যাক" : "Service Tracks"}

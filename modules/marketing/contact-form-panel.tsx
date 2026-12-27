@@ -55,7 +55,7 @@ export function ContactFormPanel({ locale }: { locale: Locale }) {
   };
 
   return (
-    <div className="bg-card p-8 text-card-foreground sm:p-10 lg:col-span-7 lg:p-12">
+    <div className="bg-card p-5 text-card-foreground xs:p-6 sm:p-10 lg:col-span-7 lg:p-12">
       <form onSubmit={handleSubmit((v) => mutate(v))} className="space-y-4">
         <div className="grid gap-4 sm:grid-cols-2">
           <FormField

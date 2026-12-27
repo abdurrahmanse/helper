@@ -34,7 +34,7 @@ export function SavingsCalculatorCard() {
   }));
 
   return (
-    <div className="space-y-6 rounded-3xl bg-card p-6 sm:p-8">
+    <div className="space-y-5 rounded-3xl bg-card p-4 xs:p-5 sm:space-y-6 sm:p-8">
       <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
         <div className="space-y-1">
           <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-primary">
@@ -81,8 +81,8 @@ export function SavingsCalculatorCard() {
         />
       </div>
 
-      <div className="space-y-2.5 rounded-2xl bg-muted/45 p-4">
-        <div className="flex items-center justify-between text-xs font-semibold">
+      <div className="space-y-2.5 rounded-2xl bg-muted/45 p-3.5 sm:p-4">
+        <div className="flex flex-col gap-1 text-xs font-semibold sm:flex-row sm:items-center sm:justify-between">
           <span className="text-primary">
             {isBn ? "লিগ্যাল ডিরেক্ট রুট" : "Direct Legal Route"}
           </span>

@@ -31,8 +31,8 @@ export function HeroSection() {
       <div className="bg-grid-pattern pointer-events-none absolute inset-0 opacity-35" />
       <BdFlagBackdrop variant="hero" />
 
-      <Container className="relative py-12 sm:py-16 lg:py-20">
-        <div className="grid items-center gap-10 lg:grid-cols-12">
+      <Container className="relative py-8 xs:py-10 sm:py-16 lg:py-20">
+        <div className="grid items-center gap-8 sm:gap-10 lg:grid-cols-12">
           <FadeIn className="lg:col-span-6 space-y-5">
             <HeroMentorBar label={t.mentorBadge} />
 
@@ -67,12 +67,12 @@ export function HeroSection() {
               </span>
             </div>
 
-            <div className="flex flex-wrap items-center gap-3 pt-1">
+            <div className="flex flex-col gap-3 pt-1 xs:flex-row xs:flex-wrap xs:items-center">
               <Button
                 asChild
                 variant="accent"
                 size="lg"
-                className="rounded-full px-6 shadow-md"
+                className="w-full rounded-full px-6 xs:w-auto"
               >
                 <Link href="/videos">
                   <Play className="h-4 w-4 fill-current" />
@@ -83,7 +83,7 @@ export function HeroSection() {
                 asChild
                 size="lg"
                 variant="outline"
-                className="rounded-full px-6"
+                className="w-full rounded-full px-6 xs:w-auto"
               >
                 <Link href="/services">
                   <Briefcase className="h-4 w-4 text-brand-teal" />
