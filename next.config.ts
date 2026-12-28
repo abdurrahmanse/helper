@@ -28,6 +28,7 @@ const nextConfig: NextConfig = {
   },
   experimental: {
     agentFeedback: true,
+    turbopackPluginRuntimeStrategy: "workerThreads",
     optimizePackageImports: [
       "lucide-react",
       "framer-motion",
