@@ -1,6 +1,4 @@
-import { z } from "zod";
 import { API_ENDPOINTS } from "@/config/endpoints";
-import { apiGet, hasRemoteApi } from "@/lib/api-client";
 import {
   assessmentPageData,
   contactPageData,
@@ -22,7 +20,7 @@ import {
 import { APP_IMAGES } from "@/constants";
 import type { Locale } from "@/stores";
 
-const passthroughObject = z.record(z.string(), z.unknown());
+const hasRemoteApi = Boolean(process.env.NEXT_PUBLIC_API_URL);
 
 export type SiteCopyData = ReturnType<typeof getCopy>;
 
@@ -104,9 +102,13 @@ export const pageConfigRepository = {
     signal?: AbortSignal
   ): Promise<SiteCopyData> {
     if (hasRemoteApi) {
+      const [{ z }, { apiGet }] = await Promise.all([
+        import("zod"),
+        import("@/lib/api-client"),
+      ]);
       const remote = await apiGet(
         API_ENDPOINTS.marketing.siteCopy,
-        passthroughObject,
+        z.record(z.string(), z.unknown()),
         { params: { locale }, signal }
       );
       return { ...getCopy(locale), ...remote } as SiteCopyData;
@@ -119,9 +121,13 @@ export const pageConfigRepository = {
     signal?: AbortSignal
   ): Promise<(typeof localPageConfigs)[K]> {
     if (hasRemoteApi) {
+      const [{ z }, { apiGet }] = await Promise.all([
+        import("zod"),
+        import("@/lib/api-client"),
+      ]);
       const remote = await apiGet(
         API_ENDPOINTS.marketing.pageConfig(page),
-        passthroughObject,
+        z.record(z.string(), z.unknown()),
         { signal }
       );
       return {

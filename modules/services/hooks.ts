@@ -5,13 +5,15 @@ import { useApiMutation, useContentQuery, usePrefetch } from "@/hooks";
 import { STALE_TIME } from "@/lib/api/query-config";
 import { queryKeys } from "@/lib/query-keys";
 import { serviceItems } from "@/data";
-import { servicesRepository } from "@/modules/services/repository";
 import { useAppPreferencesStore } from "@/stores";
+
+const loadRepo = () =>
+  import("@/modules/services/repository").then((m) => m.servicesRepository);
 
 export function useServicesQuery() {
   return useContentQuery({
     queryKey: queryKeys.services.all,
-    queryFn: (signal) => servicesRepository.getAll(signal),
+    queryFn: async (signal) => (await loadRepo()).getAll(signal),
     fallback: serviceItems,
   });
 }
@@ -21,7 +23,7 @@ export function useServiceDetailQuery(slug: string) {
 
   return useContentQuery({
     queryKey: queryKeys.services.detail(slug),
-    queryFn: (signal) => servicesRepository.getBySlug(slug, signal),
+    queryFn: async (signal) => (await loadRepo()).getBySlug(slug, signal),
     fallback,
     enabled: Boolean(slug),
   });
@@ -34,7 +36,7 @@ export function usePrefetchServiceDetail() {
     (slug: string) => {
       prefetch({
         queryKey: queryKeys.services.detail(slug),
-        queryFn: (signal) => servicesRepository.getBySlug(slug, signal),
+        queryFn: async (signal) => (await loadRepo()).getBySlug(slug, signal),
         staleTime: STALE_TIME.dynamic,
       });
     },
@@ -47,8 +49,8 @@ export function useBookmarkServiceMutation() {
   const toggleSavedService = useAppPreferencesStore((s) => s.toggleSavedService);
 
   return useApiMutation({
-    mutationFn: (vars: { slug: string; saved: boolean }) =>
-      servicesRepository.toggleBookmark(vars),
+    mutationFn: async (vars: { slug: string; saved: boolean }) =>
+      (await loadRepo()).toggleBookmark(vars),
     onSuccess: (data) => {
       toggleSavedService(data.id);
     },
@@ -65,8 +67,8 @@ export function useBookmarkServiceMutation() {
 
 export function useRequestServiceGuidanceMutation() {
   return useApiMutation({
-    mutationFn: (vars: { slug: string; locale: string }) =>
-      servicesRepository.requestGuidance(vars),
+    mutationFn: async (vars: { slug: string; locale: string }) =>
+      (await loadRepo()).requestGuidance(vars),
     resolveOutcome: (res) => ({ ok: res.ok, message: res.message }),
   });
 }

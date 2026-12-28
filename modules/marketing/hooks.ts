@@ -15,10 +15,6 @@ import {
   whatsappSupportData,
 } from "@/data";
 import type { Locale } from "@/stores";
-import {
-  contactRepository,
-  marketingContentRepository,
-} from "@/modules/marketing/repository";
 import type {
   ContactInquiryInput,
   CostComparisonData,
@@ -32,10 +28,12 @@ import type {
   ToolsUiCopyData,
 } from "@/modules/marketing/schema";
 
+const loadRepos = () => import("@/modules/marketing/repository");
+
 export function useContactMutation(onSuccessCallback?: () => void) {
   return useApiMutation({
-    mutationFn: (payload: ContactInquiryInput) =>
-      contactRepository.submit(payload),
+    mutationFn: async (payload: ContactInquiryInput) =>
+      (await loadRepos()).contactRepository.submit(payload),
     resolveOutcome: (result) => ({
       ok: result.ok,
       message: result.message,
@@ -49,7 +47,11 @@ export function useContactMutation(onSuccessCallback?: () => void) {
 export function useFounderProfileQuery(locale: Locale) {
   return useContentQuery<FounderProfileData>({
     queryKey: queryKeys.profile.founder(locale),
-    queryFn: (signal) => marketingContentRepository.getFounderProfile(locale, signal),
+    queryFn: async (signal) =>
+      (await loadRepos()).marketingContentRepository.getFounderProfile(
+        locale,
+        signal
+      ),
     fallback: founderProfileData[locale] as unknown as FounderProfileData,
   });
 }
@@ -57,7 +59,11 @@ export function useFounderProfileQuery(locale: Locale) {
 export function useFreeToolsQuery(locale: Locale) {
   return useContentQuery<FreeToolsData>({
     queryKey: queryKeys.marketing.freeTools(locale),
-    queryFn: (signal) => marketingContentRepository.getFreeTools(locale, signal),
+    queryFn: async (signal) =>
+      (await loadRepos()).marketingContentRepository.getFreeTools(
+        locale,
+        signal
+      ),
     fallback: freeToolsShowcaseData[locale] as unknown as FreeToolsData,
   });
 }
@@ -65,7 +71,11 @@ export function useFreeToolsQuery(locale: Locale) {
 export function useCostComparisonQuery(locale: Locale) {
   return useContentQuery<CostComparisonData>({
     queryKey: queryKeys.marketing.costComparison(locale),
-    queryFn: (signal) => marketingContentRepository.getCostComparison(locale, signal),
+    queryFn: async (signal) =>
+      (await loadRepos()).marketingContentRepository.getCostComparison(
+        locale,
+        signal
+      ),
     fallback: legalVsBrokerData[locale] as unknown as CostComparisonData,
   });
 }
@@ -73,7 +83,8 @@ export function useCostComparisonQuery(locale: Locale) {
 export function useSupportConfigQuery() {
   return useContentQuery<SupportConfigData>({
     queryKey: queryKeys.marketing.support,
-    queryFn: (signal) => marketingContentRepository.getSupportConfig(signal),
+    queryFn: async (signal) =>
+      (await loadRepos()).marketingContentRepository.getSupportConfig(signal),
     fallback: whatsappSupportData as unknown as SupportConfigData,
   });
 }
@@ -81,7 +92,11 @@ export function useSupportConfigQuery() {
 export function useLegalContentQuery(locale: Locale) {
   return useContentQuery<LegalContentData>({
     queryKey: queryKeys.marketing.legal(locale),
-    queryFn: (signal) => marketingContentRepository.getLegalContent(locale, signal),
+    queryFn: async (signal) =>
+      (await loadRepos()).marketingContentRepository.getLegalContent(
+        locale,
+        signal
+      ),
     fallback: legalPageContent[locale] as unknown as LegalContentData,
   });
 }
@@ -89,7 +104,8 @@ export function useLegalContentQuery(locale: Locale) {
 export function useMarqueeDataQuery() {
   return useContentQuery<MarqueeData>({
     queryKey: queryKeys.marketing.marquee,
-    queryFn: (signal) => marketingContentRepository.getMarqueeData(signal),
+    queryFn: async (signal) =>
+      (await loadRepos()).marketingContentRepository.getMarqueeData(signal),
     fallback: {
       tickets: [...marqueeRouteTickets],
       skills: [...marqueeSkillTracks],
@@ -100,7 +116,8 @@ export function useMarqueeDataQuery() {
 export function useSavingsRegionsQuery() {
   return useContentQuery<SavingsRegionsData>({
     queryKey: queryKeys.marketing.savingsCalculator,
-    queryFn: (signal) => marketingContentRepository.getSavingsRegions(signal),
+    queryFn: async (signal) =>
+      (await loadRepos()).marketingContentRepository.getSavingsRegions(signal),
     fallback: [...savingsCalculatorRegions] as unknown as SavingsRegionsData,
   });
 }
@@ -108,7 +125,8 @@ export function useSavingsRegionsQuery() {
 export function useJourneyPagesQuery() {
   return useContentQuery<JourneyPagesData>({
     queryKey: queryKeys.marketing.journey,
-    queryFn: (signal) => marketingContentRepository.getJourneyPages(signal),
+    queryFn: async (signal) =>
+      (await loadRepos()).marketingContentRepository.getJourneyPages(signal),
     fallback: siteJourneyPages as unknown as JourneyPagesData,
   });
 }
@@ -116,7 +134,11 @@ export function useJourneyPagesQuery() {
 export function useToolsUiCopyQuery(locale: Locale) {
   return useContentQuery<ToolsUiCopyData>({
     queryKey: queryKeys.marketing.toolsCopy(locale),
-    queryFn: (signal) => marketingContentRepository.getToolsUiCopy(locale, signal),
+    queryFn: async (signal) =>
+      (await loadRepos()).marketingContentRepository.getToolsUiCopy(
+        locale,
+        signal
+      ),
     fallback: {
       savingsCalculator: toolsUiCopy.savingsCalculator[locale],
       documentTracker: toolsUiCopy.documentTracker[locale],
@@ -127,31 +149,31 @@ export function useToolsUiCopyQuery(locale: Locale) {
 
 export function useSyncLocaleMutation() {
   return useApiMutation({
-    mutationFn: (locale: Locale) =>
-      marketingContentRepository.saveLocale({ locale }),
+    mutationFn: async (locale: Locale) =>
+      (await loadRepos()).marketingContentRepository.saveLocale({ locale }),
     silent: true,
   });
 }
 
 export function useSaveSavingsEstimateMutation() {
   return useApiMutation({
-    mutationFn: (vars: {
+    mutationFn: async (vars: {
       regionId: string;
       brokerCostBdt: number;
       legalCostBdt: number;
       savedBdt: number;
       locale: Locale;
-    }) => marketingContentRepository.saveSavingsEstimate(vars),
+    }) => (await loadRepos()).marketingContentRepository.saveSavingsEstimate(vars),
     resolveOutcome: (res) => ({ ok: res.ok, message: res.message }),
   });
 }
 
 export function useTrackSupportEventMutation() {
   return useApiMutation({
-    mutationFn: (vars: {
+    mutationFn: async (vars: {
       channel: "whatsapp" | "phone" | "contact";
       topicId?: string;
-    }) => marketingContentRepository.trackSupportEvent(vars),
+    }) => (await loadRepos()).marketingContentRepository.trackSupportEvent(vars),
     silent: true,
   });
 }

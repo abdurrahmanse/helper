@@ -1,11 +1,9 @@
 import { Suspense } from "react";
 import dynamic from "next/dynamic";
-import {
-  HeroSection,
-  LegalRoutesTicker,
-  ServicesSection,
-} from "@/modules/marketing";
-import { WorldwideGuidanceBanner } from "@/modules/destinations";
+import { HeroSection } from "@/modules/marketing/home/hero-section";
+import { LegalRoutesTicker } from "@/modules/marketing/home/legal-routes-ticker";
+import { ServicesSection } from "@/modules/marketing/home/services-section";
+import { WorldwideGuidanceBanner } from "@/modules/destinations/worldwide-guidance-banner";
 import {
   Container,
   PageCtaBanner,

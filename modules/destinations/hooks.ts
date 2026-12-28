@@ -3,13 +3,17 @@
 import { useApiMutation, useContentQuery } from "@/hooks";
 import { queryKeys } from "@/lib/query-keys";
 import { destinationCorridors } from "@/data";
-import { destinationsRepository } from "@/modules/destinations/repository";
 import { useAppPreferencesStore } from "@/stores";
+
+const loadRepo = () =>
+  import("@/modules/destinations/repository").then(
+    (m) => m.destinationsRepository
+  );
 
 export function useDestinationsQuery() {
   return useContentQuery({
     queryKey: queryKeys.destinations.all,
-    queryFn: (signal) => destinationsRepository.getAll(signal),
+    queryFn: async (signal) => (await loadRepo()).getAll(signal),
     fallback: destinationCorridors,
   });
 }
@@ -21,8 +25,8 @@ export function useBookmarkDestinationMutation() {
   );
 
   return useApiMutation({
-    mutationFn: (vars: { id: string; saved: boolean }) =>
-      destinationsRepository.toggleBookmark(vars),
+    mutationFn: async (vars: { id: string; saved: boolean }) =>
+      (await loadRepo()).toggleBookmark(vars),
     onSuccess: (data) => {
       toggleSavedDestination(data.id);
     },

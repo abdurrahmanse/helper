@@ -3,9 +3,11 @@
 import { useApiMutation, useContentQuery } from "@/hooks";
 import { queryKeys } from "@/lib/query-keys";
 import { creatorChannels, videoGuides } from "@/data";
-import { mediaRepository } from "@/modules/media/repository";
 import type { VideoPlatform } from "@/modules/media/types";
 import { useAppPreferencesStore } from "@/stores";
+
+const loadRepo = () =>
+  import("@/modules/media/repository").then((m) => m.mediaRepository);
 
 export function useVideosQuery(platform: "all" | VideoPlatform = "all") {
   const fallback =
@@ -15,7 +17,7 @@ export function useVideosQuery(platform: "all" | VideoPlatform = "all") {
 
   return useContentQuery({
     queryKey: queryKeys.media.list(platform),
-    queryFn: (signal) => mediaRepository.getVideos(platform, signal),
+    queryFn: async (signal) => (await loadRepo()).getVideos(platform, signal),
     fallback,
     keepPrevious: true,
   });
@@ -24,7 +26,7 @@ export function useVideosQuery(platform: "all" | VideoPlatform = "all") {
 export function useCreatorChannelsQuery() {
   return useContentQuery({
     queryKey: queryKeys.media.channels,
-    queryFn: (signal) => mediaRepository.getChannels(signal),
+    queryFn: async (signal) => (await loadRepo()).getChannels(signal),
     fallback: creatorChannels,
   });
 }
@@ -34,8 +36,8 @@ export function useBookmarkVideoMutation() {
   const toggleSavedVideo = useAppPreferencesStore((s) => s.toggleSavedVideo);
 
   return useApiMutation({
-    mutationFn: (vars: { id: string; saved: boolean }) =>
-      mediaRepository.toggleBookmark(vars),
+    mutationFn: async (vars: { id: string; saved: boolean }) =>
+      (await loadRepo()).toggleBookmark(vars),
     onSuccess: (data) => {
       toggleSavedVideo(data.id);
     },
@@ -52,8 +54,8 @@ export function useBookmarkVideoMutation() {
 
 export function useTrackVideoViewMutation() {
   return useApiMutation({
-    mutationFn: (vars: { id: string; platform: VideoPlatform }) =>
-      mediaRepository.trackView(vars),
+    mutationFn: async (vars: { id: string; platform: VideoPlatform }) =>
+      (await loadRepo()).trackView(vars),
     silent: true,
   });
 }

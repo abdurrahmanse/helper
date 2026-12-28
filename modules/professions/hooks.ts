@@ -3,9 +3,13 @@
 import { useApiMutation, useContentQuery } from "@/hooks";
 import { queryKeys } from "@/lib/query-keys";
 import { professionPathways } from "@/data";
-import { professionsRepository } from "@/modules/professions/repository";
 import type { ProfessionSector } from "@/modules/professions/types";
 import { useAppPreferencesStore } from "@/stores";
+
+const loadRepo = () =>
+  import("@/modules/professions/repository").then(
+    (m) => m.professionsRepository
+  );
 
 export function useProfessionsQuery(sector: "all" | ProfessionSector = "all") {
   const fallback =
@@ -15,7 +19,7 @@ export function useProfessionsQuery(sector: "all" | ProfessionSector = "all") {
 
   return useContentQuery({
     queryKey: queryKeys.professions.list(sector),
-    queryFn: (signal) => professionsRepository.getAll(sector, signal),
+    queryFn: async (signal) => (await loadRepo()).getAll(sector, signal),
     fallback,
     keepPrevious: true,
   });
@@ -28,8 +32,8 @@ export function useBookmarkProfessionMutation() {
   );
 
   return useApiMutation({
-    mutationFn: (vars: { id: string; saved: boolean }) =>
-      professionsRepository.toggleBookmark(vars),
+    mutationFn: async (vars: { id: string; saved: boolean }) =>
+      (await loadRepo()).toggleBookmark(vars),
     onSuccess: (data) => {
       toggleSavedProfession(data.id);
     },

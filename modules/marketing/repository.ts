@@ -1,5 +1,4 @@
 import { API_ENDPOINTS } from "@/config/endpoints";
-import { apiPost, hasRemoteApi } from "@/lib/api-client";
 import { actionAckSchema, createMutation, createResource } from "@/lib/api";
 import {
   founderProfileData,
@@ -106,9 +105,12 @@ const fetchToolsUiCopy = createResource<ToolsUiCopyData>({
   },
 });
 
+const hasRemoteApi = Boolean(process.env.NEXT_PUBLIC_API_URL);
+
 export const contactRepository = {
   async submit(payload: ContactInquiryInput): Promise<ContactInquiryResponse> {
     if (hasRemoteApi) {
+      const { apiPost } = await import("@/lib/api-client");
       return apiPost(
         API_ENDPOINTS.inquiries.create,
         payload,
