@@ -3,13 +3,15 @@
 import * as React from "react";
 import { useScamChecksQuery } from "@/modules/documents/hooks";
 import { ScamRiskPanel } from "@/modules/documents/scam-risk-panel";
-import { useLocale } from "@/providers/locale-provider";
+import { useI18n } from "@/providers/locale-provider";
 import { buildWhatsAppUrl } from "@/lib/links";
 import { SectionHeader } from "@/components/shared";
 import { Checkbox } from "@/components/ui/checkbox";
+import { toolsUiCopy } from "@/data";
 
 export function ScamRedFlagChecker() {
-  const { isBn } = useLocale();
+  const { locale, isBn } = useI18n();
+  const copy = toolsUiCopy.scamChecker[locale];
   const { data: flags = [] } = useScamChecksQuery();
   const [selected, setSelected] = React.useState<string[]>([]);
 
@@ -27,17 +29,9 @@ export function ScamRedFlagChecker() {
   return (
     <section className="space-y-6 pt-6">
       <SectionHeader
-        eyebrow={isBn ? "প্রতারণা যাচাই" : "Scam Check"}
-        title={
-          isBn
-            ? "অফার লেটার ও দালাল সতর্কতা চেকার"
-            : "Offer-Letter Red-Flag Checker"
-        }
-        description={
-          isBn
-            ? "আপনার প্রাপ্ত অফারে নিচের কোনো লক্ষণ থাকলে টিক দিন।"
-            : "Check any warning sign present in your job offer."
-        }
+        eyebrow={copy.eyebrow}
+        title={copy.title}
+        description={copy.description}
       />
 
       <div className="grid gap-6 lg:grid-cols-12">

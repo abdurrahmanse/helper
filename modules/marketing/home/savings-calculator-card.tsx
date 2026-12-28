@@ -4,8 +4,8 @@ import * as React from "react";
 import { Calculator, PiggyBank, ShieldAlert, ShieldCheck } from "lucide-react";
 import { FilterPills } from "@/components/shared/filter-pills";
 import { StatTile } from "@/components/atoms";
-import { savingsCalculatorRegions } from "@/data";
-import { useLocale } from "@/providers/locale-provider";
+import { savingsCalculatorRegions, toolsUiCopy } from "@/data";
+import { useI18n } from "@/providers/locale-provider";
 
 type RegionId = (typeof savingsCalculatorRegions)[number]["id"];
 
@@ -15,8 +15,9 @@ function formatBdt(amount: number, isBn: boolean) {
 }
 
 export function SavingsCalculatorCard() {
-  const { isBn } = useLocale();
+  const { locale, isBn } = useI18n();
   const [regionId, setRegionId] = React.useState<RegionId>("europe");
+  const copy = toolsUiCopy.savingsCalculator[locale];
 
   const active =
     savingsCalculatorRegions.find((r) => r.id === regionId) ??
@@ -39,13 +40,9 @@ export function SavingsCalculatorCard() {
         <div className="space-y-1">
           <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-primary">
             <Calculator className="h-3.5 w-3.5 text-accent" />
-            {isBn ? "খরচ সাশ্রয় ক্যালকুলেটর" : "Cost Savings Estimator"}
+            {copy.eyebrow}
           </span>
-          <h3 className="type-card text-foreground">
-            {isBn
-              ? "দালাল ছাড়া সরাসরি আবেদন করলে কত টাকা বাঁচবে?"
-              : "How Much You Save Going Direct vs. Broker"}
-          </h3>
+          <h3 className="type-card text-foreground">{copy.title}</h3>
         </div>
         <FilterPills
           options={options}
@@ -57,7 +54,7 @@ export function SavingsCalculatorCard() {
       <div className="grid gap-3.5 sm:grid-cols-3">
         <StatTile
           value={formatBdt(active.brokerCostBdt, isBn)}
-          label={isBn ? "গড় দালাল/এজেন্সি খরচ" : "Avg. Broker Trap Cost"}
+          label={copy.brokerLabel}
           icon={<ShieldAlert className="h-4 w-4" />}
           iconClassName="bg-accent/12 text-accent"
           valueClassName="text-accent"
@@ -65,7 +62,7 @@ export function SavingsCalculatorCard() {
         />
         <StatTile
           value={formatBdt(active.legalCostBdt, isBn)}
-          label={isBn ? "আনুমানিক লিগ্যাল খরচ" : "Est. Direct Legal Cost"}
+          label={copy.legalLabel}
           icon={<ShieldCheck className="h-4 w-4" />}
           iconClassName="bg-primary/12 text-primary"
           valueClassName="text-primary"
@@ -73,9 +70,9 @@ export function SavingsCalculatorCard() {
         />
         <StatTile
           value={`${formatBdt(saved, isBn)} (${savedPct}%)`}
-          label={isBn ? "আপনার আনুমানিক সাশ্রয়" : "Estimated Money Saved"}
+          label={copy.savedLabel}
           icon={<PiggyBank className="h-4 w-4" />}
-          iconClassName="bg-brand-gold/15 text-brand-gold"
+          iconClassName="bg-brand-gold-soft text-brand-gold"
           valueClassName="text-brand-teal"
           className="bg-secondary/70"
         />
@@ -83,9 +80,7 @@ export function SavingsCalculatorCard() {
 
       <div className="space-y-2.5 rounded-2xl bg-muted/45 p-3.5 sm:p-4">
         <div className="flex flex-col gap-1 text-xs font-semibold sm:flex-row sm:items-center sm:justify-between">
-          <span className="text-primary">
-            {isBn ? "লিগ্যাল ডিরেক্ট রুট" : "Direct Legal Route"}
-          </span>
+          <span className="text-primary">{copy.routeLabel}</span>
           <span className="text-muted-foreground">
             {isBn ? active.noteBn : active.note}
           </span>

@@ -7,6 +7,7 @@ import {
   ShieldCheck,
 } from "lucide-react";
 import { ActionButton } from "@/components/shared";
+import { toolsUiCopy } from "@/data";
 
 export function ScamRiskPanel({
   count,
@@ -19,6 +20,19 @@ export function ScamRiskPanel({
 }) {
   const isHighRisk = count >= 2;
   const isCaution = count === 1;
+  const copy = isBn ? toolsUiCopy.scamChecker.bn : toolsUiCopy.scamChecker.en;
+
+  const title = isHighRisk
+    ? copy.highRiskTitle
+    : isCaution
+      ? copy.cautionTitle
+      : copy.safeTitle;
+
+  const body = isHighRisk
+    ? copy.highRiskBody
+    : isCaution
+      ? copy.cautionBody
+      : copy.safeBody;
 
   return (
     <div className="flex h-full flex-col justify-between gap-5 rounded-3xl bg-card p-6">
@@ -41,33 +55,8 @@ export function ScamRiskPanel({
           )}
         </span>
 
-        <h3 className="type-card text-foreground">
-          {isHighRisk
-            ? isBn
-              ? "উচ্চ ঝুঁকি — কোনো টাকা দেবেন না!"
-              : "High Scam Risk — Do Not Pay!"
-            : isCaution
-              ? isBn
-                ? "সতর্ক থাকুন — আগে যাচাই করুন"
-                : "Caution — Verify Before Acting"
-              : isBn
-                ? "কোনো রেড-ফ্ল্যাগ নির্বাচিত নয়"
-                : "No Red Flags Selected"}
-        </h3>
-
-        <p className="type-body">
-          {isHighRisk
-            ? isBn
-              ? "এটি ভুয়া অফার বা দালাল ফাঁদ হওয়ার প্রবল সম্ভাবনা আছে। অফিশিয়াল পোর্টালে সরাসরি যাচাই করুন।"
-              : "Strong signs of a fake offer or broker scam. Verify directly on the employer's official portal."
-            : isCaution
-              ? isBn
-                ? "একটি সতর্কতা পাওয়া গেছে। কোনো টাকা বা পাসপোর্ট দেওয়ার আগে অফিশিয়াল সোর্স চেক করুন।"
-                : "One warning sign detected. Always verify directly before sharing money or your passport."
-              : isBn
-                ? "বৈধ বিদেশি চাকরি কখনোই ইন্টারভিউয়ের জন্য অগ্রিম টাকা চায় না।"
-                : "Genuine overseas employers never charge upfront fees for job interviews."}
-        </p>
+        <h3 className="type-card text-foreground">{title}</h3>
+        <p className="type-body">{body}</p>
       </div>
 
       <ActionButton
@@ -78,7 +67,7 @@ export function ScamRiskPanel({
         className="w-full"
       >
         <MessageCircle className="h-4 w-4" />
-        {isBn ? "হোয়াটসঅ্যাপে যাচাই পরামর্শ নিন" : "Ask on WhatsApp"}
+        {copy.cta}
       </ActionButton>
     </div>
   );

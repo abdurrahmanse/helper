@@ -27,6 +27,8 @@ export {
 } from "@/data/pages/about-profile";
 export { legalPageContent } from "@/data/pages/legal";
 export { siteJourneyPages, type JourneyPageKey } from "@/data/pages/journey";
+export { whatsappSupportData } from "@/data/pages/support";
+export { toolsUiCopy } from "@/data/pages/ui-copy";
 export {
   servicesPageData,
   professionsPageData,

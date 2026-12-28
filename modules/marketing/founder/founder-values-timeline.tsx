@@ -1,11 +1,10 @@
 "use client";
 
 import * as React from "react";
-import Image from "next/image";
-import { AnimatePresence, motion } from "framer-motion";
 import { CheckCircle2, HeartHandshake, KeyRound } from "lucide-react";
 import { useFounderProfileQuery } from "@/modules/marketing/hooks";
 import { FounderPromiseBanner } from "@/modules/marketing/founder/founder-promise-banner";
+import { PrinciplePreviewPanel } from "@/modules/marketing/founder/principle-preview-panel";
 import { useLocale } from "@/providers/locale-provider";
 import { Section, SectionHeader } from "@/components/shared";
 import { founderPrincipleVisuals } from "@/data";
@@ -72,37 +71,13 @@ export function FounderValuesTimeline() {
           })}
         </div>
 
-        <div className="relative min-h-80 overflow-hidden rounded-3xl bg-[#0D1117] lg:col-span-7">
-          <AnimatePresence mode="wait">
-            <motion.div
-              key={activeIdx}
-              initial={{ opacity: 0, scale: 1.02 }}
-              animate={{ opacity: 1, scale: 1 }}
-              exit={{ opacity: 0 }}
-              transition={{ duration: 0.3 }}
-              className="absolute inset-0"
-            >
-              <Image
-                src={activeVisual.image}
-                alt={activeItem.title}
-                fill
-                sizes="(max-width: 1024px) 100vw, 58vw"
-                className="object-cover"
-              />
-              <div className="absolute inset-0 bg-black/50" />
-
-              <div className="absolute inset-x-6 bottom-6 space-y-2 text-white">
-                <span className="inline-flex items-center rounded-full bg-accent px-3 py-1 font-mono text-xs font-bold text-accent-foreground">
-                  {activeItem.num}
-                </span>
-                <h3 className="type-section text-white">{activeItem.title}</h3>
-                <p className="max-w-lg text-sm text-white/85">
-                  {activeItem.text}
-                </p>
-              </div>
-            </motion.div>
-          </AnimatePresence>
-        </div>
+        <PrinciplePreviewPanel
+          activeKey={activeIdx}
+          image={activeVisual.image}
+          num={activeItem.num}
+          title={activeItem.title}
+          text={activeItem.text}
+        />
       </div>
 
       <FounderPromiseBanner
