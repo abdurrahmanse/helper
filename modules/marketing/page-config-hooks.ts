@@ -1,88 +1,79 @@
 "use client";
 
-import { useQuery } from "@tanstack/react-query";
+import { useContentQuery } from "@/hooks";
 import { queryKeys } from "@/lib/query-keys";
 import { getCopy } from "@/data";
 import type { Locale } from "@/stores";
 import {
   localPageConfigs,
   pageConfigRepository,
+  type BannerPageKey,
   type SiteCopyData,
 } from "@/modules/marketing/page-config-repository";
 
 export function useSiteCopyQuery(locale: Locale) {
-  return useQuery<SiteCopyData>({
+  return useContentQuery<SiteCopyData>({
     queryKey: queryKeys.marketing.siteCopy(locale),
     queryFn: () => pageConfigRepository.getSiteCopy(locale),
-    initialData: getCopy(locale),
-    initialDataUpdatedAt: 0,
+    fallback: getCopy(locale),
   });
 }
 
 export function useServicesPageConfigQuery() {
-  return useQuery({
+  return useContentQuery({
     queryKey: queryKeys.marketing.pageConfig("services"),
     queryFn: () => pageConfigRepository.getPageConfig("services"),
-    initialData: localPageConfigs.services,
-    initialDataUpdatedAt: 0,
+    fallback: localPageConfigs.services,
   });
 }
 
 export function useProfessionsPageConfigQuery() {
-  return useQuery({
+  return useContentQuery({
     queryKey: queryKeys.marketing.pageConfig("professions"),
     queryFn: () => pageConfigRepository.getPageConfig("professions"),
-    initialData: localPageConfigs.professions,
-    initialDataUpdatedAt: 0,
+    fallback: localPageConfigs.professions,
   });
 }
 
 export function useDestinationsPageConfigQuery() {
-  return useQuery({
+  return useContentQuery({
     queryKey: queryKeys.marketing.pageConfig("destinations"),
     queryFn: () => pageConfigRepository.getPageConfig("destinations"),
-    initialData: localPageConfigs.destinations,
-    initialDataUpdatedAt: 0,
+    fallback: localPageConfigs.destinations,
   });
 }
 
 export function useVideosPageConfigQuery() {
-  return useQuery({
+  return useContentQuery({
     queryKey: queryKeys.marketing.pageConfig("videos"),
     queryFn: () => pageConfigRepository.getPageConfig("videos"),
-    initialData: localPageConfigs.videos,
-    initialDataUpdatedAt: 0,
+    fallback: localPageConfigs.videos,
   });
 }
 
 export function useDocumentsPageConfigQuery() {
-  return useQuery({
+  return useContentQuery({
     queryKey: queryKeys.marketing.pageConfig("documents"),
     queryFn: () => pageConfigRepository.getPageConfig("documents"),
-    initialData: localPageConfigs.documents,
-    initialDataUpdatedAt: 0,
+    fallback: localPageConfigs.documents,
   });
 }
 
 export function useFounderVisualsQuery() {
-  return useQuery({
+  return useContentQuery({
     queryKey: queryKeys.marketing.pageConfig("founderVisuals"),
     queryFn: () => pageConfigRepository.getPageConfig("founderVisuals"),
-    initialData: localPageConfigs.founderVisuals,
-    initialDataUpdatedAt: 0,
+    fallback: localPageConfigs.founderVisuals,
   });
 }
 
-export function usePageBannerQuery(
-  page: import("@/modules/marketing/page-config-repository").BannerPageKey
-) {
-  return useQuery({
+export function usePageBannerQuery(page: BannerPageKey) {
+  return useContentQuery({
     queryKey: queryKeys.marketing.pageConfig(`banner:${page}`),
     queryFn: async () => {
       const banners = await pageConfigRepository.getPageConfig("banners");
       return banners[page];
     },
-    initialData: localPageConfigs.banners[page],
-    initialDataUpdatedAt: 0,
+    fallback: localPageConfigs.banners[page],
   });
 }

@@ -1,25 +1,22 @@
 "use client";
 
-import { useQuery } from "@tanstack/react-query";
+import { useContentQuery } from "@/hooks";
 import { queryKeys } from "@/lib/query-keys";
-import {
-  documentChecklistData,
-  scamRedFlagData,
-} from "@/data";
+import { documentChecklistData, scamRedFlagData } from "@/data";
 import { documentsRepository } from "@/modules/documents/repository";
 
 export function useDocumentsQuery() {
-  return useQuery({
+  return useContentQuery({
     queryKey: queryKeys.documents.all,
     queryFn: () => documentsRepository.getAll(),
-    initialData: documentChecklistData,
+    fallback: documentChecklistData,
   });
 }
 
 export function useScamChecksQuery() {
-  return useQuery({
+  return useContentQuery({
     queryKey: queryKeys.documents.scamChecks,
     queryFn: () => documentsRepository.getScamChecks(),
-    initialData: [...scamRedFlagData],
+    fallback: [...scamRedFlagData],
   });
 }

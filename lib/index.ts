@@ -8,6 +8,7 @@ export {
   ApiError,
   hasRemoteApi,
 } from "@/lib/api-client";
+export * from "@/lib/api";
 export { queryKeys } from "@/lib/query-keys";
 export { cn } from "@/lib/utils";
 export {

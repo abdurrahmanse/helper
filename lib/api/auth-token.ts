@@ -3,22 +3,32 @@ const TOKEN_STORAGE_KEY = "helper-auth-token";
 type UnauthorizedListener = () => void;
 
 const unauthorizedListeners = new Set<UnauthorizedListener>();
+let memoryToken: string | null = null;
 
 function hasStorage(): boolean {
   return typeof window !== "undefined" && Boolean(window.localStorage);
 }
 
 export function getAuthToken(): string | null {
-  if (!hasStorage()) return null;
-  return window.localStorage.getItem(TOKEN_STORAGE_KEY);
+  if (!hasStorage()) return memoryToken;
+  try {
+    return window.localStorage.getItem(TOKEN_STORAGE_KEY) ?? memoryToken;
+  } catch {
+    return memoryToken;
+  }
 }
 
 export function setAuthToken(token: string | null): void {
+  memoryToken = token;
   if (!hasStorage()) return;
-  if (token) {
-    window.localStorage.setItem(TOKEN_STORAGE_KEY, token);
-  } else {
-    window.localStorage.removeItem(TOKEN_STORAGE_KEY);
+  try {
+    if (token) {
+      window.localStorage.setItem(TOKEN_STORAGE_KEY, token);
+    } else {
+      window.localStorage.removeItem(TOKEN_STORAGE_KEY);
+    }
+  } catch {
+    // Fallback to in-memory token when storage is blocked
   }
 }
 

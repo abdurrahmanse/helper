@@ -1,7 +1,6 @@
 "use client";
 
-import { useMutation, useQuery } from "@tanstack/react-query";
-import { toast } from "sonner";
+import { useApiMutation, useContentQuery } from "@/hooks";
 import { queryKeys } from "@/lib/query-keys";
 import {
   founderProfileData,
@@ -34,111 +33,94 @@ import type {
 } from "@/modules/marketing/schema";
 
 export function useContactMutation(onSuccessCallback?: () => void) {
-  return useMutation({
+  return useApiMutation({
     mutationFn: (payload: ContactInquiryInput) =>
       contactRepository.submit(payload),
-    onSuccess: (result) => {
-      if (result.ok) {
-        toast.success(result.message);
-        onSuccessCallback?.();
-      } else {
-        toast.error(result.message);
-      }
-    },
-    onError: (err) => {
-      toast.error(
-        err instanceof Error
-          ? err.message
-          : "Unable to send inquiry right now. Please try WhatsApp."
-      );
+    resolveOutcome: (result) => ({
+      ok: result.ok,
+      message: result.message,
+    }),
+    onSuccess: () => {
+      onSuccessCallback?.();
     },
   });
 }
 
 export function useFounderProfileQuery(locale: Locale) {
-  return useQuery<FounderProfileData>({
+  return useContentQuery<FounderProfileData>({
     queryKey: queryKeys.profile.founder(locale),
     queryFn: () => marketingContentRepository.getFounderProfile(locale),
-    initialData: founderProfileData[locale] as unknown as FounderProfileData,
-    initialDataUpdatedAt: 0,
+    fallback: founderProfileData[locale] as unknown as FounderProfileData,
   });
 }
 
 export function useFreeToolsQuery(locale: Locale) {
-  return useQuery<FreeToolsData>({
+  return useContentQuery<FreeToolsData>({
     queryKey: queryKeys.marketing.freeTools(locale),
     queryFn: () => marketingContentRepository.getFreeTools(locale),
-    initialData: freeToolsShowcaseData[locale] as unknown as FreeToolsData,
-    initialDataUpdatedAt: 0,
+    fallback: freeToolsShowcaseData[locale] as unknown as FreeToolsData,
   });
 }
 
 export function useCostComparisonQuery(locale: Locale) {
-  return useQuery<CostComparisonData>({
+  return useContentQuery<CostComparisonData>({
     queryKey: queryKeys.marketing.costComparison(locale),
     queryFn: () => marketingContentRepository.getCostComparison(locale),
-    initialData: legalVsBrokerData[locale] as unknown as CostComparisonData,
-    initialDataUpdatedAt: 0,
+    fallback: legalVsBrokerData[locale] as unknown as CostComparisonData,
   });
 }
 
 export function useSupportConfigQuery() {
-  return useQuery<SupportConfigData>({
+  return useContentQuery<SupportConfigData>({
     queryKey: queryKeys.marketing.support,
     queryFn: () => marketingContentRepository.getSupportConfig(),
-    initialData: whatsappSupportData as unknown as SupportConfigData,
-    initialDataUpdatedAt: 0,
+    fallback: whatsappSupportData as unknown as SupportConfigData,
   });
 }
 
 export function useLegalContentQuery(locale: Locale) {
-  return useQuery<LegalContentData>({
+  return useContentQuery<LegalContentData>({
     queryKey: queryKeys.marketing.legal(locale),
     queryFn: () => marketingContentRepository.getLegalContent(locale),
-    initialData: legalPageContent[locale] as unknown as LegalContentData,
-    initialDataUpdatedAt: 0,
+    fallback: legalPageContent[locale] as unknown as LegalContentData,
   });
 }
 
 export function useMarqueeDataQuery() {
-  return useQuery<MarqueeData>({
+  return useContentQuery<MarqueeData>({
     queryKey: queryKeys.marketing.marquee,
     queryFn: () => marketingContentRepository.getMarqueeData(),
-    initialData: {
+    fallback: {
       tickets: [...marqueeRouteTickets],
       skills: [...marqueeSkillTracks],
     } as unknown as MarqueeData,
-    initialDataUpdatedAt: 0,
   });
 }
 
 export function useSavingsRegionsQuery() {
-  return useQuery<SavingsRegionsData>({
+  return useContentQuery<SavingsRegionsData>({
     queryKey: queryKeys.marketing.savingsCalculator,
     queryFn: () => marketingContentRepository.getSavingsRegions(),
-    initialData: [...savingsCalculatorRegions] as unknown as SavingsRegionsData,
-    initialDataUpdatedAt: 0,
+    fallback: [...savingsCalculatorRegions] as unknown as SavingsRegionsData,
   });
 }
 
 export function useJourneyPagesQuery() {
-  return useQuery<JourneyPagesData>({
+  return useContentQuery<JourneyPagesData>({
     queryKey: queryKeys.marketing.journey,
     queryFn: () => marketingContentRepository.getJourneyPages(),
-    initialData: siteJourneyPages as unknown as JourneyPagesData,
-    initialDataUpdatedAt: 0,
+    fallback: siteJourneyPages as unknown as JourneyPagesData,
   });
 }
 
 export function useToolsUiCopyQuery(locale: Locale) {
-  return useQuery<ToolsUiCopyData>({
+  return useContentQuery<ToolsUiCopyData>({
     queryKey: queryKeys.marketing.toolsCopy(locale),
     queryFn: () => marketingContentRepository.getToolsUiCopy(locale),
-    initialData: {
+    fallback: {
       savingsCalculator: toolsUiCopy.savingsCalculator[locale],
       documentTracker: toolsUiCopy.documentTracker[locale],
       scamChecker: toolsUiCopy.scamChecker[locale],
     } as ToolsUiCopyData,
-    initialDataUpdatedAt: 0,
   });
 }

@@ -1,21 +1,10 @@
-export type ApiErrorKind =
-  | "network"
-  | "timeout"
-  | "cancelled"
-  | "unauthorized"
-  | "forbidden"
-  | "notFound"
-  | "validation"
-  | "rateLimited"
-  | "server"
-  | "schema"
-  | "unknown";
+import type {
+  ApiErrorKind,
+  ApiErrorMeta,
+  AxiosLikeError,
+} from "./types.ts";
 
-export interface ApiErrorMeta {
-  kind?: ApiErrorKind;
-  requestId?: string;
-  serverMessage?: string;
-}
+export type { ApiErrorKind, ApiErrorMeta };
 
 export const RETRYABLE_KINDS: readonly ApiErrorKind[] = [
   "network",
@@ -71,17 +60,6 @@ export function isApiError(error: unknown): error is ApiError {
 
 export function isRetryableKind(kind: ApiErrorKind): boolean {
   return RETRYABLE_KINDS.includes(kind);
-}
-
-interface AxiosLikeError {
-  isAxiosError: true;
-  code?: string;
-  message?: string;
-  response?: {
-    status?: number;
-    data?: unknown;
-    headers?: Record<string, unknown>;
-  };
 }
 
 function isAxiosLike(error: unknown): error is AxiosLikeError {

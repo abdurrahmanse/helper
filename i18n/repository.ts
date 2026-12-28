@@ -9,6 +9,7 @@ const dictionarySchema = z.object({
   theme: z.record(z.string(), z.string()).optional(),
   status: z.record(z.string(), z.string()).optional(),
   actions: z.record(z.string(), z.string()).optional(),
+  errors: z.record(z.string(), z.string()).optional(),
 });
 
 export const i18nRepository = {
@@ -25,6 +26,7 @@ export const i18nRepository = {
         theme: { ...base.theme, ...remote.theme },
         status: { ...base.status, ...remote.status },
         actions: { ...base.actions, ...remote.actions },
+        errors: { ...base.errors, ...remote.errors },
       } as Dictionary;
     }
     return localDictionaries[locale];

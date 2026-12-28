@@ -1,41 +1,42 @@
 "use client";
 
 import * as React from "react";
-import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { useContentQuery, usePrefetch } from "@/hooks";
+import { STALE_TIME } from "@/lib/api/query-config";
 import { queryKeys } from "@/lib/query-keys";
 import { serviceItems } from "@/data";
 import { servicesRepository } from "@/modules/services/repository";
 
 export function useServicesQuery() {
-  return useQuery({
+  return useContentQuery({
     queryKey: queryKeys.services.all,
     queryFn: () => servicesRepository.getAll(),
-    initialData: serviceItems,
+    fallback: serviceItems,
   });
 }
 
 export function useServiceDetailQuery(slug: string) {
   const fallback = serviceItems.find((item) => item.id === slug) ?? null;
 
-  return useQuery({
+  return useContentQuery({
     queryKey: queryKeys.services.detail(slug),
     queryFn: () => servicesRepository.getBySlug(slug),
-    initialData: fallback,
+    fallback,
     enabled: Boolean(slug),
   });
 }
 
 export function usePrefetchServiceDetail() {
-  const queryClient = useQueryClient();
+  const prefetch = usePrefetch();
 
   return React.useCallback(
     (slug: string) => {
-      void queryClient.prefetchQuery({
+      prefetch({
         queryKey: queryKeys.services.detail(slug),
         queryFn: () => servicesRepository.getBySlug(slug),
-        staleTime: 60 * 1000,
+        staleTime: STALE_TIME.dynamic,
       });
     },
-    [queryClient]
+    [prefetch]
   );
 }

@@ -1,14 +1,14 @@
 "use client";
 
-import { useQuery } from "@tanstack/react-query";
+import { useContentQuery } from "@/hooks";
 import { queryKeys } from "@/lib/query-keys";
 import { destinationCorridors } from "@/data";
 import { destinationsRepository } from "@/modules/destinations/repository";
 
 export function useDestinationsQuery() {
-  return useQuery({
+  return useContentQuery({
     queryKey: queryKeys.destinations.all,
     queryFn: () => destinationsRepository.getAll(),
-    initialData: destinationCorridors,
+    fallback: destinationCorridors,
   });
 }

@@ -1,29 +1,29 @@
 "use client";
 
-import { keepPreviousData, useQuery } from "@tanstack/react-query";
+import { useContentQuery } from "@/hooks";
 import { queryKeys } from "@/lib/query-keys";
 import { creatorChannels, videoGuides } from "@/data";
 import { mediaRepository } from "@/modules/media/repository";
 import type { VideoPlatform } from "@/modules/media/types";
 
 export function useVideosQuery(platform: "all" | VideoPlatform = "all") {
-  const initialData =
+  const fallback =
     platform === "all"
       ? videoGuides
       : videoGuides.filter((v) => v.platform === platform);
 
-  return useQuery({
+  return useContentQuery({
     queryKey: queryKeys.media.list(platform),
     queryFn: () => mediaRepository.getVideos(platform),
-    initialData,
-    placeholderData: keepPreviousData,
+    fallback,
+    keepPrevious: true,
   });
 }
 
 export function useCreatorChannelsQuery() {
-  return useQuery({
+  return useContentQuery({
     queryKey: queryKeys.media.channels,
     queryFn: () => mediaRepository.getChannels(),
-    initialData: creatorChannels,
+    fallback: creatorChannels,
   });
 }

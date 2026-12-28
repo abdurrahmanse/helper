@@ -1,6 +1,10 @@
 "use client";
 
-import { keepPreviousData, useQuery } from "@tanstack/react-query";
+import {
+  keepPreviousData,
+  useQuery,
+  type DefinedUseQueryResult,
+} from "@tanstack/react-query";
 import { STALE_TIME } from "@/lib/api/query-config";
 import type { ContentQueryOptions } from "@/hooks/types";
 
@@ -15,8 +19,8 @@ export function useContentQuery<T>({
   staleTime = STALE_TIME.content,
   enabled = true,
   keepPrevious = false,
-}: ContentQueryOptions<T>) {
-  return useQuery<T>({
+}: ContentQueryOptions<T>): DefinedUseQueryResult<T, Error> {
+  return useQuery({
     queryKey,
     queryFn: ({ signal }) => queryFn(signal),
     initialData: fallback,
@@ -24,5 +28,5 @@ export function useContentQuery<T>({
     staleTime,
     enabled,
     placeholderData: keepPrevious ? keepPreviousData : undefined,
-  });
+  }) as DefinedUseQueryResult<T, Error>;
 }
