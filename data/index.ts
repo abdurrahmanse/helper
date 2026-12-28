@@ -42,4 +42,6 @@ export {
   legalVsBrokerData,
   savingsCalculatorRegions,
   legalRouteTickerItems,
+  marqueeRouteTickets,
+  marqueeSkillTracks,
 } from "@/data/pages/tools-comparison";
