@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 import { Compass } from "lucide-react";
 import { useDestinationsQuery } from "@/modules/destinations/hooks";
 import type { DestinationCorridor } from "@/modules/destinations/types";
@@ -89,7 +89,7 @@ export function DestinationsGrid() {
               : "";
 
             return (
-              <motion.div
+              <m.div
                 key={item.id}
                 initial={{ opacity: 0, y: 14 }}
                 animate={{ opacity: 1, y: 0 }}
@@ -101,7 +101,7 @@ export function DestinationsGrid() {
                   isBn={isBn}
                   isHeroWide={isHeroWide}
                 />
-              </motion.div>
+              </m.div>
             );
           })}
 

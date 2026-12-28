@@ -16,7 +16,7 @@ export function Section({
 }: SectionProps) {
   return (
     <section
-      className={cn(sectionVariants({ tone, spacing }), className)}
+      className={cn("cv-auto", sectionVariants({ tone, spacing }), className)}
       {...props}
     >
       <Container className={containerClassName}>{children}</Container>

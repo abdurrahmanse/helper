@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 import { useServicesQuery } from "@/modules/services/hooks";
 import type { ServiceCategoryFilter } from "@/modules/services/types";
 import { serviceBentoSpanClasses } from "@/modules/services/styles";
@@ -63,7 +63,7 @@ export function ServicesCatalog() {
           }
         >
           {filtered.map((service, idx) => (
-            <motion.div
+            <m.div
               key={service.id}
               initial={{ opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
@@ -79,7 +79,7 @@ export function ServicesCatalog() {
                 index={idx}
                 featured={isBentoMode && (idx === 0 || idx === 3)}
               />
-            </motion.div>
+            </m.div>
           ))}
         </div>
       </QueryBoundary>

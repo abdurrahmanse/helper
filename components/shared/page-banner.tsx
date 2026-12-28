@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 import { ChevronRight, Home, Sparkles } from "lucide-react";
 import { BdFlagBackdrop } from "@/components/shared/bd-flag-backdrop";
 import { Container } from "@/components/shared/container";
@@ -46,7 +46,7 @@ export function PageBanner({
       <BdFlagBackdrop variant="banner" pattern={cfg.pattern} />
       <Container className="relative z-10">
         <div className="grid items-center gap-8 lg:grid-cols-12 lg:gap-10">
-          <motion.div
+          <m.div
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.3 }}
@@ -72,10 +72,10 @@ export function PageBanner({
 
             <PageBannerExtras variant={variant} />
             {children && <div className="pt-2">{children}</div>}
-          </motion.div>
+          </m.div>
 
           {hasVisual && (
-            <motion.div
+            <m.div
               initial={{ opacity: 0, scale: 0.98 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ duration: 0.35, delay: 0.05 }}
@@ -87,7 +87,7 @@ export function PageBanner({
                 imageAlt={imageAlt ?? resolvedTitle}
                 badge={resolvedBadge}
               />
-            </motion.div>
+            </m.div>
           )}
         </div>
       </Container>

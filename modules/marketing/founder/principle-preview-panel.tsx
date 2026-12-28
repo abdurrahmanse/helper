@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, m } from "framer-motion";
 
 export function PrinciplePreviewPanel({
   activeKey,
@@ -19,7 +19,7 @@ export function PrinciplePreviewPanel({
   return (
     <div className="relative min-h-80 overflow-hidden rounded-3xl bg-[#0D1117] lg:col-span-7">
       <AnimatePresence mode="wait">
-        <motion.div
+        <m.div
           key={activeKey}
           initial={{ opacity: 0, scale: 1.02 }}
           animate={{ opacity: 1, scale: 1 }}
@@ -43,7 +43,7 @@ export function PrinciplePreviewPanel({
             <h3 className="type-section text-white">{title}</h3>
             <p className="max-w-lg text-sm text-white/85">{text}</p>
           </div>
-        </motion.div>
+        </m.div>
       </AnimatePresence>
     </div>
   );
