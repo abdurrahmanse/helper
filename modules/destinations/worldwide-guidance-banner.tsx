@@ -103,7 +103,7 @@ export function WorldwideGuidanceBanner() {
             className="object-cover"
           />
           <div className="absolute inset-0 bg-linear-to-t from-black/55 via-transparent to-transparent" />
-          <div className="absolute bottom-3.5 left-3.5 right-3.5 flex items-center justify-between rounded-xl bg-background/90 px-3.5 py-2.5 backdrop-blur-md">
+          <div className="absolute bottom-3.5 left-3.5 right-3.5 flex items-center justify-between rounded-xl bg-background/90 px-3.5 py-2.5">
             <span className="inline-flex items-center gap-2 text-xs font-bold text-foreground">
               <Globe2 className="h-4 w-4 text-brand-teal" />
               {isBn ? "১৯০+ দেশ • সরাসরি গাইড" : "190+ Countries • Direct Guide"}

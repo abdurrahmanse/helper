@@ -7,7 +7,7 @@ export const statusPillToneClasses: Record<AtomTone, string> = {
   gold: "bg-brand-gold-soft text-brand-gold",
   violet: "bg-brand-violet-soft text-brand-violet",
   muted: "bg-muted text-foreground",
-  glass: "bg-white/15 text-white backdrop-blur-md",
+  glass: "bg-black/60 text-white",
   youtube: "bg-[#DC2626] text-white",
   facebook: "bg-[#1877F2] text-white",
 };

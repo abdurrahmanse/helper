@@ -15,7 +15,7 @@ export function AboutFounderCollage({ isBn }: { isBn: boolean }) {
         imageClassName="object-top"
         className="aspect-4/4 bg-[#0D1117] xs:col-span-8 xs:aspect-4/5"
       >
-        <div className="absolute inset-x-3 bottom-3 rounded-2xl bg-[#07130E]/90 p-3.5 text-white backdrop-blur-md">
+        <div className="absolute inset-x-3 bottom-3 rounded-2xl bg-[#07130E]/90 p-3.5 text-white">
           <p className="inline-flex items-center gap-1.5 font-display text-sm font-bold sm:text-base">
             {isBn ? "আবদুর রহমান" : "Abdur Rahman"}
             <BadgeCheck className="h-4 w-4 text-emerald-400" />

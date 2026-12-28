@@ -67,7 +67,7 @@ export function FounderPortraitCollage({
         </div>
       </div>
 
-      <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-card/90 px-4 py-3 backdrop-blur-md xs:col-span-12">
+      <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-card/90 px-4 py-3 xs:col-span-12">
         <span className="inline-flex items-center gap-2 text-xs font-semibold text-foreground">
           <Globe2 className="h-4 w-4 text-brand-teal" />
           {locationBadge}

@@ -1,12 +1,10 @@
 import { Suspense } from "react";
+import dynamic from "next/dynamic";
 import {
   HeroSection,
   LegalRoutesTicker,
   ServicesSection,
-  AboutUsSection,
-  FreeToolsStrip,
 } from "@/modules/marketing";
-import { VideoShowcaseSection } from "@/modules/media";
 import { WorldwideGuidanceBanner } from "@/modules/destinations";
 import {
   Container,
@@ -20,6 +18,36 @@ import {
   HeroSkeleton,
   VideoGridSkeleton,
 } from "@/components/skeletons";
+
+const VideoShowcaseSection = dynamic(
+  () =>
+    import("@/modules/media/video-showcase-section").then(
+      (mod) => mod.VideoShowcaseSection
+    ),
+  {
+    loading: () => (
+      <Container className="py-16">
+        <VideoGridSkeleton count={3} />
+      </Container>
+    ),
+  }
+);
+
+const AboutUsSection = dynamic(
+  () =>
+    import("@/modules/marketing/home/about-us-section").then(
+      (mod) => mod.AboutUsSection
+    ),
+  { loading: () => <BentoSkeleton /> }
+);
+
+const FreeToolsStrip = dynamic(
+  () =>
+    import("@/modules/marketing/home/free-tools-strip").then(
+      (mod) => mod.FreeToolsStrip
+    ),
+  { loading: () => <BentoSkeleton /> }
+);
 
 export default function HomePage() {
   return (

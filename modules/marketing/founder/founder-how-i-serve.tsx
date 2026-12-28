@@ -60,7 +60,7 @@ export function FounderHowIServe() {
                   </span>
                 }
                 topRight={
-                  <span className="rounded-full bg-black/55 px-3 py-1 font-mono text-xs font-bold text-white backdrop-blur-md">
+                  <span className="rounded-full bg-black/55 px-3 py-1 font-mono text-xs font-bold text-white">
                     {stepNum}
                   </span>
                 }

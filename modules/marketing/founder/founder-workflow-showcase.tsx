@@ -57,7 +57,7 @@ export function FounderWorkflowShowcase() {
                     <Icon className="h-5 w-5" />
                   </span>
 
-                  <span className="absolute right-3.5 top-3.5 rounded-full bg-black/65 px-2.5 py-0.5 font-mono text-xs font-bold text-white backdrop-blur-md">
+                  <span className="absolute right-3.5 top-3.5 rounded-full bg-black/65 px-2.5 py-0.5 font-mono text-xs font-bold text-white">
                     {step.num}
                   </span>
 

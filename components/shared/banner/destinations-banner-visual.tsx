@@ -23,7 +23,7 @@ export function DestinationsBannerVisual() {
         <Globe2 className="h-4 w-4" />
         {t("banners.destinations.worldwideBadge")}
       </div>
-      <div className="absolute inset-x-4 bottom-4 flex flex-wrap items-center justify-between gap-2 rounded-2xl bg-[#0D1117]/85 px-4 py-3 text-white backdrop-blur-md">
+      <div className="absolute inset-x-4 bottom-4 flex flex-wrap items-center justify-between gap-2 rounded-2xl bg-[#0D1117]/85 px-4 py-3 text-white">
         <span className="inline-flex items-center gap-2 text-xs font-bold">
           <ShieldCheck className="h-4 w-4 text-emerald-400" />
           {t("banners.destinations.legalLowCost")}

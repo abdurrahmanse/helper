@@ -24,7 +24,7 @@ export function ContactBannerVisual() {
         trailing={
           <span className="h-2.5 w-2.5 shrink-0 rounded-full bg-brand-teal" />
         }
-        className="absolute inset-x-4 bottom-4 rounded-2xl bg-card/95 p-3.5 backdrop-blur-md"
+        className="absolute inset-x-4 bottom-4 rounded-2xl bg-card/95 p-3.5"
       />
     </div>
   );
