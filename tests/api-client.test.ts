@@ -20,6 +20,11 @@ import {
   onUnauthorized,
   setAuthToken,
 } from "../lib/api/auth-token.ts";
+import {
+  actionAckSchema,
+  bookmarkResponseSchema,
+} from "../lib/api/mutation-schemas.ts";
+import { API_ENDPOINTS } from "../config/endpoints.ts";
 
 test("classifyError maps transport codes and HTTP statuses accurately", () => {
   assert.equal(classifyError(0, "ERR_CANCELED"), "cancelled");
@@ -143,4 +148,34 @@ test("auth-token manages bearer token and 401 listeners cleanly", () => {
 
   setAuthToken(null);
   assert.equal(getAuthToken(), null);
+});
+
+test("mutation response schemas and REST mutation endpoints are valid", () => {
+  const bookmark = bookmarkResponseSchema.parse({
+    ok: true,
+    id: "international-cv",
+    saved: true,
+  });
+  assert.equal(bookmark.saved, true);
+
+  const ack = actionAckSchema.parse({
+    ok: true,
+    message: "Saved",
+    timestamp: new Date().toISOString(),
+  });
+  assert.equal(ack.ok, true);
+
+  assert.equal(
+    API_ENDPOINTS.services.bookmark("international-cv"),
+    "/services/international-cv/bookmark"
+  );
+  assert.equal(
+    API_ENDPOINTS.documents.toggleItem("epassport"),
+    "/documents/epassport/toggle"
+  );
+  assert.equal(API_ENDPOINTS.cvGuide.saveOrder, "/cv-guide/order");
+  assert.equal(
+    API_ENDPOINTS.marketing.saveSavingsEstimate,
+    "/tools/savings-estimates"
+  );
 });

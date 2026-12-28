@@ -5,12 +5,19 @@ import dynamic from "next/dynamic";
 import Image from "next/image";
 import { Clock, Eye, Play, Sparkles } from "lucide-react";
 import {
+  BookmarkButton,
   PlatformBadge,
   PlayButtonBadge,
   StatusPill,
 } from "@/components/atoms";
 import type { VideoGuide } from "@/modules/media/types";
+import {
+  useBookmarkVideoMutation,
+  useTrackVideoViewMutation,
+} from "@/modules/media/hooks";
 import { useVideosPageConfigQuery } from "@/modules/marketing/page-config-hooks";
+import { useAppPreferencesStore } from "@/stores";
+import { useMounted } from "@/hooks";
 
 const VideoDetailModal = dynamic(
   () =>
@@ -28,14 +35,31 @@ export function FeaturedVideoStage({
   isBn: boolean;
 }) {
   const [open, setOpen] = React.useState(false);
+  const mounted = useMounted();
+  const trackView = useTrackVideoViewMutation();
+  const bookmarkVideo = useBookmarkVideoMutation();
+  const savedVideoIds = useAppPreferencesStore((s) => s.savedVideoIds);
+  const isSaved = mounted && savedVideoIds.includes(video.id);
   const { data: vidConfig } = useVideosPageConfigQuery();
   const videosPageData = vidConfig.pageData;
 
+  const handleOpen = () => {
+    setOpen(true);
+    trackView.mutate({ id: video.id, platform: video.platform });
+  };
+
   return (
     <>
-      <button
-        type="button"
-        onClick={() => setOpen(true)}
+      <div
+        role="button"
+        tabIndex={0}
+        onClick={handleOpen}
+        onKeyDown={(e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            handleOpen();
+          }
+        }}
         className="group relative block w-full overflow-hidden rounded-3xl bg-[#0D1117] text-left transition-transform duration-300 hover:-translate-y-0.5 cursor-pointer"
       >
         <div className="relative min-h-72 w-full sm:aspect-16/9 lg:aspect-21/9">
@@ -61,7 +85,17 @@ export function FeaturedVideoStage({
                 : videosPageData.featuredBadge.en}
             </StatusPill>
 
-            <PlatformBadge platform={video.platform} />
+            <div className="flex items-center gap-2">
+              <PlatformBadge platform={video.platform} />
+              <BookmarkButton
+                saved={isSaved}
+                isPending={bookmarkVideo.isPending}
+                label={isBn ? "ভিডিও সেভ করুন" : "Save video"}
+                onToggle={() =>
+                  bookmarkVideo.mutate({ id: video.id, saved: !isSaved })
+                }
+              />
+            </div>
           </div>
 
           <div className="absolute inset-0 flex items-center justify-center">
@@ -94,7 +128,7 @@ export function FeaturedVideoStage({
             </span>
           </div>
         </div>
-      </button>
+      </div>
 
       {open && (
         <VideoDetailModal

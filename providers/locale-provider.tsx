@@ -22,6 +22,7 @@ import {
   type TranslateParams,
 } from "@/i18n";
 import { useAppPreferencesStore } from "@/stores/app-preferences-store";
+import { useSyncLocaleMutation } from "@/modules/marketing/hooks";
 
 export type { Locale };
 
@@ -72,9 +73,24 @@ export function LocaleProvider({ children }: { children: React.ReactNode }) {
 export function useI18n() {
   const mounted = useMounted();
   const storedLocale = useAppPreferencesStore((s) => s.locale);
-  const setLocale = useAppPreferencesStore((s) => s.setLocale);
-  const toggleLocale = useAppPreferencesStore((s) => s.toggleLocale);
+  const setStoredLocale = useAppPreferencesStore((s) => s.setLocale);
+  const toggleStoredLocale = useAppPreferencesStore((s) => s.toggleLocale);
+  const syncLocale = useSyncLocaleMutation();
   const contextDict = React.useContext(DictionaryContext);
+
+  const setLocale = React.useCallback(
+    (next: Locale) => {
+      setStoredLocale(next);
+      syncLocale.mutate(next);
+    },
+    [setStoredLocale, syncLocale]
+  );
+
+  const toggleLocale = React.useCallback(() => {
+    const next: Locale = storedLocale === "bn" ? "en" : "bn";
+    toggleStoredLocale();
+    syncLocale.mutate(next);
+  }, [storedLocale, toggleStoredLocale, syncLocale]);
 
   const locale: Locale = mounted ? storedLocale : DEFAULT_LOCALE;
   const isBn = locale === "bn";
