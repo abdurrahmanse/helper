@@ -45,7 +45,7 @@ helper/
    - All image paths and route builders live in `constants/`.
 2. **Backend / API Readiness**:
    - Set `NEXT_PUBLIC_API_URL` in `.env.local` to connect any REST backend matching `config/endpoints.ts`.
-   - Set `RESEND_API_KEY` to deliver Contact & Assessment Server Action submissions by email.
+   - Set `BREVO_API_KEY` (and verified `BREVO_SENDER_EMAIL`) to deliver Contact & Assessment Server Action submissions via Brevo.
    - Set `NEXT_PUBLIC_GA_ID` or `NEXT_PUBLIC_PLAUSIBLE_DOMAIN` to enable privacy-friendly analytics.
 3. **Quality Gates**:
    - `npm run verify` runs `tsc --noEmit && eslint && node --test tests/*.test.ts`.

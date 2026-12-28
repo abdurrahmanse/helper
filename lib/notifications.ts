@@ -7,39 +7,43 @@ export interface DeskEmailPayload {
 }
 
 /**
- * Sends a notification email via Resend REST API when RESEND_API_KEY is configured.
- * Gracefully no-ops in local/demo environments with zero runtime dependency overhead.
+ * Sends a transactional notification email via Brevo REST API (free tier: 300/day)
+ * when BREVO_API_KEY is configured. Gracefully no-ops in local/demo mode.
  */
 export async function sendDeskNotificationEmail(
   payload: DeskEmailPayload
-): Promise<{ delivered: boolean; provider: "resend" | "local" }> {
-  const apiKey = process.env.RESEND_API_KEY;
+): Promise<{ delivered: boolean; provider: "brevo" | "local" }> {
+  const apiKey = process.env.BREVO_API_KEY?.trim();
   if (!apiKey) {
     return { delivered: false, provider: "local" };
   }
 
-  const receiver = process.env.CONTACT_RECEIVER_EMAIL || siteConfig.email;
-  const from =
-    process.env.RESEND_FROM_EMAIL || "HELPER Desk <onboarding@resend.dev>";
+  const receiverEmail =
+    process.env.CONTACT_RECEIVER_EMAIL?.trim() || siteConfig.email;
+  const senderEmail =
+    process.env.BREVO_SENDER_EMAIL?.trim() || receiverEmail;
+  const senderName =
+    process.env.BREVO_SENDER_NAME?.trim() || "HELPER Desk";
 
   try {
-    const response = await fetch("https://api.resend.com/emails", {
+    const response = await fetch("https://api.brevo.com/v3/smtp/email", {
       method: "POST",
       headers: {
-        Authorization: `Bearer ${apiKey}`,
+        "api-key": apiKey,
         "Content-Type": "application/json",
+        Accept: "application/json",
       },
       body: JSON.stringify({
-        from,
-        to: [receiver],
-        reply_to: payload.replyTo,
+        sender: { name: senderName, email: senderEmail },
+        to: [{ email: receiverEmail, name: "Abdur Rahman" }],
+        ...(payload.replyTo ? { replyTo: { email: payload.replyTo } } : {}),
         subject: payload.subject,
-        text: payload.text,
+        textContent: payload.text,
       }),
     });
 
-    return { delivered: response.ok, provider: "resend" };
+    return { delivered: response.ok, provider: "brevo" };
   } catch {
-    return { delivered: false, provider: "resend" };
+    return { delivered: false, provider: "brevo" };
   }
 }
