@@ -4,6 +4,7 @@ export { SectionHeader } from "@/components/shared/section-header";
 export { PageBanner } from "@/components/shared/page-banner";
 export { PageCtaBanner } from "@/components/shared/page-cta-banner";
 export { RelatedPagesStrip } from "@/components/shared/related-pages-strip";
+export { MarqueeTrack } from "@/components/shared/marquee-track";
 export { VisualFrame } from "@/components/shared/visual-frame";
 export { IconBox } from "@/components/shared/icon-box";
 export { ActionButton } from "@/components/shared/action-button";
