@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 import {
   ArrowUpRight,
   BadgeCheck,
@@ -35,7 +35,7 @@ export function WhatsAppSupportCard({
   const copy = isBn ? support.card.bn : support.card.en;
 
   return (
-    <motion.div
+    <m.div
       initial={{ opacity: 0, y: 14, scale: 0.96 }}
       animate={{ opacity: 1, y: 0, scale: 1 }}
       exit={{ opacity: 0, y: 10, scale: 0.96 }}
@@ -132,6 +132,6 @@ export function WhatsAppSupportCard({
           </Link>
         </div>
       </div>
-    </motion.div>
+    </m.div>
   );
 }

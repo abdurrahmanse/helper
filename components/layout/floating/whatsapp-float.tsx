@@ -1,10 +1,18 @@
 "use client";
 
 import * as React from "react";
+import dynamic from "next/dynamic";
 import { AnimatePresence } from "framer-motion";
 import { useI18n } from "@/providers/locale-provider";
-import { WhatsAppSupportCard } from "@/components/layout/floating/whatsapp-support-card";
 import { WhatsAppTriggerPill } from "@/components/layout/floating/whatsapp-trigger-pill";
+
+const WhatsAppSupportCard = dynamic(
+  () =>
+    import("@/components/layout/floating/whatsapp-support-card").then(
+      (mod) => mod.WhatsAppSupportCard
+    ),
+  { ssr: false }
+);
 
 export function WhatsAppFloat() {
   const { isBn } = useI18n();
