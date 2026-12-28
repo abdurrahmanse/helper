@@ -1,10 +1,18 @@
 "use client";
 
 import * as React from "react";
-import { Calculator, PiggyBank, ShieldAlert, ShieldCheck } from "lucide-react";
+import {
+  BookmarkCheck,
+  Calculator,
+  PiggyBank,
+  ShieldAlert,
+  ShieldCheck,
+} from "lucide-react";
 import { FilterPills } from "@/components/shared/filter-pills";
 import { StatTile } from "@/components/atoms";
+import { Button } from "@/components/ui/button";
 import {
+  useSaveSavingsEstimateMutation,
   useSavingsRegionsQuery,
   useToolsUiCopyQuery,
 } from "@/modules/marketing/hooks";
@@ -23,6 +31,7 @@ export function SavingsCalculatorCard() {
   const [regionId, setRegionId] = React.useState<RegionId>("europe");
   const { data: regions } = useSavingsRegionsQuery();
   const { data: uiCopy } = useToolsUiCopyQuery(locale);
+  const saveEstimate = useSaveSavingsEstimateMutation();
   const copy = uiCopy.savingsCalculator;
 
   const active = regions.find((r) => r.id === regionId) ?? regions[0];
@@ -94,6 +103,27 @@ export function SavingsCalculatorCard() {
             className="h-full rounded-full bg-primary transition-all duration-500"
             style={{ width: `${legalBarWidth}%` }}
           />
+        </div>
+        <div className="flex justify-end pt-1">
+          <Button
+            type="button"
+            variant="outline"
+            size="sm"
+            disabled={saveEstimate.isPending}
+            onClick={() =>
+              saveEstimate.mutate({
+                regionId: active.id,
+                brokerCostBdt: active.brokerCostBdt,
+                legalCostBdt: active.legalCostBdt,
+                savedBdt: saved,
+                locale,
+              })
+            }
+            className="rounded-full"
+          >
+            <BookmarkCheck className="h-3.5 w-3.5" />
+            {isBn ? "হিসাব সেভ করুন" : "Save Estimate"}
+          </Button>
         </div>
       </div>
     </div>

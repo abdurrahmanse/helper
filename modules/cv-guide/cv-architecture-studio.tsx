@@ -16,8 +16,12 @@ import {
   sortableKeyboardCoordinates,
   verticalListSortingStrategy,
 } from "@dnd-kit/sortable";
-import { toast } from "sonner";
-import { useCvGuideQuery } from "@/modules/cv-guide/hooks";
+import {
+  useCvGuideQuery,
+  useResetCvStudioMutation,
+  useSaveCvOrderMutation,
+  useToggleCvRuleMutation,
+} from "@/modules/cv-guide/hooks";
 import { SortableSectionRow } from "@/modules/cv-guide/sortable-section-row";
 import { AtsScoreCard } from "@/modules/cv-guide/ats-score-card";
 import { useMounted } from "@/hooks";
@@ -34,9 +38,9 @@ export function CvArchitectureStudio() {
   const rules = cvConfig.rules;
   const storedSections = useCvStudioStore((s) => s.sections);
   const storedRules = useCvStudioStore((s) => s.checkedRuleIds);
-  const setSections = useCvStudioStore((s) => s.setSections);
-  const toggleRule = useCvStudioStore((s) => s.toggleRule);
-  const resetOrder = useCvStudioStore((s) => s.resetOrder);
+  const saveOrderMutation = useSaveCvOrderMutation();
+  const toggleRuleMutation = useToggleCvRuleMutation();
+  const resetStudioMutation = useResetCvStudioMutation();
 
   const sections = mounted ? storedSections : defaultSections;
   const checkedRules = mounted ? storedRules : ["single-col", "no-personal"];
@@ -53,7 +57,7 @@ export function CvArchitectureStudio() {
     if (over && active.id !== over.id) {
       const oldIndex = sections.findIndex((i) => i.id === active.id);
       const newIndex = sections.findIndex((i) => i.id === over.id);
-      setSections(arrayMove(sections, oldIndex, newIndex));
+      saveOrderMutation.mutate(arrayMove(sections, oldIndex, newIndex));
     }
   };
 
@@ -81,14 +85,8 @@ export function CvArchitectureStudio() {
           <Button
             variant="outline"
             size="sm"
-            onClick={() => {
-              resetOrder();
-              toast.info(
-                isBn
-                  ? "স্ট্যান্ডার্ড সিভি অর্ডার রিসেট হয়েছে।"
-                  : "Restored recommended international CV order."
-              );
-            }}
+            disabled={resetStudioMutation.isPending}
+            onClick={() => resetStudioMutation.mutate()}
           >
             {isBn ? "রিসেট করুন" : "Reset Order"}
           </Button>
@@ -121,7 +119,12 @@ export function CvArchitectureStudio() {
           rules={rules}
           atsScore={atsScore}
           checkedRules={checkedRules}
-          onToggleRule={toggleRule}
+          onToggleRule={(id) =>
+            toggleRuleMutation.mutate({
+              id,
+              checked: !checkedRules.includes(id),
+            })
+          }
           isBn={isBn}
         />
       </div>

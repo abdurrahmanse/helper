@@ -2,7 +2,11 @@
 
 import * as React from "react";
 import { toast } from "sonner";
-import { useDocumentsQuery } from "@/modules/documents/hooks";
+import {
+  useDocumentsQuery,
+  useResetDocumentsMutation,
+  useToggleDocumentMutation,
+} from "@/modules/documents/hooks";
 import { useDocumentChecklistStore } from "@/modules/documents/store";
 import { DocumentChecklistRow } from "@/modules/documents/document-checklist-row";
 import { DocumentProgressCard } from "@/modules/documents/document-progress-card";
@@ -27,7 +31,9 @@ export function DocumentChecklistTracker() {
     isError,
     refetch,
   } = useDocumentsQuery();
-  const { completedIds, toggleItem, resetAll } = useDocumentChecklistStore();
+  const completedIds = useDocumentChecklistStore((s) => s.completedIds);
+  const toggleDocument = useToggleDocumentMutation();
+  const resetDocuments = useResetDocumentsMutation();
 
   const activeIds = mounted ? completedIds : ["epassport", "nid-birth"];
   const total = checklist.length || 1;
@@ -52,7 +58,7 @@ export function DocumentChecklistTracker() {
         completedCount={completedCount}
         total={total}
         isBn={isBn}
-        onReset={resetAll}
+        onReset={() => resetDocuments.mutate()}
       />
 
       <Tabs defaultValue="all">
@@ -81,15 +87,20 @@ export function DocumentChecklistTracker() {
                 }
               >
                 <div className="grid gap-3 md:grid-cols-2">
-                  {items.map((item) => (
-                    <DocumentChecklistRow
-                      key={item.id}
-                      item={item}
-                      checked={activeIds.includes(item.id)}
-                      isBn={isBn}
-                      onToggle={toggleItem}
-                    />
-                  ))}
+                  {items.map((item) => {
+                    const isChecked = activeIds.includes(item.id);
+                    return (
+                      <DocumentChecklistRow
+                        key={item.id}
+                        item={item}
+                        checked={isChecked}
+                        isBn={isBn}
+                        onToggle={(id) =>
+                          toggleDocument.mutate({ id, completed: !isChecked })
+                        }
+                      />
+                    );
+                  })}
                 </div>
               </QueryBoundary>
             </TabsContent>

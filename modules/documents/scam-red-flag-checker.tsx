@@ -1,11 +1,15 @@
 "use client";
 
 import * as React from "react";
-import { useScamChecksQuery } from "@/modules/documents/hooks";
+import {
+  useScamChecksQuery,
+  useSubmitScamCheckMutation,
+} from "@/modules/documents/hooks";
 import { ScamRiskPanel } from "@/modules/documents/scam-risk-panel";
 import { useI18n } from "@/providers/locale-provider";
 import { buildWhatsAppUrl } from "@/lib/links";
 import { SectionHeader } from "@/components/shared";
+import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import { useToolsUiCopyQuery } from "@/modules/marketing/hooks";
 
@@ -14,6 +18,7 @@ export function ScamRedFlagChecker() {
   const { data: uiCopy } = useToolsUiCopyQuery(locale);
   const copy = uiCopy.scamChecker;
   const { data: flags = [] } = useScamChecksQuery();
+  const submitAudit = useSubmitScamCheckMutation();
   const [selected, setSelected] = React.useState<string[]>([]);
 
   const toggle = (id: string) => {
@@ -59,8 +64,25 @@ export function ScamRedFlagChecker() {
           })}
         </div>
 
-        <div className="lg:col-span-5">
+        <div className="space-y-3 lg:col-span-5">
           <ScamRiskPanel count={count} waHref={waHref} isBn={isBn} />
+          {count > 0 && (
+            <Button
+              type="button"
+              variant="outline"
+              className="w-full rounded-full"
+              disabled={submitAudit.isPending}
+              onClick={() =>
+                submitAudit.mutate({
+                  flagIds: selected,
+                  riskLevel: count >= 3 ? "high" : count === 2 ? "medium" : "low",
+                  locale,
+                })
+              }
+            >
+              {isBn ? "অডিট রিপোর্ট সেভ করুন" : "Save Scam Audit Report"}
+            </Button>
+          )}
         </div>
       </div>
     </section>
