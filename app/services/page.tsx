@@ -1,13 +1,12 @@
 import type { Metadata } from "next";
 import {
-  PageBanner,
+  DynamicPageBanner,
   PageCtaBanner,
   RelatedPagesStrip,
 } from "@/components/shared";
 import { Container } from "@/components/shared/container";
 import { ServicesCatalog } from "@/modules/services";
 import { LegalVsBrokerCard } from "@/modules/marketing";
-import { servicesPageData } from "@/data";
 
 export const metadata: Metadata = {
   title: "Services & Guidance Support",
@@ -16,22 +15,9 @@ export const metadata: Metadata = {
 };
 
 export default function ServicesPage() {
-  const { banner } = servicesPageData;
   return (
     <>
-      <PageBanner
-        variant="services"
-        eyebrow={banner.eyebrow}
-        eyebrowBn={banner.eyebrowBn}
-        title={banner.title}
-        titleBn={banner.titleBn}
-        description={banner.description}
-        descriptionBn={banner.descriptionBn}
-        imageSrc="/images/cv-documents-desk.jpg"
-        imageAlt="CV and passport documentation workspace"
-        imageBadge={banner.imageBadge}
-        imageBadgeBn={banner.imageBadgeBn}
-      />
+      <DynamicPageBanner page="services" />
       <Container className="space-y-14 py-14">
         <ServicesCatalog />
         <LegalVsBrokerCard />

@@ -2,6 +2,7 @@ export { Container } from "@/components/shared/container";
 export { Section } from "@/components/shared/section";
 export { SectionHeader } from "@/components/shared/section-header";
 export { PageBanner } from "@/components/shared/page-banner";
+export { DynamicPageBanner } from "@/components/shared/dynamic-page-banner";
 export { PageCtaBanner } from "@/components/shared/page-cta-banner";
 export { RelatedPagesStrip } from "@/components/shared/related-pages-strip";
 export { MarqueeTrack } from "@/components/shared/marquee-track";

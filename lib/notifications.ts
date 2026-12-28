@@ -1,10 +1,7 @@
 import { siteConfig } from "@/config/site";
+import type { DeskEmailPayload } from "@/lib/types";
 
-export interface DeskEmailPayload {
-  subject: string;
-  replyTo?: string;
-  text: string;
-}
+export type { DeskEmailPayload };
 
 /**
  * Sends a transactional notification email via Brevo REST API (free tier: 300/day)

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import {
-  PageBanner,
+  DynamicPageBanner,
   PageCtaBanner,
   RelatedPagesStrip,
 } from "@/components/shared";
@@ -9,7 +9,6 @@ import {
   DestinationsGrid,
   WorldwideGuidanceBanner,
 } from "@/modules/destinations";
-import { destinationsPageData } from "@/data";
 
 export const metadata: Metadata = {
   title: "Worldwide Destinations & Open Country Guidance",
@@ -18,22 +17,9 @@ export const metadata: Metadata = {
 };
 
 export default function DestinationsPage() {
-  const { banner } = destinationsPageData;
   return (
     <>
-      <PageBanner
-        variant="destinations"
-        eyebrow={banner.eyebrow}
-        eyebrowBn={banner.eyebrowBn}
-        title={banner.title}
-        titleBn={banner.titleBn}
-        description={banner.description}
-        descriptionBn={banner.descriptionBn}
-        imageSrc="/images/country-uk-europe.jpg"
-        imageAlt="Worldwide open global destinations"
-        imageBadge={banner.imageBadge}
-        imageBadgeBn={banner.imageBadgeBn}
-      />
+      <DynamicPageBanner page="destinations" />
       <Container className="space-y-14 py-14">
         <WorldwideGuidanceBanner />
         <DestinationsGrid />

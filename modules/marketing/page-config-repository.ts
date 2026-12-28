@@ -2,9 +2,13 @@ import { z } from "zod";
 import { API_ENDPOINTS } from "@/config/endpoints";
 import { apiGet, hasRemoteApi } from "@/lib/api-client";
 import {
+  assessmentPageData,
+  contactPageData,
+  cvGuidePageData,
   destinationCorridorImages,
   destinationsPageData,
   documentCategoryTabs,
+  documentsPageData,
   founderPrincipleVisuals,
   founderServiceCardVisuals,
   getCopy,
@@ -15,6 +19,7 @@ import {
   serviceVisualPillars,
   videosPageData,
 } from "@/data";
+import { APP_IMAGES } from "@/constants";
 import type { Locale } from "@/stores";
 
 const passthroughObject = z.record(z.string(), z.unknown());
@@ -45,7 +50,51 @@ export const localPageConfigs = {
     serviceCardVisuals: founderServiceCardVisuals,
     principleVisuals: founderPrincipleVisuals,
   },
+  banners: {
+    services: {
+      variant: "services" as const,
+      ...servicesPageData.banner,
+      imageSrc: APP_IMAGES.cvDocumentsDesk,
+      imageAlt: "CV and passport documentation workspace",
+    },
+    professions: {
+      variant: "professions" as const,
+      ...professionsPageData.banner,
+      imageSrc: APP_IMAGES.visualHealthcare,
+      imageAlt: "Global medical and skilled profession pathways",
+    },
+    destinations: {
+      variant: "destinations" as const,
+      ...destinationsPageData.banner,
+      imageSrc: APP_IMAGES.countryUkEurope,
+      imageAlt: "Worldwide open global destinations",
+    },
+    videos: {
+      variant: "videos" as const,
+      ...videosPageData.banner,
+      imageSrc: APP_IMAGES.countryGulfCanada,
+      imageAlt: "HELPER YouTube and Facebook video studio",
+    },
+    contact: {
+      variant: "contact" as const,
+      ...contactPageData.banner,
+    },
+    documents: {
+      variant: "default" as const,
+      ...documentsPageData.banner,
+    },
+    cvGuide: {
+      variant: "default" as const,
+      ...cvGuidePageData.banner,
+    },
+    assessment: {
+      variant: "default" as const,
+      ...assessmentPageData.banner,
+    },
+  },
 } as const;
+
+export type BannerPageKey = keyof typeof localPageConfigs.banners;
 
 export type PageConfigKey = keyof typeof localPageConfigs;
 

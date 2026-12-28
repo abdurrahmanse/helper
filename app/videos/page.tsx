@@ -1,12 +1,11 @@
 import type { Metadata } from "next";
 import {
-  PageBanner,
+  DynamicPageBanner,
   PageCtaBanner,
   RelatedPagesStrip,
 } from "@/components/shared";
 import { Container } from "@/components/shared/container";
 import { VideoHubExplorer } from "@/modules/media";
-import { videosPageData } from "@/data";
 
 export const metadata: Metadata = {
   title: "YouTube & Facebook Video Guides",
@@ -15,22 +14,9 @@ export const metadata: Metadata = {
 };
 
 export default function VideosPage() {
-  const { banner } = videosPageData;
   return (
     <>
-      <PageBanner
-        variant="videos"
-        eyebrow={banner.eyebrow}
-        eyebrowBn={banner.eyebrowBn}
-        title={banner.title}
-        titleBn={banner.titleBn}
-        description={banner.description}
-        descriptionBn={banner.descriptionBn}
-        imageSrc="/images/country-gulf-canada.jpg"
-        imageAlt="HELPER YouTube and Facebook video studio"
-        imageBadge={banner.imageBadge}
-        imageBadgeBn={banner.imageBadgeBn}
-      />
+      <DynamicPageBanner page="videos" />
       <Container className="py-14">
         <VideoHubExplorer />
       </Container>

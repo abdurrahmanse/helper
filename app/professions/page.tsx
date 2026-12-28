@@ -1,12 +1,11 @@
 import type { Metadata } from "next";
 import {
-  PageBanner,
+  DynamicPageBanner,
   PageCtaBanner,
   RelatedPagesStrip,
 } from "@/components/shared";
 import { Container } from "@/components/shared/container";
 import { ProfessionsExplorer } from "@/modules/professions";
-import { professionsPageData } from "@/data";
 
 export const metadata: Metadata = {
   title: "Profession Pathways",
@@ -15,22 +14,9 @@ export const metadata: Metadata = {
 };
 
 export default function ProfessionsPage() {
-  const { banner } = professionsPageData;
   return (
     <>
-      <PageBanner
-        variant="professions"
-        eyebrow={banner.eyebrow}
-        eyebrowBn={banner.eyebrowBn}
-        title={banner.title}
-        titleBn={banner.titleBn}
-        description={banner.description}
-        descriptionBn={banner.descriptionBn}
-        imageSrc="/images/visual-healthcare.svg"
-        imageAlt="Global medical and skilled profession pathways"
-        imageBadge={banner.imageBadge}
-        imageBadgeBn={banner.imageBadgeBn}
-      />
+      <DynamicPageBanner page="professions" />
       <Container className="py-14">
         <ProfessionsExplorer />
       </Container>

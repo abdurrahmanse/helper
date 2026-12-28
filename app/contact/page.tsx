@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
-import { PageBanner, RelatedPagesStrip } from "@/components/shared";
+import { DynamicPageBanner, RelatedPagesStrip } from "@/components/shared";
 import { ContactSection } from "@/modules/marketing";
-import { contactPageData } from "@/data";
 
 export const metadata: Metadata = {
   title: "Contact",
@@ -10,22 +9,9 @@ export const metadata: Metadata = {
 };
 
 export default function ContactPage() {
-  const { banner } = contactPageData;
   return (
     <>
-      <PageBanner
-        variant="contact"
-        eyebrow={banner.eyebrow}
-        eyebrowBn={banner.eyebrowBn}
-        title={banner.title}
-        titleBn={banner.titleBn}
-        description={banner.description}
-        descriptionBn={banner.descriptionBn}
-        imageSrc={banner.imageSrc}
-        imageAlt={banner.imageAlt}
-        imageBadge={banner.imageBadge}
-        imageBadgeBn={banner.imageBadgeBn}
-      />
+      <DynamicPageBanner page="contact" />
       <ContactSection />
       <RelatedPagesStrip routes={["services", "assessment", "videos", "about"]} />
     </>

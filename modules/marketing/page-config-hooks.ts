@@ -72,3 +72,17 @@ export function useFounderVisualsQuery() {
     initialDataUpdatedAt: 0,
   });
 }
+
+export function usePageBannerQuery(
+  page: import("@/modules/marketing/page-config-repository").BannerPageKey
+) {
+  return useQuery({
+    queryKey: queryKeys.marketing.pageConfig(`banner:${page}`),
+    queryFn: async () => {
+      const banners = await pageConfigRepository.getPageConfig("banners");
+      return banners[page];
+    },
+    initialData: localPageConfigs.banners[page],
+    initialDataUpdatedAt: 0,
+  });
+}
