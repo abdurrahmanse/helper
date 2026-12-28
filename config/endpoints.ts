@@ -35,6 +35,14 @@ export const API_ENDPOINTS = {
   marketing: {
     freeTools: "/tools",
     costComparison: "/cost-comparison",
+    support: "/support",
+    legal: "/legal",
+    marquee: "/marquee",
+    savingsCalculator: "/savings-calculator",
+    journey: "/journey",
+    toolsCopy: "/tools-copy",
+    siteCopy: "/site-copy",
+    pageConfig: (page: string) => `/page-config/${encodeURIComponent(page)}`,
   },
   inquiries: {
     create: "/inquiries",

@@ -12,7 +12,7 @@ import { APP_ROUTES } from "@/constants";
 import type { ServiceCardProps, ServiceItem } from "@/modules/services/types";
 import { usePrefetchServiceDetail } from "@/modules/services/hooks";
 import { useLocale } from "@/providers/locale-provider";
-import { serviceCategoryLabels, servicesPageData } from "@/data";
+import { useServicesPageConfigQuery } from "@/modules/marketing/page-config-hooks";
 
 const categoryIcons: Record<ServiceItem["category"], typeof FileText> = {
   cv: FileText,
@@ -29,7 +29,9 @@ export function ServiceCard({
 }: ServiceCardProps) {
   const { isBn, pick } = useLocale();
   const prefetchDetail = usePrefetchServiceDetail();
-  const meta = serviceCategoryLabels[service.category];
+  const { data: svcConfig } = useServicesPageConfigQuery();
+  const servicesPageData = svcConfig.pageData;
+  const meta = svcConfig.categoryLabels[service.category];
   const Icon = categoryIcons[service.category];
   const title = isBn && service.titleBn ? service.titleBn : service.title;
   const stepNumber =

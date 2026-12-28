@@ -2,7 +2,8 @@
 
 import { Printer, RotateCcw, Sparkles } from "lucide-react";
 import { toast } from "sonner";
-import { toolsUiCopy } from "@/data";
+import { useToolsUiCopyQuery } from "@/modules/marketing/hooks";
+import { useI18n } from "@/providers/locale-provider";
 import { estimateTargetDeparture } from "@/lib/formatters";
 import { Progress } from "@/components/ui/progress";
 import { Button } from "@/components/ui/button";
@@ -18,18 +19,17 @@ export function DocumentProgressCard({
   percentage,
   completedCount,
   total,
-  isBn,
   onReset,
 }: {
   percentage: number;
   completedCount: number;
   total: number;
-  isBn: boolean;
+  isBn?: boolean;
   onReset: () => void;
 }) {
-  const copy = isBn
-    ? toolsUiCopy.documentTracker.bn
-    : toolsUiCopy.documentTracker.en;
+  const { locale } = useI18n();
+  const { data: uiCopy } = useToolsUiCopyQuery(locale);
+  const copy = uiCopy.documentTracker;
 
   return (
     <Card className="bg-secondary/35">

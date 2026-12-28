@@ -16,7 +16,7 @@ import { ProfessionCard } from "@/modules/professions/profession-card";
 import { CardGridSkeleton } from "@/components/skeletons";
 import { QueryBoundary } from "@/components/shared";
 import { useLocale } from "@/providers/locale-provider";
-import { professionsPageData } from "@/data";
+import { useProfessionsPageConfigQuery } from "@/modules/marketing/page-config-hooks";
 
 type SectorFilter = "all" | ProfessionSector;
 
@@ -36,6 +36,8 @@ export function ProfessionsExplorer() {
   const [sector, setSector] = React.useState<SectorFilter>("all");
   const { locale } = useLocale();
   const isBn = locale === "bn";
+  const { data: profConfig } = useProfessionsPageConfigQuery();
+  const professionsPageData = profConfig.pageData;
   const {
     data: items = [],
     isPending,

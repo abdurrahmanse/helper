@@ -4,14 +4,16 @@ import { MapPin, Timer } from "lucide-react";
 import { MediaPosterCard } from "@/components/cards";
 import { APP_IMAGES, APP_ROUTES } from "@/constants";
 import type { DestinationCardProps } from "@/modules/destinations/types";
-import { destinationCorridorImages, destinationsPageData } from "@/data";
+import { useDestinationsPageConfigQuery } from "@/modules/marketing/page-config-hooks";
 
 export function DestinationCard({
   item,
   isBn,
   isHeroWide = false,
 }: DestinationCardProps) {
-  const { cardLabels } = destinationsPageData;
+  const { data: destConfig } = useDestinationsPageConfigQuery();
+  const { cardLabels } = destConfig.pageData;
+  const destinationCorridorImages = destConfig.corridorImages;
   const title = isBn && item.countryBn ? item.countryBn : item.country;
   const subtitle =
     isBn && item.visaProgramBn ? item.visaProgramBn : item.visaProgram;

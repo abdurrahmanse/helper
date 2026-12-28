@@ -9,7 +9,7 @@ import { FeaturedVideoStage } from "@/modules/media/featured-video-stage";
 import { VideoGridSkeleton } from "@/components/skeletons";
 import { FilterPills, QueryBoundary } from "@/components/shared";
 import { useLocale } from "@/providers/locale-provider";
-import { videosPageData } from "@/data";
+import { useVideosPageConfigQuery } from "@/modules/marketing/page-config-hooks";
 
 type PlatformFilter = "all" | VideoPlatform;
 
@@ -17,6 +17,8 @@ export function VideoHubExplorer() {
   const [platform, setPlatform] = React.useState<PlatformFilter>("all");
   const { locale } = useLocale();
   const isBn = locale === "bn";
+  const { data: vidConfig } = useVideosPageConfigQuery();
+  const videosPageData = vidConfig.pageData;
   const {
     data: videos = [],
     isPending,
@@ -30,7 +32,7 @@ export function VideoHubExplorer() {
         value: f.value as PlatformFilter,
         label: isBn ? f.labelBn : f.label,
       })),
-    [isBn]
+    [videosPageData.filters, isBn]
   );
 
   const featuredVideo = videos[0];

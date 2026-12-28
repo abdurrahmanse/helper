@@ -2,7 +2,7 @@
 
 import { useVideosQuery } from "@/modules/media/hooks";
 import { VideoCard } from "@/modules/media/video-card";
-import { getCopy } from "@/data";
+import { useSiteCopyQuery } from "@/modules/marketing/page-config-hooks";
 import { useLocale } from "@/providers/locale-provider";
 import {
   ActionButton,
@@ -14,7 +14,8 @@ import { VideoGridSkeleton } from "@/components/skeletons";
 
 export function VideoShowcaseSection() {
   const { locale } = useLocale();
-  const t = getCopy(locale).videos;
+  const { data: siteCopy } = useSiteCopyQuery(locale);
+  const t = siteCopy.videos;
   const { data: videos = [], isPending, isError, refetch } = useVideosQuery("all");
 
   return (

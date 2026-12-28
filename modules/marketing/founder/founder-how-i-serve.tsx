@@ -6,7 +6,7 @@ import { useFounderProfileQuery } from "@/modules/marketing/hooks";
 import { useLocale } from "@/providers/locale-provider";
 import { Section, SectionHeader } from "@/components/shared";
 import { FadeIn } from "@/components/motion/fade-in";
-import { founderServiceCardVisuals } from "@/data";
+import { useFounderVisualsQuery } from "@/modules/marketing/page-config-hooks";
 import { cn } from "@/lib/utils";
 
 const serviceIconMap = {
@@ -19,6 +19,8 @@ const serviceIconMap = {
 export function FounderHowIServe() {
   const { locale } = useLocale();
   const { data: profile } = useFounderProfileQuery(locale);
+  const { data: visuals } = useFounderVisualsQuery();
+  const founderServiceCardVisuals = visuals.serviceCardVisuals;
   const t = profile.howIServe;
 
   return (

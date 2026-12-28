@@ -11,7 +11,7 @@ import {
   TrendingUp,
 } from "lucide-react";
 import { siteConfig } from "@/config/site";
-import { getCopy } from "@/data";
+import { useSiteCopyQuery } from "@/modules/marketing/page-config-hooks";
 import { useLocale } from "@/providers/locale-provider";
 import { Container } from "@/components/shared/container";
 import { BdFlagBackdrop } from "@/components/shared/bd-flag-backdrop";
@@ -24,7 +24,8 @@ import { HeroMediaCollage } from "@/modules/marketing/home/hero-media-collage";
 export function HeroSection() {
   const { locale } = useLocale();
   const isBn = locale === "bn";
-  const t = getCopy(locale).hero;
+  const { data: siteCopy } = useSiteCopyQuery(locale);
+  const t = siteCopy.hero;
 
   return (
     <section className="relative overflow-hidden bg-radial-glow">

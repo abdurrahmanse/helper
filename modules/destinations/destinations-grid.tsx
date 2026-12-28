@@ -10,7 +10,7 @@ import { AnyCountryCard } from "@/modules/destinations/any-country-card";
 import { useLocale } from "@/providers/locale-provider";
 import { FilterPills, QueryBoundary } from "@/components/shared";
 import { CardGridSkeleton } from "@/components/skeletons";
-import { destinationsPageData } from "@/data";
+import { useDestinationsPageConfigQuery } from "@/modules/marketing/page-config-hooks";
 
 type RegionFilter = "all" | DestinationCorridor["region"];
 
@@ -18,6 +18,8 @@ export function DestinationsGrid() {
   const [region, setRegion] = React.useState<RegionFilter>("all");
   const { locale } = useLocale();
   const isBn = locale === "bn";
+  const { data: destConfig } = useDestinationsPageConfigQuery();
+  const destinationsPageData = destConfig.pageData;
   const {
     data: items = [],
     isPending,
@@ -31,7 +33,7 @@ export function DestinationsGrid() {
         value: r.value as RegionFilter,
         label: isBn ? r.labelBn : r.label,
       })),
-    [isBn]
+    [destinationsPageData.regions, isBn]
   );
 
   const filtered = React.useMemo(

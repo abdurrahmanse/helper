@@ -3,10 +3,12 @@
 import { ArrowUpRight } from "lucide-react";
 import { FacebookIcon, YoutubeIcon } from "@/components/shared/social-icons";
 import { useCreatorChannelsQuery } from "@/modules/media/hooks";
-import { videosPageData } from "@/data";
+import { useVideosPageConfigQuery } from "@/modules/marketing/page-config-hooks";
 
 export function ChannelBanners({ isBn }: { isBn: boolean }) {
   const { data: creatorChannels } = useCreatorChannelsQuery();
+  const { data: vidConfig } = useVideosPageConfigQuery();
+  const videosPageData = vidConfig.pageData;
   return (
     <div className="grid gap-3 sm:grid-cols-2">
       <a

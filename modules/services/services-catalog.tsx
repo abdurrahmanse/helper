@@ -10,12 +10,14 @@ import { ServicePillarsStrip } from "@/modules/services/service-pillars-strip";
 import { FilterPills, QueryBoundary } from "@/components/shared";
 import { CardGridSkeleton } from "@/components/skeletons";
 import { useLocale } from "@/providers/locale-provider";
-import { servicesPageData } from "@/data";
+import { useServicesPageConfigQuery } from "@/modules/marketing/page-config-hooks";
 
 export function ServicesCatalog() {
   const [category, setCategory] = React.useState<ServiceCategoryFilter>("all");
   const { locale } = useLocale();
   const isBn = locale === "bn";
+  const { data: svcConfig } = useServicesPageConfigQuery();
+  const servicesPageData = svcConfig.pageData;
   const { data: items = [], isPending, isError, refetch } = useServicesQuery();
 
   const options = React.useMemo(
@@ -24,7 +26,7 @@ export function ServicesCatalog() {
         value: cat.value as ServiceCategoryFilter,
         label: isBn ? cat.labelBn : cat.label,
       })),
-    [isBn]
+    [servicesPageData.categories, isBn]
   );
 
   const filtered = React.useMemo(

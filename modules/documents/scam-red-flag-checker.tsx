@@ -7,11 +7,12 @@ import { useI18n } from "@/providers/locale-provider";
 import { buildWhatsAppUrl } from "@/lib/links";
 import { SectionHeader } from "@/components/shared";
 import { Checkbox } from "@/components/ui/checkbox";
-import { toolsUiCopy } from "@/data";
+import { useToolsUiCopyQuery } from "@/modules/marketing/hooks";
 
 export function ScamRedFlagChecker() {
   const { locale, isBn } = useI18n();
-  const copy = toolsUiCopy.scamChecker[locale];
+  const { data: uiCopy } = useToolsUiCopyQuery(locale);
+  const copy = uiCopy.scamChecker;
   const { data: flags = [] } = useScamChecksQuery();
   const [selected, setSelected] = React.useState<string[]>([]);
 

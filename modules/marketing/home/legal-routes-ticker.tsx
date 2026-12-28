@@ -3,11 +3,12 @@
 import { MarqueeTrack } from "@/components/shared/marquee-track";
 import { RouteTicketTag } from "@/modules/marketing/home/route-ticket-tag";
 import { SkillCapTag } from "@/modules/marketing/home/skill-cap-tag";
-import { marqueeRouteTickets, marqueeSkillTracks } from "@/data";
+import { useMarqueeDataQuery } from "@/modules/marketing/hooks";
 import { useI18n } from "@/providers/locale-provider";
 
 export function LegalRoutesTicker() {
   const { isBn } = useI18n();
+  const { data } = useMarqueeDataQuery();
 
   return (
     <section
@@ -16,7 +17,7 @@ export function LegalRoutesTicker() {
     >
       <div className="bg-[#006A4E] py-3.5 text-white dark:bg-[#0D261D]">
         <MarqueeTrack>
-          {marqueeRouteTickets.map((item) => (
+          {data.tickets.map((item) => (
             <RouteTicketTag
               key={item.code}
               href={item.href}
@@ -30,7 +31,7 @@ export function LegalRoutesTicker() {
 
       <div className="bg-muted/70 py-4">
         <MarqueeTrack reverse>
-          {marqueeSkillTracks.map((skill) => (
+          {data.skills.map((skill) => (
             <SkillCapTag
               key={skill.label}
               href={skill.href}

@@ -4,10 +4,14 @@ import * as React from "react";
 import { Calculator, PiggyBank, ShieldAlert, ShieldCheck } from "lucide-react";
 import { FilterPills } from "@/components/shared/filter-pills";
 import { StatTile } from "@/components/atoms";
-import { savingsCalculatorRegions, toolsUiCopy } from "@/data";
+import {
+  useSavingsRegionsQuery,
+  useToolsUiCopyQuery,
+} from "@/modules/marketing/hooks";
+import type { SavingsRegionsData } from "@/modules/marketing/schema";
 import { useI18n } from "@/providers/locale-provider";
 
-type RegionId = (typeof savingsCalculatorRegions)[number]["id"];
+type RegionId = SavingsRegionsData[number]["id"];
 
 function formatBdt(amount: number, isBn: boolean) {
   const formatted = amount.toLocaleString("en-IN");
@@ -17,11 +21,11 @@ function formatBdt(amount: number, isBn: boolean) {
 export function SavingsCalculatorCard() {
   const { locale, isBn } = useI18n();
   const [regionId, setRegionId] = React.useState<RegionId>("europe");
-  const copy = toolsUiCopy.savingsCalculator[locale];
+  const { data: regions } = useSavingsRegionsQuery();
+  const { data: uiCopy } = useToolsUiCopyQuery(locale);
+  const copy = uiCopy.savingsCalculator;
 
-  const active =
-    savingsCalculatorRegions.find((r) => r.id === regionId) ??
-    savingsCalculatorRegions[0];
+  const active = regions.find((r) => r.id === regionId) ?? regions[0];
   const saved = active.brokerCostBdt - active.legalCostBdt;
   const savedPct = Math.round((saved / active.brokerCostBdt) * 100);
   const legalBarWidth = Math.max(
@@ -29,7 +33,7 @@ export function SavingsCalculatorCard() {
     Math.round((active.legalCostBdt / active.brokerCostBdt) * 100)
   );
 
-  const options = savingsCalculatorRegions.map((r) => ({
+  const options = regions.map((r) => ({
     value: r.id,
     label: isBn ? r.labelBn : r.label,
   }));

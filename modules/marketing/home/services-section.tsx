@@ -1,6 +1,6 @@
 "use client";
 
-import { getCopy } from "@/data";
+import { useSiteCopyQuery } from "@/modules/marketing/page-config-hooks";
 import { useLocale } from "@/providers/locale-provider";
 import { useServicesQuery, ServiceCard } from "@/modules/services";
 import {
@@ -13,7 +13,8 @@ import { CardGridSkeleton } from "@/components/skeletons";
 
 export function ServicesSection() {
   const { locale } = useLocale();
-  const t = getCopy(locale).services;
+  const { data: siteCopy } = useSiteCopyQuery(locale);
+  const t = siteCopy.services;
   const { data: items = [], isPending, isError, refetch } = useServicesQuery();
 
   return (

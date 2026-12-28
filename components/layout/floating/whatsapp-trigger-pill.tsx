@@ -1,7 +1,7 @@
 "use client";
 
 import { MessageCircle, X } from "lucide-react";
-import { whatsappSupportData } from "@/data";
+import { useSupportConfigQuery } from "@/modules/marketing/hooks";
 
 export function WhatsAppTriggerPill({
   open,
@@ -12,9 +12,8 @@ export function WhatsAppTriggerPill({
   isBn: boolean;
   onToggle: () => void;
 }) {
-  const copy = isBn
-    ? whatsappSupportData.trigger.bn
-    : whatsappSupportData.trigger.en;
+  const { data: support } = useSupportConfigQuery();
+  const copy = isBn ? support.trigger.bn : support.trigger.en;
 
   return (
     <button

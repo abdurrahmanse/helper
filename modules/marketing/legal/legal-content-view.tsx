@@ -4,11 +4,11 @@ import { useLocale } from "@/providers/locale-provider";
 import { Container, PageBanner } from "@/components/shared";
 import { LegalPillarsGrid } from "@/modules/marketing/legal/legal-pillars-grid";
 import { LegalCommitmentsStrip } from "@/modules/marketing/legal/legal-commitments-strip";
-import { legalPageContent } from "@/data";
+import { useLegalContentQuery } from "@/modules/marketing/hooks";
 
 export function LegalContentView() {
   const { locale } = useLocale();
-  const t = legalPageContent[locale];
+  const { data: t } = useLegalContentQuery(locale);
 
   return (
     <>

@@ -1,0 +1,80 @@
+import { z } from "zod";
+import { API_ENDPOINTS } from "@/config/endpoints";
+import { apiGet, hasRemoteApi } from "@/lib/api-client";
+import {
+  destinationCorridorImages,
+  destinationsPageData,
+  documentCategoryTabs,
+  founderPrincipleVisuals,
+  founderServiceCardVisuals,
+  getCopy,
+  professionSectorMedia,
+  professionsPageData,
+  serviceCategoryLabels,
+  servicesPageData,
+  serviceVisualPillars,
+  videosPageData,
+} from "@/data";
+import type { Locale } from "@/stores";
+
+const passthroughObject = z.record(z.string(), z.unknown());
+
+export type SiteCopyData = ReturnType<typeof getCopy>;
+
+export const localPageConfigs = {
+  services: {
+    pageData: servicesPageData,
+    visualPillars: serviceVisualPillars,
+    categoryLabels: serviceCategoryLabels,
+  },
+  professions: {
+    pageData: professionsPageData,
+    sectorMedia: professionSectorMedia,
+  },
+  destinations: {
+    pageData: destinationsPageData,
+    corridorImages: destinationCorridorImages,
+  },
+  videos: {
+    pageData: videosPageData,
+  },
+  documents: {
+    categoryTabs: documentCategoryTabs,
+  },
+  founderVisuals: {
+    serviceCardVisuals: founderServiceCardVisuals,
+    principleVisuals: founderPrincipleVisuals,
+  },
+} as const;
+
+export type PageConfigKey = keyof typeof localPageConfigs;
+
+export const pageConfigRepository = {
+  async getSiteCopy(locale: Locale): Promise<SiteCopyData> {
+    if (hasRemoteApi) {
+      const remote = await apiGet(
+        API_ENDPOINTS.marketing.siteCopy,
+        passthroughObject,
+        { params: { locale } }
+      );
+      return { ...getCopy(locale), ...remote } as SiteCopyData;
+    }
+    return getCopy(locale);
+  },
+
+  async getPageConfig<K extends PageConfigKey>(
+    page: K
+  ): Promise<(typeof localPageConfigs)[K]> {
+    if (hasRemoteApi) {
+      const remote = await apiGet(
+        API_ENDPOINTS.marketing.pageConfig(page),
+        passthroughObject
+      );
+      return {
+        ...localPageConfigs[page],
+        ...remote,
+      } as (typeof localPageConfigs)[K];
+    }
+    return localPageConfigs[page];
+  },
+};

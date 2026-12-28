@@ -8,7 +8,7 @@ import {
   TrendingUp,
   UserCheck,
 } from "lucide-react";
-import { getCopy } from "@/data";
+import { useSiteCopyQuery } from "@/modules/marketing/page-config-hooks";
 import { useLocale } from "@/providers/locale-provider";
 import { AboutFounderCollage } from "@/modules/marketing/home/about-founder-collage";
 import {
@@ -26,7 +26,8 @@ const pillarVariants = ["teal", "accent", "primary"] as const;
 export function AboutUsSection() {
   const { locale } = useLocale();
   const isBn = locale === "bn";
-  const t = getCopy(locale).about;
+  const { data: siteCopy } = useSiteCopyQuery(locale);
+  const t = siteCopy.about;
 
   return (
     <Section id="about">

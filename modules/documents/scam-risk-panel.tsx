@@ -7,20 +7,22 @@ import {
   ShieldCheck,
 } from "lucide-react";
 import { ActionButton } from "@/components/shared";
-import { toolsUiCopy } from "@/data";
+import { useToolsUiCopyQuery } from "@/modules/marketing/hooks";
+import { useI18n } from "@/providers/locale-provider";
 
 export function ScamRiskPanel({
   count,
   waHref,
-  isBn,
 }: {
   count: number;
   waHref: string;
-  isBn: boolean;
+  isBn?: boolean;
 }) {
+  const { locale } = useI18n();
+  const { data: uiCopy } = useToolsUiCopyQuery(locale);
   const isHighRisk = count >= 2;
   const isCaution = count === 1;
-  const copy = isBn ? toolsUiCopy.scamChecker.bn : toolsUiCopy.scamChecker.en;
+  const copy = uiCopy.scamChecker;
 
   const title = isHighRisk
     ? copy.highRiskTitle

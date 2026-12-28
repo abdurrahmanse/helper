@@ -15,7 +15,7 @@ import {
   X,
 } from "lucide-react";
 import { APP_IMAGES, APP_ROUTES } from "@/constants";
-import { whatsappSupportData } from "@/data";
+import { useSupportConfigQuery } from "@/modules/marketing/hooks";
 import { buildWhatsAppUrl } from "@/lib/links";
 
 const topicIcons = {
@@ -31,9 +31,8 @@ export function WhatsAppSupportCard({
   isBn: boolean;
   onClose: () => void;
 }) {
-  const copy = isBn
-    ? whatsappSupportData.card.bn
-    : whatsappSupportData.card.en;
+  const { data: support } = useSupportConfigQuery();
+  const copy = isBn ? support.card.bn : support.card.en;
 
   return (
     <motion.div
@@ -61,7 +60,7 @@ export function WhatsAppSupportCard({
               <BadgeCheck className="h-4 w-4 shrink-0 text-emerald-300" />
             </p>
             <p className="truncate font-mono text-[11px] text-emerald-200">
-              {whatsappSupportData.phoneDisplay}
+              {support.phoneDisplay}
             </p>
           </div>
         </div>
@@ -80,7 +79,7 @@ export function WhatsAppSupportCard({
           {copy.prompt}
         </p>
 
-        {whatsappSupportData.quickTopics.map((topic) => {
+        {support.quickTopics.map((topic) => {
           const Icon = topicIcons[topic.id];
           const href = buildWhatsAppUrl(isBn ? topic.msgBn : topic.msg);
           return (
@@ -117,8 +116,8 @@ export function WhatsAppSupportCard({
             {copy.startChat}
           </a>
           <a
-            href={whatsappSupportData.phoneHref}
-            aria-label={whatsappSupportData.phoneDisplay}
+            href={support.phoneHref}
+            aria-label={support.phoneDisplay}
             className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-muted text-foreground transition-colors hover:bg-secondary hover:text-primary"
           >
             <Phone className="h-4 w-4" />

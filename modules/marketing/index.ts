@@ -21,7 +21,22 @@ export {
   useFounderProfileQuery,
   useFreeToolsQuery,
   useCostComparisonQuery,
+  useSupportConfigQuery,
+  useLegalContentQuery,
+  useMarqueeDataQuery,
+  useSavingsRegionsQuery,
+  useJourneyPagesQuery,
+  useToolsUiCopyQuery,
 } from "@/modules/marketing/hooks";
+export {
+  useSiteCopyQuery,
+  useServicesPageConfigQuery,
+  useProfessionsPageConfigQuery,
+  useDestinationsPageConfigQuery,
+  useVideosPageConfigQuery,
+  useDocumentsPageConfigQuery,
+  useFounderVisualsQuery,
+} from "@/modules/marketing/page-config-hooks";
 export {
   contactInquirySchema,
   contactResponseSchema,

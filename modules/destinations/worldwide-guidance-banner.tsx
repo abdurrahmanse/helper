@@ -10,7 +10,7 @@ import {
   Stamp,
 } from "lucide-react";
 import { useLocale } from "@/providers/locale-provider";
-import { destinationsPageData } from "@/data";
+import { useDestinationsPageConfigQuery } from "@/modules/marketing/page-config-hooks";
 import { ActionButton, BdFlagBackdrop, BdFlagIcon } from "@/components/shared";
 
 const stepIconMap = {
@@ -23,7 +23,8 @@ const stepIconMap = {
 export function WorldwideGuidanceBanner() {
   const { locale } = useLocale();
   const isBn = locale === "bn";
-  const { worldwideHero } = destinationsPageData;
+  const { data: destConfig } = useDestinationsPageConfigQuery();
+  const { worldwideHero } = destConfig.pageData;
 
   return (
     <section className="relative overflow-hidden rounded-3xl bg-card">

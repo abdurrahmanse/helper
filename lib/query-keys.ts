@@ -32,5 +32,13 @@ export const queryKeys = {
     freeTools: (locale: string) => ["marketing", "free-tools", locale] as const,
     costComparison: (locale: string) =>
       ["marketing", "cost-comparison", locale] as const,
+    support: ["marketing", "support"] as const,
+    legal: (locale: string) => ["marketing", "legal", locale] as const,
+    marquee: ["marketing", "marquee"] as const,
+    savingsCalculator: ["marketing", "savings-calculator"] as const,
+    journey: ["marketing", "journey"] as const,
+    toolsCopy: (locale: string) => ["marketing", "tools-copy", locale] as const,
+    siteCopy: (locale: string) => ["marketing", "site-copy", locale] as const,
+    pageConfig: (page: string) => ["marketing", "page-config", page] as const,
   },
 } as const;

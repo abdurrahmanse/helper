@@ -7,7 +7,7 @@ import { FounderPromiseBanner } from "@/modules/marketing/founder/founder-promis
 import { PrinciplePreviewPanel } from "@/modules/marketing/founder/principle-preview-panel";
 import { useLocale } from "@/providers/locale-provider";
 import { Section, SectionHeader } from "@/components/shared";
-import { founderPrincipleVisuals } from "@/data";
+import { useFounderVisualsQuery } from "@/modules/marketing/page-config-hooks";
 
 const principleIconMap = {
   verify: CheckCircle2,
@@ -20,6 +20,8 @@ export function FounderValuesTimeline() {
   const { locale } = useLocale();
   const isBn = locale === "bn";
   const { data: profile } = useFounderProfileQuery(locale);
+  const { data: visuals } = useFounderVisualsQuery();
+  const founderPrincipleVisuals = visuals.principleVisuals;
   const t = profile.principles;
   const activeItem = t.items[activeIdx] ?? t.items[0];
   const activeVisual =

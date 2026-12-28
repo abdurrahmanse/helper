@@ -17,7 +17,7 @@ import type {
   ProfessionPathway,
 } from "@/modules/professions/types";
 import { useLocale } from "@/providers/locale-provider";
-import { professionSectorMedia, professionsPageData } from "@/data";
+import { useProfessionsPageConfigQuery } from "@/modules/marketing/page-config-hooks";
 
 const sectorIcons: Record<ProfessionPathway["sector"], typeof Stethoscope> = {
   healthcare: Stethoscope,
@@ -29,9 +29,10 @@ const sectorIcons: Record<ProfessionPathway["sector"], typeof Stethoscope> = {
 
 export function ProfessionCard({ item, featured = false }: ProfessionCardProps) {
   const { isBn, pick } = useLocale();
-  const visual = professionSectorMedia[item.sector];
+  const { data: profConfig } = useProfessionsPageConfigQuery();
+  const visual = profConfig.sectorMedia[item.sector];
   const SectorIcon = sectorIcons[item.sector];
-  const demandLabel = professionsPageData.labels.demand[item.demandLevel];
+  const demandLabel = profConfig.pageData.labels.demand[item.demandLevel];
   const primaryLicense = item.keyExamsOrLicenses[0];
   const title = isBn && item.titleBn ? item.titleBn : item.title;
 

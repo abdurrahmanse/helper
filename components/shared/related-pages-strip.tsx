@@ -17,7 +17,8 @@ import {
 } from "lucide-react";
 import { Container } from "@/components/shared/container";
 import type { RelatedPagesStripProps } from "@/components/shared/types";
-import { siteJourneyPages, type JourneyPageKey } from "@/data";
+import type { JourneyPageKey } from "@/data";
+import { useJourneyPagesQuery } from "@/modules/marketing/hooks";
 import { APP_ROUTES } from "@/constants";
 import { useI18n } from "@/providers/locale-provider";
 
@@ -50,6 +51,7 @@ export function RelatedPagesStrip({
   showHomeLink = true,
 }: RelatedPagesStripProps) {
   const { isBn, t, localize } = useI18n();
+  const { data: journeyPages } = useJourneyPagesQuery();
   const heading = title
     ? isBn && titleBn
       ? titleBn
@@ -76,7 +78,8 @@ export function RelatedPagesStrip({
 
         <div className="grid gap-3.5 sm:grid-cols-2 lg:grid-cols-4">
           {routes.map((key) => {
-            const page = siteJourneyPages[key];
+            const page = journeyPages[key];
+            if (!page) return null;
             const Icon = pageIcons[key];
             const pageRecord = page as unknown as Record<string, unknown>;
             return (

@@ -10,7 +10,7 @@ import {
   StatusPill,
 } from "@/components/atoms";
 import type { VideoGuide } from "@/modules/media/types";
-import { videosPageData } from "@/data";
+import { useVideosPageConfigQuery } from "@/modules/marketing/page-config-hooks";
 
 const VideoDetailModal = dynamic(
   () =>
@@ -28,6 +28,8 @@ export function FeaturedVideoStage({
   isBn: boolean;
 }) {
   const [open, setOpen] = React.useState(false);
+  const { data: vidConfig } = useVideosPageConfigQuery();
+  const videosPageData = vidConfig.pageData;
 
   return (
     <>

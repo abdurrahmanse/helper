@@ -11,12 +11,16 @@ import { CardGridSkeleton } from "@/components/skeletons";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { useMounted } from "@/hooks";
 import { useI18n } from "@/providers/locale-provider";
-import { documentCategoryTabs as categoryTabs, toolsUiCopy } from "@/data";
+import { useToolsUiCopyQuery } from "@/modules/marketing/hooks";
+import { useDocumentsPageConfigQuery } from "@/modules/marketing/page-config-hooks";
 
 export function DocumentChecklistTracker() {
   const mounted = useMounted();
   const { locale, isBn } = useI18n();
-  const copy = toolsUiCopy.documentTracker[locale];
+  const { data: uiCopy } = useToolsUiCopyQuery(locale);
+  const { data: docConfig } = useDocumentsPageConfigQuery();
+  const categoryTabs = docConfig.categoryTabs;
+  const copy = uiCopy.documentTracker;
   const {
     data: checklist = [],
     isPending,

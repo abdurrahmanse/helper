@@ -1,7 +1,7 @@
 "use client";
 
 import { FileBadge2, FileText, Globe2, Stethoscope } from "lucide-react";
-import { serviceVisualPillars } from "@/data";
+import { useServicesPageConfigQuery } from "@/modules/marketing/page-config-hooks";
 import type { ServicePillarsStripProps } from "@/modules/services/types";
 
 const pillarIcons = {
@@ -16,6 +16,9 @@ export function ServicePillarsStrip({
   onSelect,
   isBn,
 }: ServicePillarsStripProps) {
+  const { data: svcConfig } = useServicesPageConfigQuery();
+  const serviceVisualPillars = svcConfig.visualPillars;
+
   return (
     <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
       {serviceVisualPillars.map((pillar) => {

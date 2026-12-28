@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import type { Metadata, Viewport } from "next";
 import {
   Rajdhani,
@@ -120,9 +121,13 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <main id="main-content" className="flex-1 overflow-x-clip">
             {children}
           </main>
-          <SiteFooter />
+          <Suspense fallback={null}>
+            <SiteFooter />
+          </Suspense>
           <BackToTop />
-          <WhatsAppFloat />
+          <Suspense fallback={null}>
+            <WhatsAppFloat />
+          </Suspense>
         </AppProviders>
       </body>
     </html>

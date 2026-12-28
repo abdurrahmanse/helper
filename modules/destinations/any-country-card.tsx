@@ -3,10 +3,11 @@
 import Link from "next/link";
 import { Globe2 } from "lucide-react";
 import { ActionButton } from "@/components/shared";
-import { destinationsPageData } from "@/data";
+import { useDestinationsPageConfigQuery } from "@/modules/marketing/page-config-hooks";
 
 export function AnyCountryCard({ isBn }: { isBn: boolean }) {
-  const { anyCountryCard } = destinationsPageData;
+  const { data: destConfig } = useDestinationsPageConfigQuery();
+  const { anyCountryCard } = destConfig.pageData;
 
   return (
     <div className="col-span-full overflow-hidden rounded-3xl bg-secondary/60 p-6 sm:p-8">

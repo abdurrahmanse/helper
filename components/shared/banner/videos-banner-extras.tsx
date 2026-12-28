@@ -2,11 +2,12 @@
 
 import { TrendingUp } from "lucide-react";
 import { ChannelLinkButton, StatusPill } from "@/components/atoms";
-import { creatorChannels } from "@/data";
+import { useCreatorChannelsQuery } from "@/modules/media/hooks";
 import { useI18n } from "@/providers/locale-provider";
 
 export function VideosBannerExtras() {
   const { t } = useI18n();
+  const { data: creatorChannels } = useCreatorChannelsQuery();
 
   return (
     <div className="flex flex-wrap items-center gap-3 pt-1">

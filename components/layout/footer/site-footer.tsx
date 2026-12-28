@@ -6,12 +6,12 @@ import { Container } from "@/components/shared/container";
 import { FooterNav } from "@/components/layout/footer/footer-nav";
 import { FooterDisclaimer } from "@/components/layout/footer/footer-disclaimer";
 import { FooterBottomBar } from "@/components/layout/footer/footer-bottom-bar";
-import { getCopy } from "@/data";
+import { useSiteCopyQuery } from "@/modules/marketing/page-config-hooks";
 import { useI18n } from "@/providers/locale-provider";
 
 export function SiteFooter() {
   const { locale } = useI18n();
-  const copy = getCopy(locale);
+  const { data: copy } = useSiteCopyQuery(locale);
 
   return (
     <footer className="relative overflow-hidden bg-card/90">
