@@ -49,7 +49,7 @@ export function useContactMutation(onSuccessCallback?: () => void) {
 export function useFounderProfileQuery(locale: Locale) {
   return useContentQuery<FounderProfileData>({
     queryKey: queryKeys.profile.founder(locale),
-    queryFn: () => marketingContentRepository.getFounderProfile(locale),
+    queryFn: (signal) => marketingContentRepository.getFounderProfile(locale, signal),
     fallback: founderProfileData[locale] as unknown as FounderProfileData,
   });
 }
@@ -57,7 +57,7 @@ export function useFounderProfileQuery(locale: Locale) {
 export function useFreeToolsQuery(locale: Locale) {
   return useContentQuery<FreeToolsData>({
     queryKey: queryKeys.marketing.freeTools(locale),
-    queryFn: () => marketingContentRepository.getFreeTools(locale),
+    queryFn: (signal) => marketingContentRepository.getFreeTools(locale, signal),
     fallback: freeToolsShowcaseData[locale] as unknown as FreeToolsData,
   });
 }
@@ -65,7 +65,7 @@ export function useFreeToolsQuery(locale: Locale) {
 export function useCostComparisonQuery(locale: Locale) {
   return useContentQuery<CostComparisonData>({
     queryKey: queryKeys.marketing.costComparison(locale),
-    queryFn: () => marketingContentRepository.getCostComparison(locale),
+    queryFn: (signal) => marketingContentRepository.getCostComparison(locale, signal),
     fallback: legalVsBrokerData[locale] as unknown as CostComparisonData,
   });
 }
@@ -73,7 +73,7 @@ export function useCostComparisonQuery(locale: Locale) {
 export function useSupportConfigQuery() {
   return useContentQuery<SupportConfigData>({
     queryKey: queryKeys.marketing.support,
-    queryFn: () => marketingContentRepository.getSupportConfig(),
+    queryFn: (signal) => marketingContentRepository.getSupportConfig(signal),
     fallback: whatsappSupportData as unknown as SupportConfigData,
   });
 }
@@ -81,7 +81,7 @@ export function useSupportConfigQuery() {
 export function useLegalContentQuery(locale: Locale) {
   return useContentQuery<LegalContentData>({
     queryKey: queryKeys.marketing.legal(locale),
-    queryFn: () => marketingContentRepository.getLegalContent(locale),
+    queryFn: (signal) => marketingContentRepository.getLegalContent(locale, signal),
     fallback: legalPageContent[locale] as unknown as LegalContentData,
   });
 }
@@ -89,7 +89,7 @@ export function useLegalContentQuery(locale: Locale) {
 export function useMarqueeDataQuery() {
   return useContentQuery<MarqueeData>({
     queryKey: queryKeys.marketing.marquee,
-    queryFn: () => marketingContentRepository.getMarqueeData(),
+    queryFn: (signal) => marketingContentRepository.getMarqueeData(signal),
     fallback: {
       tickets: [...marqueeRouteTickets],
       skills: [...marqueeSkillTracks],
@@ -100,7 +100,7 @@ export function useMarqueeDataQuery() {
 export function useSavingsRegionsQuery() {
   return useContentQuery<SavingsRegionsData>({
     queryKey: queryKeys.marketing.savingsCalculator,
-    queryFn: () => marketingContentRepository.getSavingsRegions(),
+    queryFn: (signal) => marketingContentRepository.getSavingsRegions(signal),
     fallback: [...savingsCalculatorRegions] as unknown as SavingsRegionsData,
   });
 }
@@ -108,7 +108,7 @@ export function useSavingsRegionsQuery() {
 export function useJourneyPagesQuery() {
   return useContentQuery<JourneyPagesData>({
     queryKey: queryKeys.marketing.journey,
-    queryFn: () => marketingContentRepository.getJourneyPages(),
+    queryFn: (signal) => marketingContentRepository.getJourneyPages(signal),
     fallback: siteJourneyPages as unknown as JourneyPagesData,
   });
 }
@@ -116,7 +116,7 @@ export function useJourneyPagesQuery() {
 export function useToolsUiCopyQuery(locale: Locale) {
   return useContentQuery<ToolsUiCopyData>({
     queryKey: queryKeys.marketing.toolsCopy(locale),
-    queryFn: () => marketingContentRepository.getToolsUiCopy(locale),
+    queryFn: (signal) => marketingContentRepository.getToolsUiCopy(locale, signal),
     fallback: {
       savingsCalculator: toolsUiCopy.savingsCalculator[locale],
       documentTracker: toolsUiCopy.documentTracker[locale],

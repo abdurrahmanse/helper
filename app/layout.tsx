@@ -12,6 +12,8 @@ import {
   SiteFooter,
   WhatsAppFloat,
   BackToTop,
+  NetworkStatusBanner,
+  ApiActivityBar,
 } from "@/components/layout";
 import { JsonLd } from "@/components/shared/json-ld";
 import { AnalyticsSlot } from "@/components/shared/analytics-slot";
@@ -117,6 +119,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           Skip to main content
         </a>
         <AppProviders>
+          <Suspense fallback={null}>
+            <ApiActivityBar />
+          </Suspense>
           <SiteHeader />
           <main id="main-content" className="flex-1 overflow-x-clip">
             {children}
@@ -125,6 +130,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             <SiteFooter />
           </Suspense>
           <BackToTop />
+          <Suspense fallback={null}>
+            <NetworkStatusBanner />
+          </Suspense>
           <Suspense fallback={null}>
             <WhatsAppFloat />
           </Suspense>

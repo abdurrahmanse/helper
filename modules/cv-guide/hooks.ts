@@ -8,7 +8,7 @@ import { cvGuideRepository } from "@/modules/cv-guide/repository";
 export function useCvGuideQuery() {
   return useContentQuery({
     queryKey: queryKeys.cvGuide.config,
-    queryFn: () => cvGuideRepository.getConfig(),
+    queryFn: (signal) => cvGuideRepository.getConfig(signal),
     fallback: {
       sections: defaultCvSections,
       rules: atsRuleItems,

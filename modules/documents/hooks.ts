@@ -8,7 +8,7 @@ import { documentsRepository } from "@/modules/documents/repository";
 export function useDocumentsQuery() {
   return useContentQuery({
     queryKey: queryKeys.documents.all,
-    queryFn: () => documentsRepository.getAll(),
+    queryFn: (signal) => documentsRepository.getAll(signal),
     fallback: documentChecklistData,
   });
 }
@@ -16,7 +16,7 @@ export function useDocumentsQuery() {
 export function useScamChecksQuery() {
   return useContentQuery({
     queryKey: queryKeys.documents.scamChecks,
-    queryFn: () => documentsRepository.getScamChecks(),
+    queryFn: (signal) => documentsRepository.getScamChecks(signal),
     fallback: [...scamRedFlagData],
   });
 }

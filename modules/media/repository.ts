@@ -1,5 +1,5 @@
 import { API_ENDPOINTS } from "@/config/endpoints";
-import { apiGet, hasRemoteApi } from "@/lib/api-client";
+import { createResource } from "@/lib/api/create-resource";
 import { creatorChannels, videoGuides } from "@/data";
 import {
   creatorChannelsSchema,
@@ -8,23 +8,30 @@ import {
 } from "@/modules/media/schema";
 import type { VideoGuide, VideoPlatform } from "@/modules/media/types";
 
-export const mediaRepository = {
-  async getVideos(platform: "all" | VideoPlatform = "all"): Promise<VideoGuide[]> {
-    if (hasRemoteApi) {
-      const params = platform === "all" ? undefined : { platform };
-      return apiGet(API_ENDPOINTS.media.videos, videoListSchema, { params });
-    }
-    const items =
-      platform === "all"
-        ? videoGuides
-        : videoGuides.filter((v) => v.platform === platform);
-    return videoListSchema.parse(items);
+const fetchVideos = createResource<VideoGuide[]>({
+  endpoint: API_ENDPOINTS.media.videos,
+  schema: videoListSchema,
+  local: (params) => {
+    const platform = params?.platform;
+    return !platform || platform === "all"
+      ? videoGuides
+      : videoGuides.filter((v) => v.platform === platform);
   },
+});
 
-  async getChannels(): Promise<CreatorChannels> {
-    if (hasRemoteApi) {
-      return apiGet(API_ENDPOINTS.media.channels, creatorChannelsSchema);
-    }
-    return creatorChannelsSchema.parse(creatorChannels);
-  },
+const fetchChannels = createResource<CreatorChannels>({
+  endpoint: API_ENDPOINTS.media.channels,
+  schema: creatorChannelsSchema,
+  local: () => creatorChannels,
+});
+
+export const mediaRepository = {
+  getVideos: (
+    platform: "all" | VideoPlatform = "all",
+    signal?: AbortSignal
+  ): Promise<VideoGuide[]> =>
+    fetchVideos(platform === "all" ? undefined : { platform }, signal),
+
+  getChannels: (signal?: AbortSignal): Promise<CreatorChannels> =>
+    fetchChannels(undefined, signal),
 };

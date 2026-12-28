@@ -1,9 +1,6 @@
 import { API_ENDPOINTS } from "@/config/endpoints";
-import { apiGet, hasRemoteApi } from "@/lib/api-client";
-import {
-  documentChecklistData,
-  scamRedFlagData,
-} from "@/data";
+import { createResource } from "@/lib/api/create-resource";
+import { documentChecklistData, scamRedFlagData } from "@/data";
 import {
   documentChecklistSchema,
   scamRedFlagListSchema,
@@ -11,18 +8,22 @@ import {
 } from "@/modules/documents/schema";
 import type { DocumentChecklistItem } from "@/modules/documents/types";
 
-export const documentsRepository = {
-  async getAll(): Promise<DocumentChecklistItem[]> {
-    if (hasRemoteApi) {
-      return apiGet(API_ENDPOINTS.documents.list, documentChecklistSchema);
-    }
-    return documentChecklistSchema.parse(documentChecklistData);
-  },
+const fetchDocuments = createResource<DocumentChecklistItem[]>({
+  endpoint: API_ENDPOINTS.documents.list,
+  schema: documentChecklistSchema,
+  local: () => documentChecklistData,
+});
 
-  async getScamChecks(): Promise<ScamRedFlagItem[]> {
-    if (hasRemoteApi) {
-      return apiGet(API_ENDPOINTS.documents.scamChecks, scamRedFlagListSchema);
-    }
-    return scamRedFlagListSchema.parse(scamRedFlagData);
-  },
+const fetchScamChecks = createResource<ScamRedFlagItem[]>({
+  endpoint: API_ENDPOINTS.documents.scamChecks,
+  schema: scamRedFlagListSchema,
+  local: () => scamRedFlagData,
+});
+
+export const documentsRepository = {
+  getAll: (signal?: AbortSignal): Promise<DocumentChecklistItem[]> =>
+    fetchDocuments(undefined, signal),
+
+  getScamChecks: (signal?: AbortSignal): Promise<ScamRedFlagItem[]> =>
+    fetchScamChecks(undefined, signal),
 };

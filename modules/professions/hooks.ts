@@ -14,7 +14,7 @@ export function useProfessionsQuery(sector: "all" | ProfessionSector = "all") {
 
   return useContentQuery({
     queryKey: queryKeys.professions.list(sector),
-    queryFn: () => professionsRepository.getAll(sector),
+    queryFn: (signal) => professionsRepository.getAll(sector, signal),
     fallback,
     keepPrevious: true,
   });

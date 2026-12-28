@@ -8,7 +8,7 @@ import { destinationsRepository } from "@/modules/destinations/repository";
 export function useDestinationsQuery() {
   return useContentQuery({
     queryKey: queryKeys.destinations.all,
-    queryFn: () => destinationsRepository.getAll(),
+    queryFn: (signal) => destinationsRepository.getAll(signal),
     fallback: destinationCorridors,
   });
 }

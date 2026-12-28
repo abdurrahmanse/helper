@@ -14,7 +14,7 @@ export function useVideosQuery(platform: "all" | VideoPlatform = "all") {
 
   return useContentQuery({
     queryKey: queryKeys.media.list(platform),
-    queryFn: () => mediaRepository.getVideos(platform),
+    queryFn: (signal) => mediaRepository.getVideos(platform, signal),
     fallback,
     keepPrevious: true,
   });
@@ -23,7 +23,7 @@ export function useVideosQuery(platform: "all" | VideoPlatform = "all") {
 export function useCreatorChannelsQuery() {
   return useContentQuery({
     queryKey: queryKeys.media.channels,
-    queryFn: () => mediaRepository.getChannels(),
+    queryFn: (signal) => mediaRepository.getChannels(signal),
     fallback: creatorChannels,
   });
 }

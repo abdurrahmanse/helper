@@ -99,12 +99,15 @@ export type BannerPageKey = keyof typeof localPageConfigs.banners;
 export type PageConfigKey = keyof typeof localPageConfigs;
 
 export const pageConfigRepository = {
-  async getSiteCopy(locale: Locale): Promise<SiteCopyData> {
+  async getSiteCopy(
+    locale: Locale,
+    signal?: AbortSignal
+  ): Promise<SiteCopyData> {
     if (hasRemoteApi) {
       const remote = await apiGet(
         API_ENDPOINTS.marketing.siteCopy,
         passthroughObject,
-        { params: { locale } }
+        { params: { locale }, signal }
       );
       return { ...getCopy(locale), ...remote } as SiteCopyData;
     }
@@ -112,12 +115,14 @@ export const pageConfigRepository = {
   },
 
   async getPageConfig<K extends PageConfigKey>(
-    page: K
+    page: K,
+    signal?: AbortSignal
   ): Promise<(typeof localPageConfigs)[K]> {
     if (hasRemoteApi) {
       const remote = await apiGet(
         API_ENDPOINTS.marketing.pageConfig(page),
-        passthroughObject
+        passthroughObject,
+        { signal }
       );
       return {
         ...localPageConfigs[page],

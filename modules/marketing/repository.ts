@@ -1,5 +1,6 @@
 import { API_ENDPOINTS } from "@/config/endpoints";
-import { apiGet, apiPost, hasRemoteApi } from "@/lib/api-client";
+import { apiPost, hasRemoteApi } from "@/lib/api-client";
+import { createResource } from "@/lib/api/create-resource";
 import {
   founderProfileData,
   freeToolsShowcaseData,
@@ -38,6 +39,73 @@ import {
   type ToolsUiCopyData,
 } from "@/modules/marketing/schema";
 
+const resolveLocale = (params?: Record<string, unknown>): Locale =>
+  params?.locale === "en" ? "en" : "bn";
+
+const fetchFounderProfile = createResource<FounderProfileData>({
+  endpoint: API_ENDPOINTS.profile.founder,
+  schema: founderProfileSchema,
+  local: (params) => founderProfileData[resolveLocale(params)],
+});
+
+const fetchFreeTools = createResource<FreeToolsData>({
+  endpoint: API_ENDPOINTS.marketing.freeTools,
+  schema: freeToolsSchema,
+  local: (params) => freeToolsShowcaseData[resolveLocale(params)],
+});
+
+const fetchCostComparison = createResource<CostComparisonData>({
+  endpoint: API_ENDPOINTS.marketing.costComparison,
+  schema: costComparisonSchema,
+  local: (params) => legalVsBrokerData[resolveLocale(params)],
+});
+
+const fetchSupportConfig = createResource<SupportConfigData>({
+  endpoint: API_ENDPOINTS.marketing.support,
+  schema: supportConfigSchema,
+  local: () => whatsappSupportData,
+});
+
+const fetchLegalContent = createResource<LegalContentData>({
+  endpoint: API_ENDPOINTS.marketing.legal,
+  schema: legalContentSchema,
+  local: (params) => legalPageContent[resolveLocale(params)],
+});
+
+const fetchMarqueeData = createResource<MarqueeData>({
+  endpoint: API_ENDPOINTS.marketing.marquee,
+  schema: marqueeDataSchema,
+  local: () => ({
+    tickets: marqueeRouteTickets,
+    skills: marqueeSkillTracks,
+  }),
+});
+
+const fetchSavingsRegions = createResource<SavingsRegionsData>({
+  endpoint: API_ENDPOINTS.marketing.savingsCalculator,
+  schema: savingsRegionsSchema,
+  local: () => savingsCalculatorRegions,
+});
+
+const fetchJourneyPages = createResource<JourneyPagesData>({
+  endpoint: API_ENDPOINTS.marketing.journey,
+  schema: journeyPagesSchema,
+  local: () => siteJourneyPages,
+});
+
+const fetchToolsUiCopy = createResource<ToolsUiCopyData>({
+  endpoint: API_ENDPOINTS.marketing.toolsCopy,
+  schema: toolsUiCopySchema,
+  local: (params) => {
+    const locale = resolveLocale(params);
+    return {
+      savingsCalculator: toolsUiCopy.savingsCalculator[locale],
+      documentTracker: toolsUiCopy.documentTracker[locale],
+      scamChecker: toolsUiCopy.scamChecker[locale],
+    };
+  },
+});
+
 export const contactRepository = {
   async submit(payload: ContactInquiryInput): Promise<ContactInquiryResponse> {
     if (hasRemoteApi) {
@@ -53,88 +121,30 @@ export const contactRepository = {
 };
 
 export const marketingContentRepository = {
-  async getFounderProfile(locale: Locale): Promise<FounderProfileData> {
-    if (hasRemoteApi) {
-      return apiGet(API_ENDPOINTS.profile.founder, founderProfileSchema, {
-        params: { locale },
-      });
-    }
-    return founderProfileSchema.parse(founderProfileData[locale]);
-  },
+  getFounderProfile: (locale: Locale, signal?: AbortSignal) =>
+    fetchFounderProfile({ locale }, signal),
 
-  async getFreeTools(locale: Locale): Promise<FreeToolsData> {
-    if (hasRemoteApi) {
-      return apiGet(API_ENDPOINTS.marketing.freeTools, freeToolsSchema, {
-        params: { locale },
-      });
-    }
-    return freeToolsSchema.parse(freeToolsShowcaseData[locale]);
-  },
+  getFreeTools: (locale: Locale, signal?: AbortSignal) =>
+    fetchFreeTools({ locale }, signal),
 
-  async getCostComparison(locale: Locale): Promise<CostComparisonData> {
-    if (hasRemoteApi) {
-      return apiGet(
-        API_ENDPOINTS.marketing.costComparison,
-        costComparisonSchema,
-        { params: { locale } }
-      );
-    }
-    return costComparisonSchema.parse(legalVsBrokerData[locale]);
-  },
+  getCostComparison: (locale: Locale, signal?: AbortSignal) =>
+    fetchCostComparison({ locale }, signal),
 
-  async getSupportConfig(): Promise<SupportConfigData> {
-    if (hasRemoteApi) {
-      return apiGet(API_ENDPOINTS.marketing.support, supportConfigSchema);
-    }
-    return supportConfigSchema.parse(whatsappSupportData);
-  },
+  getSupportConfig: (signal?: AbortSignal) =>
+    fetchSupportConfig(undefined, signal),
 
-  async getLegalContent(locale: Locale): Promise<LegalContentData> {
-    if (hasRemoteApi) {
-      return apiGet(API_ENDPOINTS.marketing.legal, legalContentSchema, {
-        params: { locale },
-      });
-    }
-    return legalContentSchema.parse(legalPageContent[locale]);
-  },
+  getLegalContent: (locale: Locale, signal?: AbortSignal) =>
+    fetchLegalContent({ locale }, signal),
 
-  async getMarqueeData(): Promise<MarqueeData> {
-    if (hasRemoteApi) {
-      return apiGet(API_ENDPOINTS.marketing.marquee, marqueeDataSchema);
-    }
-    return marqueeDataSchema.parse({
-      tickets: marqueeRouteTickets,
-      skills: marqueeSkillTracks,
-    });
-  },
+  getMarqueeData: (signal?: AbortSignal) =>
+    fetchMarqueeData(undefined, signal),
 
-  async getSavingsRegions(): Promise<SavingsRegionsData> {
-    if (hasRemoteApi) {
-      return apiGet(
-        API_ENDPOINTS.marketing.savingsCalculator,
-        savingsRegionsSchema
-      );
-    }
-    return savingsRegionsSchema.parse(savingsCalculatorRegions);
-  },
+  getSavingsRegions: (signal?: AbortSignal) =>
+    fetchSavingsRegions(undefined, signal),
 
-  async getJourneyPages(): Promise<JourneyPagesData> {
-    if (hasRemoteApi) {
-      return apiGet(API_ENDPOINTS.marketing.journey, journeyPagesSchema);
-    }
-    return journeyPagesSchema.parse(siteJourneyPages);
-  },
+  getJourneyPages: (signal?: AbortSignal) =>
+    fetchJourneyPages(undefined, signal),
 
-  async getToolsUiCopy(locale: Locale): Promise<ToolsUiCopyData> {
-    if (hasRemoteApi) {
-      return apiGet(API_ENDPOINTS.marketing.toolsCopy, toolsUiCopySchema, {
-        params: { locale },
-      });
-    }
-    return toolsUiCopySchema.parse({
-      savingsCalculator: toolsUiCopy.savingsCalculator[locale],
-      documentTracker: toolsUiCopy.documentTracker[locale],
-      scamChecker: toolsUiCopy.scamChecker[locale],
-    });
-  },
+  getToolsUiCopy: (locale: Locale, signal?: AbortSignal) =>
+    fetchToolsUiCopy({ locale }, signal),
 };

@@ -1,14 +1,16 @@
 import { API_ENDPOINTS } from "@/config/endpoints";
-import { apiGet, hasRemoteApi } from "@/lib/api-client";
+import { createResource } from "@/lib/api/create-resource";
 import { destinationCorridors } from "@/data";
 import { destinationListSchema } from "@/modules/destinations/schema";
 import type { DestinationCorridor } from "@/modules/destinations/types";
 
+const fetchDestinations = createResource<DestinationCorridor[]>({
+  endpoint: API_ENDPOINTS.destinations.list,
+  schema: destinationListSchema,
+  local: () => destinationCorridors,
+});
+
 export const destinationsRepository = {
-  async getAll(): Promise<DestinationCorridor[]> {
-    if (hasRemoteApi) {
-      return apiGet(API_ENDPOINTS.destinations.list, destinationListSchema);
-    }
-    return destinationListSchema.parse(destinationCorridors);
-  },
+  getAll: (signal?: AbortSignal): Promise<DestinationCorridor[]> =>
+    fetchDestinations(undefined, signal),
 };

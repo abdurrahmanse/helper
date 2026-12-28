@@ -10,7 +10,7 @@ import { servicesRepository } from "@/modules/services/repository";
 export function useServicesQuery() {
   return useContentQuery({
     queryKey: queryKeys.services.all,
-    queryFn: () => servicesRepository.getAll(),
+    queryFn: (signal) => servicesRepository.getAll(signal),
     fallback: serviceItems,
   });
 }
@@ -20,7 +20,7 @@ export function useServiceDetailQuery(slug: string) {
 
   return useContentQuery({
     queryKey: queryKeys.services.detail(slug),
-    queryFn: () => servicesRepository.getBySlug(slug),
+    queryFn: (signal) => servicesRepository.getBySlug(slug, signal),
     fallback,
     enabled: Boolean(slug),
   });
@@ -33,7 +33,7 @@ export function usePrefetchServiceDetail() {
     (slug: string) => {
       prefetch({
         queryKey: queryKeys.services.detail(slug),
-        queryFn: () => servicesRepository.getBySlug(slug),
+        queryFn: (signal) => servicesRepository.getBySlug(slug, signal),
         staleTime: STALE_TIME.dynamic,
       });
     },
