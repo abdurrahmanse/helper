@@ -1,28 +1,27 @@
-import axios, { AxiosError, type AxiosRequestConfig } from "axios";
+import axios, {
+  type AxiosRequestConfig,
+  type InternalAxiosRequestConfig,
+} from "axios";
 import type { ZodType } from "zod";
 import { DEFAULT_LOCALE, isSupportedLocale, LOCALE_META } from "@/i18n/config";
 import { useAppPreferencesStore } from "@/stores/app-preferences-store";
+import { ApiError, toApiError } from "@/lib/api/errors";
+import { getAuthToken, notifyUnauthorized } from "@/lib/api/auth-token";
+import { createRequestId } from "@/lib/api/request-id";
+import {
+  computeBackoffDelay,
+  shouldRetryRequest,
+} from "@/lib/api/retry-policy";
+
+export { ApiError };
 
 export const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL?.trim() || "";
 export const hasRemoteApi = Boolean(API_BASE_URL);
 
-export class ApiError extends Error {
-  status: number;
-  code: string;
-  details?: unknown;
+type RetryableConfig = InternalAxiosRequestConfig & { __retryCount?: number };
 
-  constructor(
-    message: string,
-    status = 500,
-    code = "API_ERROR",
-    details?: unknown
-  ) {
-    super(message);
-    this.name = "ApiError";
-    this.status = status;
-    this.code = code;
-    this.details = details;
-  }
+function sleep(ms: number): Promise<void> {
+  return new Promise((resolve) => setTimeout(resolve, ms));
 }
 
 export const apiClient = axios.create({
@@ -43,30 +42,38 @@ apiClient.interceptors.request.use((config) => {
 
   config.headers.set("Accept-Language", `${bcp47},${activeLocale};q=0.9`);
   config.headers.set("X-Locale", activeLocale);
+  config.headers.set("X-Request-Id", createRequestId());
 
-  if (typeof window !== "undefined") {
-    const token = window.localStorage.getItem("helper-auth-token");
-    if (token) {
-      config.headers.set("Authorization", `Bearer ${token}`);
-    }
+  const token = getAuthToken();
+  if (token) {
+    config.headers.set("Authorization", `Bearer ${token}`);
   }
   return config;
 });
 
 apiClient.interceptors.response.use(
   (response) => response,
-  (
-    error: AxiosError<{ message?: string; code?: string; details?: unknown }>
-  ) => {
-    const status = error.response?.status ?? 500;
-    const message =
-      error.response?.data?.message ||
-      error.message ||
-      "An unexpected network error occurred.";
-    const code = error.response?.data?.code || error.code || "API_ERROR";
-    return Promise.reject(
-      new ApiError(message, status, code, error.response?.data?.details)
-    );
+  async (error: unknown) => {
+    if (error instanceof ApiError) {
+      return Promise.reject(error);
+    }
+
+    const apiError = toApiError(error);
+    const config = (error as { config?: RetryableConfig }).config;
+
+    if (config) {
+      const attemptsMade = config.__retryCount ?? 0;
+      if (shouldRetryRequest(config.method, apiError.kind, attemptsMade)) {
+        config.__retryCount = attemptsMade + 1;
+        await sleep(computeBackoffDelay(config.__retryCount));
+        return apiClient(config);
+      }
+    }
+
+    if (apiError.kind === "unauthorized") {
+      notifyUnauthorized();
+    }
+    return Promise.reject(apiError);
   }
 );
 
