@@ -15,7 +15,10 @@ import {
   X,
 } from "lucide-react";
 import { APP_IMAGES, APP_ROUTES } from "@/constants";
-import { useSupportConfigQuery } from "@/modules/marketing/hooks";
+import {
+  useSupportConfigQuery,
+  useTrackSupportEventMutation,
+} from "@/modules/marketing/hooks";
 import { buildWhatsAppUrl } from "@/lib/links";
 
 const topicIcons = {
@@ -32,6 +35,7 @@ export function WhatsAppSupportCard({
   onClose: () => void;
 }) {
   const { data: support } = useSupportConfigQuery();
+  const trackSupport = useTrackSupportEventMutation();
   const copy = isBn ? support.card.bn : support.card.en;
 
   return (
@@ -88,6 +92,9 @@ export function WhatsAppSupportCard({
               href={href}
               target="_blank"
               rel="noopener noreferrer"
+              onClick={() =>
+                trackSupport.mutate({ channel: "whatsapp", topicId: topic.id })
+              }
               className="group flex items-center justify-between gap-2.5 rounded-2xl bg-muted/55 p-3.5 transition-colors hover:bg-secondary"
             >
               <span className="flex min-w-0 items-center gap-3">
@@ -110,6 +117,7 @@ export function WhatsAppSupportCard({
             href={buildWhatsAppUrl(copy.defaultMsg)}
             target="_blank"
             rel="noopener noreferrer"
+            onClick={() => trackSupport.mutate({ channel: "whatsapp" })}
             className="inline-flex flex-1 items-center justify-center gap-2 rounded-full bg-[#25D366] px-4 py-3 text-xs font-bold text-[#052010] transition-transform hover:scale-[1.02] sm:text-sm"
           >
             <MessageCircle className="h-4 w-4 fill-current" />
@@ -118,13 +126,17 @@ export function WhatsAppSupportCard({
           <a
             href={support.phoneHref}
             aria-label={support.phoneDisplay}
+            onClick={() => trackSupport.mutate({ channel: "phone" })}
             className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-muted text-foreground transition-colors hover:bg-secondary hover:text-primary"
           >
             <Phone className="h-4 w-4" />
           </a>
           <Link
             href={APP_ROUTES.contact}
-            onClick={onClose}
+            onClick={() => {
+              trackSupport.mutate({ channel: "contact" });
+              onClose();
+            }}
             aria-label="Contact"
             className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-muted text-foreground transition-colors hover:bg-secondary hover:text-primary"
           >

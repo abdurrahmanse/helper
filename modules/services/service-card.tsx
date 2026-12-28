@@ -7,12 +7,18 @@ import {
   Globe2,
   Stethoscope,
 } from "lucide-react";
+import { BookmarkButton } from "@/components/atoms";
 import { MediaPosterCard } from "@/components/cards";
 import { APP_ROUTES } from "@/constants";
 import type { ServiceCardProps, ServiceItem } from "@/modules/services/types";
-import { usePrefetchServiceDetail } from "@/modules/services/hooks";
+import {
+  useBookmarkServiceMutation,
+  usePrefetchServiceDetail,
+} from "@/modules/services/hooks";
 import { useLocale } from "@/providers/locale-provider";
 import { useServicesPageConfigQuery } from "@/modules/marketing/page-config-hooks";
+import { useAppPreferencesStore } from "@/stores";
+import { useMounted } from "@/hooks";
 
 const categoryIcons: Record<ServiceItem["category"], typeof FileText> = {
   cv: FileText,
@@ -28,7 +34,11 @@ export function ServiceCard({
   className,
 }: ServiceCardProps) {
   const { isBn, pick } = useLocale();
+  const mounted = useMounted();
   const prefetchDetail = usePrefetchServiceDetail();
+  const bookmarkMutation = useBookmarkServiceMutation();
+  const savedIds = useAppPreferencesStore((s) => s.savedServiceIds);
+  const isSaved = mounted && savedIds.includes(service.id);
   const { data: svcConfig } = useServicesPageConfigQuery();
   const servicesPageData = svcConfig.pageData;
   const meta = svcConfig.categoryLabels[service.category];
@@ -70,6 +80,14 @@ export function ServiceCard({
               {stepNumber}
             </span>
           )}
+          <BookmarkButton
+            saved={isSaved}
+            isPending={bookmarkMutation.isPending}
+            label={isBn ? "সার্ভিস সেভ করুন" : "Save service"}
+            onToggle={() =>
+              bookmarkMutation.mutate({ slug: service.id, saved: !isSaved })
+            }
+          />
         </div>
       }
       bottomMeta={

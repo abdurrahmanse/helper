@@ -61,3 +61,11 @@ export interface ChannelLinkButtonProps {
   size?: "sm" | "md";
   className?: string;
 }
+
+export interface BookmarkButtonProps {
+  saved: boolean;
+  isPending?: boolean;
+  label: string;
+  onToggle: () => void;
+  className?: string;
+}

@@ -5,6 +5,7 @@ export { PlayButtonBadge } from "@/components/atoms/play-button-badge";
 export { ArrowCircleBadge } from "@/components/atoms/arrow-circle-badge";
 export { PlatformBadge } from "@/components/atoms/platform-badge";
 export { ChannelLinkButton } from "@/components/atoms/channel-link-button";
+export { BookmarkButton } from "@/components/atoms/bookmark-button";
 export type {
   AtomTone,
   StatusPillProps,
@@ -14,4 +15,5 @@ export type {
   ArrowCircleBadgeProps,
   PlatformBadgeProps,
   ChannelLinkButtonProps,
+  BookmarkButtonProps,
 } from "@/components/atoms/types";

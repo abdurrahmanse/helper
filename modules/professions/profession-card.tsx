@@ -10,14 +10,18 @@ import {
   UtensilsCrossed,
   Wrench,
 } from "lucide-react";
+import { BookmarkButton } from "@/components/atoms";
 import { MediaPosterCard } from "@/components/cards";
 import { APP_ROUTES } from "@/constants";
 import type {
   ProfessionCardProps,
   ProfessionPathway,
 } from "@/modules/professions/types";
+import { useBookmarkProfessionMutation } from "@/modules/professions/hooks";
 import { useLocale } from "@/providers/locale-provider";
 import { useProfessionsPageConfigQuery } from "@/modules/marketing/page-config-hooks";
+import { useAppPreferencesStore } from "@/stores";
+import { useMounted } from "@/hooks";
 
 const sectorIcons: Record<ProfessionPathway["sector"], typeof Stethoscope> = {
   healthcare: Stethoscope,
@@ -29,6 +33,10 @@ const sectorIcons: Record<ProfessionPathway["sector"], typeof Stethoscope> = {
 
 export function ProfessionCard({ item, featured = false }: ProfessionCardProps) {
   const { isBn, pick } = useLocale();
+  const mounted = useMounted();
+  const bookmarkMutation = useBookmarkProfessionMutation();
+  const savedIds = useAppPreferencesStore((s) => s.savedProfessionIds);
+  const isSaved = mounted && savedIds.includes(item.id);
   const { data: profConfig } = useProfessionsPageConfigQuery();
   const visual = profConfig.sectorMedia[item.sector];
   const SectorIcon = sectorIcons[item.sector];
@@ -58,11 +66,20 @@ export function ProfessionCard({ item, featured = false }: ProfessionCardProps) 
         </span>
       }
       topRight={
-        <span className="inline-flex items-center gap-1 rounded-full bg-black/55 px-2.5 py-1 text-[10px] font-semibold text-white backdrop-blur-md">
-          <CalendarClock className="h-3 w-3 text-amber-300" />
-          ~{item.typicalTimelineMonths}{" "}
-          {isBn ? "মাস" : "mos"}
-        </span>
+        <div className="flex items-center gap-2">
+          <span className="inline-flex items-center gap-1 rounded-full bg-black/55 px-2.5 py-1 text-[10px] font-semibold text-white backdrop-blur-md">
+            <CalendarClock className="h-3 w-3 text-amber-300" />~
+            {item.typicalTimelineMonths} {isBn ? "মাস" : "mos"}
+          </span>
+          <BookmarkButton
+            saved={isSaved}
+            isPending={bookmarkMutation.isPending}
+            label={isBn ? "পেশাটি সেভ করুন" : "Save profession"}
+            onToggle={() =>
+              bookmarkMutation.mutate({ id: item.id, saved: !isSaved })
+            }
+          />
+        </div>
       }
       bottomMeta={
         <div className="flex flex-wrap items-center gap-1.5">
