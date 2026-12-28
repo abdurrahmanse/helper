@@ -1,7 +1,6 @@
 "use client";
 
 import Link from "next/link";
-import { m } from "framer-motion";
 import { ChevronRight, Home, Sparkles } from "lucide-react";
 import { BdFlagBackdrop } from "@/components/shared/bd-flag-backdrop";
 import { Container } from "@/components/shared/container";
@@ -46,10 +45,7 @@ export function PageBanner({
       <BdFlagBackdrop variant="banner" pattern={cfg.pattern} />
       <Container className="relative z-10">
         <div className="grid items-center gap-8 lg:grid-cols-12 lg:gap-10">
-          <m.div
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.3 }}
+          <div
             className={hasVisual ? `space-y-5 ${cfg.leftSpan}` : "max-w-3xl space-y-5"}
           >
             <div className="flex flex-wrap items-center gap-2">
@@ -72,22 +68,17 @@ export function PageBanner({
 
             <PageBannerExtras variant={variant} />
             {children && <div className="pt-2">{children}</div>}
-          </m.div>
+          </div>
 
           {hasVisual && (
-            <m.div
-              initial={{ opacity: 0, scale: 0.98 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 0.35, delay: 0.05 }}
-              className={cfg.rightSpan}
-            >
+            <div className={cfg.rightSpan}>
               <PageBannerVisual
                 variant={variant}
                 imageSrc={imageSrc}
                 imageAlt={imageAlt ?? resolvedTitle}
                 badge={resolvedBadge}
               />
-            </m.div>
+            </div>
           )}
         </div>
       </Container>

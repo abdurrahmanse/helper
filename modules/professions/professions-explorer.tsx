@@ -1,7 +1,6 @@
 "use client";
 
 import * as React from "react";
-import { m } from "framer-motion";
 import {
   Cpu,
   HardHat,
@@ -103,15 +102,9 @@ export function ProfessionsExplorer() {
               : "";
 
             return (
-              <m.div
-                key={item.id}
-                initial={{ opacity: 0, y: 14 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.3, delay: idx * 0.04 }}
-                className={spanClass}
-              >
+              <div key={item.id} className={spanClass}>
                 <ProfessionCard item={item} featured={isHeroPair} />
-              </m.div>
+              </div>
             );
           })}
         </div>

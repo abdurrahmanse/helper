@@ -2,7 +2,6 @@
 
 import * as React from "react";
 import { useMounted } from "@/hooks";
-import { hasRemoteApi } from "@/lib/api-client";
 import {
   DEFAULT_LOCALE,
   LOCALE_META,
@@ -22,9 +21,12 @@ import {
   type TranslateParams,
 } from "@/i18n";
 import { useAppPreferencesStore } from "@/stores/app-preferences-store";
-import { useSyncLocaleMutation } from "@/modules/marketing/hooks";
+import { useApiMutation } from "@/hooks/api/use-api-mutation";
+import { API_ENDPOINTS } from "@/config/endpoints";
 
 export type { Locale };
+
+const hasRemoteApi = Boolean(process.env.NEXT_PUBLIC_API_URL);
 
 type I18nContextValue = {
   locale: Locale;
@@ -68,7 +70,23 @@ export function LocaleProvider({ children }: { children: React.ReactNode }) {
   const storedLocale = useAppPreferencesStore((s) => s.locale);
   const setStoredLocale = useAppPreferencesStore((s) => s.setLocale);
   const toggleStoredLocale = useAppPreferencesStore((s) => s.toggleLocale);
-  const syncLocale = useSyncLocaleMutation();
+  const syncLocale = useApiMutation({
+    mutationFn: async (next: Locale) => {
+      if (hasRemoteApi) {
+        const [{ apiPatch }, { actionAckSchema }] = await Promise.all([
+          import("@/lib/api-client"),
+          import("@/lib/api/mutation-schemas"),
+        ]);
+        return apiPatch(
+          API_ENDPOINTS.marketing.saveLocale,
+          { locale: next },
+          actionAckSchema
+        );
+      }
+      return { ok: true };
+    },
+    silent: true,
+  });
   const [remoteDict, setRemoteDict] = React.useState<
     Partial<Record<Locale, Dictionary>>
   >({});

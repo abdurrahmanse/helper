@@ -5,9 +5,10 @@ import {
   useQuery,
   type DefinedUseQueryResult,
 } from "@tanstack/react-query";
-import { hasRemoteApi } from "@/lib/api-client";
 import { STALE_TIME } from "@/lib/api/query-config";
 import type { ContentQueryOptions } from "@/hooks/types";
+
+const hasRemoteApi = Boolean(process.env.NEXT_PUBLIC_API_URL);
 
 /**
  * Content query with instant static fallback:

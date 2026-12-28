@@ -1,7 +1,6 @@
 "use client";
 
 import * as React from "react";
-import { m } from "framer-motion";
 import { Compass } from "lucide-react";
 import { useDestinationsQuery } from "@/modules/destinations/hooks";
 import type { DestinationCorridor } from "@/modules/destinations/types";
@@ -89,19 +88,13 @@ export function DestinationsGrid() {
               : "";
 
             return (
-              <m.div
-                key={item.id}
-                initial={{ opacity: 0, y: 14 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.3, delay: idx * 0.04 }}
-                className={spanClass}
-              >
+              <div key={item.id} className={spanClass}>
                 <DestinationCard
                   item={item}
                   isBn={isBn}
                   isHeroWide={isHeroWide}
                 />
-              </m.div>
+              </div>
             );
           })}
 

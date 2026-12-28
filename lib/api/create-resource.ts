@@ -1,11 +1,12 @@
 import type { ZodType } from "zod";
-import { apiGet, hasRemoteApi } from "@/lib/api-client";
 import type { ResourceConfig, ResourceParams } from "@/lib/api/types";
+
+const hasRemoteApi = Boolean(process.env.NEXT_PUBLIC_API_URL);
 
 /**
  * Repository factory: one declaration gives you a typed, Zod-validated
- * fetcher that hits the REST API when `NEXT_PUBLIC_API_URL` is set and
- * caches the Zod-parsed local seed data in memory otherwise.
+ * fetcher that dynamically loads the Axios API client only when
+ * `NEXT_PUBLIC_API_URL` is set, and caches parsed local seed data otherwise.
  */
 export function createResource<T>(config: ResourceConfig<T>) {
   const { endpoint, schema, local } = config;
@@ -16,6 +17,7 @@ export function createResource<T>(config: ResourceConfig<T>) {
     signal?: AbortSignal
   ): Promise<T> => {
     if (hasRemoteApi) {
+      const { apiGet } = await import("@/lib/api-client");
       return apiGet(endpoint, schema as ZodType<T>, { params, signal });
     }
     const cacheKey = params ? JSON.stringify(params) : "__default__";
