@@ -21,7 +21,7 @@ export function MarqueeTrack({
         )}
       >
         <div className="flex shrink-0 items-center">{children}</div>
-        <div className="flex shrink-0 items-center" aria-hidden="true">
+        <div className="flex shrink-0 items-center" aria-hidden="true" inert>
           {children}
         </div>
       </div>

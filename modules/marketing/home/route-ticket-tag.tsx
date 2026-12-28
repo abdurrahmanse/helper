@@ -26,7 +26,7 @@ export function RouteTicketTag({
         {label}
       </span>
 
-      <span className="rounded-full bg-[#F42A41] px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-white">
+      <span className="rounded-full bg-[#C81E32] px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-white">
         {tag}
       </span>
 

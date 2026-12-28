@@ -100,8 +100,8 @@ export function SavingsCalculatorCard() {
         </div>
         <div className="h-3 w-full overflow-hidden rounded-full bg-accent/20">
           <div
-            className="h-full rounded-full bg-primary transition-all duration-500"
-            style={{ width: `${legalBarWidth}%` }}
+            className="h-full w-full origin-left rounded-full bg-primary transition-transform duration-500"
+            style={{ transform: `scaleX(${legalBarWidth / 100})` }}
           />
         </div>
         <div className="flex justify-end pt-1">

@@ -12,14 +12,14 @@
   --secondary: #e3f1eb;
   --secondary-foreground: #004d38;
   --muted: #ebeae2;
-  --muted-foreground: #4d5e56;
-  --accent: #c82333;
+  --muted-foreground: #43544c;
+  --accent: #c81e32;
   --accent-foreground: #ffffff;
 
   /* Distinct Multi-Tone Brand Accents */
   --brand-teal: #0f766e;
   --brand-teal-soft: #e0f2f1;
-  --brand-gold: #b47616;
+  --brand-gold: #8a5400;
   --brand-gold-soft: #faf0dc;
   --brand-violet: #1e3a5f;
   --brand-violet-soft: #e4ecf5;
@@ -54,8 +54,8 @@
   --secondary: #142a21;
   --secondary-foreground: #d2ebe0;
   --muted: #16251f;
-  --muted-foreground: #93aba0;
-  --accent: #e84c5e;
+  --muted-foreground: #9db5aa;
+  --accent: #d9384a;
   --accent-foreground: #ffffff;
 
   /* Distinct Luminous Editorial Brand Accents */
@@ -67,7 +67,7 @@
   --brand-violet-soft: #142336;
   --brand-terracotta: #e07a5f;
 
-  --destructive: #e84c5e;
+  --destructive: #d9384a;
   --destructive-foreground: #ffffff;
   --border: #1b2e26;
   --input: #253d33;
