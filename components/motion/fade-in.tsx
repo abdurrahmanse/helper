@@ -1,24 +1,8 @@
 "use client";
 
 import * as React from "react";
-import { m } from "framer-motion";
 import type { FadeInProps } from "@/components/motion/types";
 
-export function FadeIn({
-  children,
-  delay = 0,
-  y = 16,
-  className,
-}: FadeInProps) {
-  return (
-    <m.div
-      initial={{ opacity: 0, y }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.2 }}
-      transition={{ duration: 0.45, delay, ease: [0.22, 1, 0.36, 1] }}
-      className={className}
-    >
-      {children}
-    </m.div>
-  );
+export function FadeIn({ children, className }: FadeInProps) {
+  return <div className={className}>{children}</div>;
 }

@@ -2,7 +2,6 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { m } from "framer-motion";
 import {
   ArrowUpRight,
   BadgeCheck,
@@ -39,13 +38,7 @@ export function WhatsAppSupportCard({
   const copy = isBn ? support.card.bn : support.card.en;
 
   return (
-    <m.div
-      initial={{ opacity: 0, y: 14, scale: 0.96 }}
-      animate={{ opacity: 1, y: 0, scale: 1 }}
-      exit={{ opacity: 0, y: 10, scale: 0.96 }}
-      transition={{ duration: 0.2 }}
-      className="w-[min(calc(100vw-2rem),22.5rem)] overflow-hidden rounded-3xl bg-card ring-1 ring-border"
-    >
+    <div className="w-[min(calc(100vw-2rem),22.5rem)] overflow-hidden rounded-3xl bg-card ring-1 ring-border">
       <div className="flex items-center justify-between gap-3 bg-[#006A4E] p-4 text-white">
         <div className="flex min-w-0 items-center gap-3">
           <div className="relative h-11 w-11 shrink-0">
@@ -144,6 +137,6 @@ export function WhatsAppSupportCard({
           </Link>
         </div>
       </div>
-    </m.div>
+    </div>
   );
 }

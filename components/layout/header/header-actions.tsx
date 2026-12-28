@@ -1,12 +1,30 @@
 "use client";
 
-import { Mail } from "lucide-react";
+import dynamic from "next/dynamic";
+import { Mail, Menu } from "lucide-react";
 import { ActionButton } from "@/components/shared/action-button";
 import { LocaleToggle } from "@/components/layout/header/locale-toggle";
 import { ThemeToggle } from "@/components/layout/header/theme-toggle";
-import { MobileNavDrawer } from "@/components/layout/header/mobile-nav-drawer";
 import { APP_ROUTES } from "@/constants";
 import { useI18n } from "@/providers/locale-provider";
+
+const MobileNavDrawer = dynamic(
+  () =>
+    import("@/components/layout/header/mobile-nav-drawer").then(
+      (mod) => mod.MobileNavDrawer
+    ),
+  {
+    ssr: false,
+    loading: () => (
+      <span
+        aria-hidden="true"
+        className="inline-flex h-10 w-10 items-center justify-center rounded-lg text-muted-foreground lg:hidden"
+      >
+        <Menu className="h-5 w-5" />
+      </span>
+    ),
+  }
+);
 
 export function HeaderActions() {
   const { t } = useI18n();
