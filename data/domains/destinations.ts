@@ -89,10 +89,10 @@ export const destinationCorridors: DestinationCorridor[] = [
 
 
 export const destinationCorridorImages: Record<string, string> = {
-  uk: "/images/country-uk-europe.jpg",
+  uk: "/images/country-uk-europe.webp",
   germany: "/images/visual-europe-uk.svg",
-  uae: "/images/country-gulf-canada.jpg",
+  uae: "/images/country-gulf-canada.webp",
   saudi: "/images/visual-gulf-canada.svg",
-  canada: "/images/country-gulf-canada.jpg",
+  canada: "/images/country-gulf-canada.webp",
   japan: "/images/visual-engineering-tech.svg",
 };

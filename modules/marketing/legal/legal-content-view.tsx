@@ -16,7 +16,7 @@ export function LegalContentView() {
         eyebrow={t.banner.eyebrow}
         title={t.banner.title}
         description={t.banner.description}
-        imageSrc="/images/cv-documents-desk.jpg"
+        imageSrc="/images/cv-documents-desk.webp"
         imageAlt="Legal transparency and verified documentation"
         imageBadge={t.banner.badge}
       />

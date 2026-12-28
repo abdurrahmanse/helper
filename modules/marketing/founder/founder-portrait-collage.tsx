@@ -15,7 +15,7 @@ export function FounderPortraitCollage({
     <div className="grid grid-cols-1 gap-3.5 xs:grid-cols-12">
       <div className="relative aspect-4/4 overflow-hidden rounded-3xl bg-card xs:col-span-8 xs:aspect-4/5">
         <Image
-          src="/images/abdurrahman.jpg"
+          src="/images/abdurrahman.webp"
           alt={`${name} — ${role}`}
           fill
           preload
@@ -34,7 +34,7 @@ export function FounderPortraitCollage({
       <div className="grid grid-cols-2 gap-3.5 xs:col-span-4 xs:flex xs:flex-col">
         <div className="relative min-h-36 flex-1 overflow-hidden rounded-3xl bg-card">
           <Image
-            src="/images/cv-documents-desk.jpg"
+            src="/images/cv-documents-desk.webp"
             alt="International CV and passport desk"
             fill
             sizes="(max-width: 480px) 50vw, (max-width: 1024px) 33vw, 18vw"
@@ -51,7 +51,7 @@ export function FounderPortraitCollage({
 
         <div className="relative min-h-36 flex-1 overflow-hidden rounded-3xl bg-card">
           <Image
-            src="/images/country-uk-europe.jpg"
+            src="/images/country-uk-europe.webp"
             alt="Worldwide career destinations"
             fill
             sizes="(max-width: 480px) 50vw, (max-width: 1024px) 33vw, 18vw"

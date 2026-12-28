@@ -10,7 +10,7 @@ export function HeroMentorBar({ label }: { label: string }) {
       <span className="inline-flex items-center gap-2 rounded-full border border-border bg-card py-1 pl-1.5 pr-3.5 text-xs font-semibold text-foreground shadow-xs">
         <span className="relative h-6 w-6 overflow-hidden rounded-full border border-primary/40">
           <Image
-            src="/images/abdurrahman.jpg"
+            src="/images/abdurrahman.webp"
             alt="Abdur Rahman — Founder of HELPER"
             fill
             sizes="24px"

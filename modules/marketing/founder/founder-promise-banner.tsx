@@ -13,7 +13,7 @@ export function FounderPromiseBanner({
   return (
     <div className="relative overflow-hidden rounded-3xl bg-[#0D1117]">
       <Image
-        src="/images/country-uk-europe.jpg"
+        src="/images/country-uk-europe.webp"
         alt={title}
         fill
         sizes="100vw"

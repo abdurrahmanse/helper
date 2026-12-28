@@ -105,7 +105,7 @@ export const professionSectorMedia: Record<
     accent: "text-emerald-300",
   },
   engineering: {
-    image: "/images/engineering-tech.jpg",
+    image: "/images/engineering-tech.webp",
     badgeBg: "bg-accent text-white",
     accent: "text-amber-300",
   },
@@ -115,7 +115,7 @@ export const professionSectorMedia: Record<
     accent: "text-sky-300",
   },
   hospitality: {
-    image: "/images/country-gulf-canada.jpg",
+    image: "/images/country-gulf-canada.webp",
     badgeBg: "bg-brand-gold text-white",
     accent: "text-amber-200",
   },

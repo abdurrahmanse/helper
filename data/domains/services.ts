@@ -10,7 +10,7 @@ export const serviceItems: ServiceItem[] = [
     summaryBn: "সরাসরি বিদেশি চাকরিতে আবেদনের জন্য ATS সিভি ও প্রোফাইল।",
     turnaround: "3 – 5 Days",
     highlight: "ATS Ready",
-    image: "/images/cv-documents-desk.jpg",
+    image: "/images/cv-documents-desk.webp",
     audience: "All Bangladeshi skilled professionals",
     deliverables: [
       "ATS-ready PDF & DOCX CV",
@@ -53,7 +53,7 @@ export const serviceItems: ServiceItem[] = [
     summary: "Exact board, Ministry, MOFA & embassy legalization sequence.",
     summaryBn: "দালাল ছাড়াই শিক্ষা বোর্ড, MOFA ও এম্বাসি সত্যায়ন ধাপ।",
     turnaround: "10 – 21 Days",
-    image: "/images/cv-documents-desk.jpg",
+    image: "/images/cv-documents-desk.webp",
     audience: "Graduates & skilled workers",
     deliverables: [
       "Board → Ministry → MOFA steps",
@@ -118,7 +118,7 @@ export const serviceItems: ServiceItem[] = [
     summary: "Embassy checklist, BMET smart card & low-cost departure prep.",
     summaryBn: "এম্বাসি চেকলিস্ট, BMET ও কম খরচে নিরাপদ বিদেশ যাত্রা।",
     turnaround: "2 – 6 Weeks",
-    image: "/images/country-uk-europe.jpg",
+    image: "/images/country-uk-europe.webp",
     audience: "Offer holders going abroad legally",
     deliverables: [
       "Official embassy visa checklist",

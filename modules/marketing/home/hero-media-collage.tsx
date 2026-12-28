@@ -22,7 +22,7 @@ export function HeroMediaCollage({
         className="group relative block aspect-16/10 overflow-hidden rounded-3xl bg-[#0D1117]"
       >
         <Image
-          src="/images/engineering-tech.jpg"
+          src="/images/engineering-tech.webp"
           alt="Featured YouTube and Facebook global career walkthrough"
           fill
           preload
@@ -62,7 +62,7 @@ export function HeroMediaCollage({
           className="group relative aspect-16/10 overflow-hidden rounded-2xl bg-[#0D1117]"
         >
           <Image
-            src="/images/cv-documents-desk.jpg"
+            src="/images/cv-documents-desk.webp"
             alt="ATS CV and international passport document preparation"
             fill
             sizes="(max-width: 480px) 100vw, (max-width: 768px) 50vw, 25vw"
@@ -80,7 +80,7 @@ export function HeroMediaCollage({
           className="group relative aspect-16/10 overflow-hidden rounded-2xl bg-[#0D1117]"
         >
           <Image
-            src="/images/country-uk-europe.jpg"
+            src="/images/country-uk-europe.webp"
             alt="Worldwide legal career destinations"
             fill
             sizes="(max-width: 480px) 100vw, (max-width: 768px) 50vw, 25vw"

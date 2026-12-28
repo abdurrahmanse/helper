@@ -12,7 +12,7 @@ export const freeToolsShowcaseData = {
         badge: "আন্তর্জাতিক সিভি",
         title: "সিভি সাজানো ও স্কোর যাচাই",
         caption: "আপনার সিভি বিদেশি কোম্পানির উপযোগী কি না দেখুন।",
-        image: "/images/cv-documents-desk.jpg",
+        image: "/images/cv-documents-desk.webp",
       },
       {
         id: "documents",
@@ -47,7 +47,7 @@ export const freeToolsShowcaseData = {
         badge: "ATS CV",
         title: "International CV Studio",
         caption: "Score & order your global CV.",
-        image: "/images/cv-documents-desk.jpg",
+        image: "/images/cv-documents-desk.webp",
       },
       {
         id: "documents",

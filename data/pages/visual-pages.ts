@@ -168,7 +168,7 @@ export const documentsPageData = {
     titleBn: "পাসপোর্ট, BMET ও সত্যায়নের চেকলিস্ট",
     description: "Track every legal document yourself—auto-saved.",
     descriptionBn: "আপনার কোন কোন কাগজ রেডি আছে আর কোনটা বাকি—নিজেই টিক দিয়ে রাখুন।",
-    imageSrc: "/images/cv-documents-desk.jpg",
+    imageSrc: "/images/cv-documents-desk.webp",
     imageAlt: "Passport and legal document preparation desk",
     imageBadge: "10-Step Tracker",
     imageBadgeBn: "১০টি জরুরি কাগজ",

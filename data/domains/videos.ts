@@ -24,7 +24,7 @@ export const videoGuides: VideoGuide[] = [
     duration: "18:42",
     viewsLabel: "42K",
     publishedLabel: "2w ago",
-    thumbnail: "/images/country-uk-europe.jpg",
+    thumbnail: "/images/country-uk-europe.webp",
     summary: "Find verified overseas jobs and apply directly at zero broker cost.",
     chapters: [
       { time: "00:00", label: "Why direct apply saves money" },
@@ -46,7 +46,7 @@ export const videoGuides: VideoGuide[] = [
     duration: "15:18",
     viewsLabel: "31K",
     publishedLabel: "1m ago",
-    thumbnail: "/images/cv-documents-desk.jpg",
+    thumbnail: "/images/cv-documents-desk.webp",
     summary: "Process legal Bangladeshi documents yourself at government fee.",
     chapters: [
       { time: "00:00", label: "NID & passport name match" },
@@ -67,7 +67,7 @@ export const videoGuides: VideoGuide[] = [
     duration: "06:24",
     viewsLabel: "68K",
     publishedLabel: "1w ago",
-    thumbnail: "/images/engineering-tech.jpg",
+    thumbnail: "/images/engineering-tech.webp",
     summary: "Turn local biodata into a recruiter-ready international ATS CV.",
     chapters: [
       { time: "00:00", label: "5 biodata red flags" },
@@ -88,7 +88,7 @@ export const videoGuides: VideoGuide[] = [
     duration: "08:50",
     viewsLabel: "29K",
     publishedLabel: "3w ago",
-    thumbnail: "/images/country-gulf-canada.jpg",
+    thumbnail: "/images/country-gulf-canada.webp",
     summary: "Low-cost legal visa pathways for Bangladeshi skilled manpower.",
     chapters: [
       { time: "00:00", label: "Choosing a legal visa path" },

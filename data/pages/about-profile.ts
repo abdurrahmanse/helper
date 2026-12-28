@@ -41,9 +41,9 @@ export const founderProfileData = {
       description: "মাত্র ৪টি সহজ ও পরিষ্কার ধাপে পুরো প্রস্তুতি।",
       steps: [
         { num: "০১", title: "পেশা ও পছন্দের দেশ যাচাই", tag: "সরাসরি পরামর্শ", image: "/images/hero-global-routes.svg" },
-        { num: "০২", title: "সিভি ও কাগজপত্র তৈরি", tag: "সিভি + সত্যায়ন", image: "/images/cv-documents-desk.jpg" },
+        { num: "০২", title: "সিভি ও কাগজপত্র তৈরি", tag: "সিভি + সত্যায়ন", image: "/images/cv-documents-desk.webp" },
         { num: "০৩", title: "নিজেই চাকরিতে আবেদন", tag: "কোনো দালাল নয়", image: "/images/visual-direct-apply.svg" },
-        { num: "০৪", title: "ভিসা ও BMET প্রস্তুতি", tag: "কম খরচে বৈধ", image: "/images/country-uk-europe.jpg" },
+        { num: "০৪", title: "ভিসা ও BMET প্রস্তুতি", tag: "কম খরচে বৈধ", image: "/images/country-uk-europe.webp" },
       ],
     },
     creatorHub: {
@@ -99,9 +99,9 @@ export const founderProfileData = {
       description: "4 clear visual steps from start to departure.",
       steps: [
         { num: "01", title: "Goal & Profile Check", tag: "1-on-1 Audit", image: "/images/hero-global-routes.svg" },
-        { num: "02", title: "CV & Legal Docs", tag: "ATS + MOFA", image: "/images/cv-documents-desk.jpg" },
+        { num: "02", title: "CV & Legal Docs", tag: "ATS + MOFA", image: "/images/cv-documents-desk.webp" },
         { num: "03", title: "Direct Job Apply", tag: "Zero Brokers", image: "/images/visual-direct-apply.svg" },
-        { num: "04", title: "Visa & BMET Ready", tag: "Low-Cost Legal", image: "/images/country-uk-europe.jpg" },
+        { num: "04", title: "Visa & BMET Ready", tag: "Low-Cost Legal", image: "/images/country-uk-europe.webp" },
       ],
     },
     creatorHub: {
@@ -121,21 +121,21 @@ export const founderProfileData = {
 
 export const founderServiceCardVisuals = [
   {
-    image: "/images/country-gulf-canada.jpg",
+    image: "/images/country-gulf-canada.webp",
     href: "/videos",
     iconKey: "videos" as const,
     badgeClass: "bg-[#DC2626] text-white",
     span: "lg:col-span-7",
   },
   {
-    image: "/images/cv-documents-desk.jpg",
+    image: "/images/cv-documents-desk.webp",
     href: "/services",
     iconKey: "services" as const,
     badgeClass: "bg-brand-teal text-white",
     span: "lg:col-span-5",
   },
   {
-    image: "/images/engineering-tech.jpg",
+    image: "/images/engineering-tech.webp",
     href: "/destinations",
     iconKey: "destinations" as const,
     badgeClass: "bg-accent text-white",
