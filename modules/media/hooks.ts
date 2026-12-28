@@ -1,10 +1,11 @@
 "use client";
 
-import { useContentQuery } from "@/hooks";
+import { useApiMutation, useContentQuery } from "@/hooks";
 import { queryKeys } from "@/lib/query-keys";
 import { creatorChannels, videoGuides } from "@/data";
 import { mediaRepository } from "@/modules/media/repository";
 import type { VideoPlatform } from "@/modules/media/types";
+import { useAppPreferencesStore } from "@/stores";
 
 export function useVideosQuery(platform: "all" | VideoPlatform = "all") {
   const fallback =
@@ -25,5 +26,34 @@ export function useCreatorChannelsQuery() {
     queryKey: queryKeys.media.channels,
     queryFn: (signal) => mediaRepository.getChannels(signal),
     fallback: creatorChannels,
+  });
+}
+
+export function useBookmarkVideoMutation() {
+  const locale = useAppPreferencesStore((s) => s.locale);
+  const toggleSavedVideo = useAppPreferencesStore((s) => s.toggleSavedVideo);
+
+  return useApiMutation({
+    mutationFn: (vars: { id: string; saved: boolean }) =>
+      mediaRepository.toggleBookmark(vars),
+    onSuccess: (data) => {
+      toggleSavedVideo(data.id);
+    },
+    successMessage: (data) =>
+      locale === "bn"
+        ? data.saved
+          ? "ভিডিওটি আপনার ওয়াচলিস্টে সেভ হয়েছে।"
+          : "ভিডিওটি ওয়াচলিস্ট থেকে সরানো হয়েছে।"
+        : data.saved
+          ? "Video saved to your watchlist."
+          : "Video removed from watchlist.",
+  });
+}
+
+export function useTrackVideoViewMutation() {
+  return useApiMutation({
+    mutationFn: (vars: { id: string; platform: VideoPlatform }) =>
+      mediaRepository.trackView(vars),
+    silent: true,
   });
 }

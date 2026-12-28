@@ -1,5 +1,9 @@
 import { API_ENDPOINTS } from "@/config/endpoints";
-import { createResource } from "@/lib/api/create-resource";
+import {
+  bookmarkResponseSchema,
+  createMutation,
+  createResource,
+} from "@/lib/api";
 import { professionPathways } from "@/data";
 import { professionListSchema } from "@/modules/professions/schema";
 import type { ProfessionPathway, ProfessionSector } from "@/modules/professions/types";
@@ -15,10 +19,22 @@ const fetchProfessions = createResource<ProfessionPathway[]>({
   },
 });
 
+const toggleProfessionBookmark = createMutation<
+  { id: string; saved: boolean },
+  { ok: boolean; id: string; saved: boolean }
+>({
+  method: "POST",
+  endpoint: ({ id }) => API_ENDPOINTS.professions.bookmark(id),
+  schema: bookmarkResponseSchema,
+  local: ({ id, saved }) => ({ ok: true, id, saved }),
+});
+
 export const professionsRepository = {
   getAll: (
     sector: "all" | ProfessionSector = "all",
     signal?: AbortSignal
   ): Promise<ProfessionPathway[]> =>
     fetchProfessions(sector === "all" ? undefined : { sector }, signal),
+
+  toggleBookmark: toggleProfessionBookmark,
 };

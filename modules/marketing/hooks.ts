@@ -124,3 +124,34 @@ export function useToolsUiCopyQuery(locale: Locale) {
     } as ToolsUiCopyData,
   });
 }
+
+export function useSyncLocaleMutation() {
+  return useApiMutation({
+    mutationFn: (locale: Locale) =>
+      marketingContentRepository.saveLocale({ locale }),
+    silent: true,
+  });
+}
+
+export function useSaveSavingsEstimateMutation() {
+  return useApiMutation({
+    mutationFn: (vars: {
+      regionId: string;
+      brokerCostBdt: number;
+      legalCostBdt: number;
+      savedBdt: number;
+      locale: Locale;
+    }) => marketingContentRepository.saveSavingsEstimate(vars),
+    resolveOutcome: (res) => ({ ok: res.ok, message: res.message }),
+  });
+}
+
+export function useTrackSupportEventMutation() {
+  return useApiMutation({
+    mutationFn: (vars: {
+      channel: "whatsapp" | "phone" | "contact";
+      topicId?: string;
+    }) => marketingContentRepository.trackSupportEvent(vars),
+    silent: true,
+  });
+}

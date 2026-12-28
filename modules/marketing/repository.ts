@@ -1,6 +1,6 @@
 import { API_ENDPOINTS } from "@/config/endpoints";
 import { apiPost, hasRemoteApi } from "@/lib/api-client";
-import { createResource } from "@/lib/api/create-resource";
+import { actionAckSchema, createMutation, createResource } from "@/lib/api";
 import {
   founderProfileData,
   freeToolsShowcaseData,
@@ -120,6 +120,49 @@ export const contactRepository = {
   },
 };
 
+const persistLocalePreference = createMutation<
+  { locale: Locale },
+  { ok: boolean; timestamp?: string }
+>({
+  method: "PATCH",
+  endpoint: API_ENDPOINTS.marketing.saveLocale,
+  schema: actionAckSchema,
+  local: () => ({ ok: true, timestamp: new Date().toISOString() }),
+});
+
+const persistSavingsEstimate = createMutation<
+  {
+    regionId: string;
+    brokerCostBdt: number;
+    legalCostBdt: number;
+    savedBdt: number;
+    locale: Locale;
+  },
+  { ok: boolean; message?: string; timestamp?: string }
+>({
+  method: "POST",
+  endpoint: API_ENDPOINTS.marketing.saveSavingsEstimate,
+  schema: actionAckSchema,
+  local: ({ locale }) => ({
+    ok: true,
+    message:
+      locale === "bn"
+        ? "আপনার খরচ ও সাশ্রয়ের হিসাব সেভ হয়েছে।"
+        : "Your cost savings estimate has been saved.",
+    timestamp: new Date().toISOString(),
+  }),
+});
+
+const persistSupportEvent = createMutation<
+  { channel: "whatsapp" | "phone" | "contact"; topicId?: string },
+  { ok: boolean; timestamp?: string }
+>({
+  method: "POST",
+  endpoint: API_ENDPOINTS.marketing.trackSupportEvent,
+  schema: actionAckSchema,
+  local: () => ({ ok: true, timestamp: new Date().toISOString() }),
+});
+
 export const marketingContentRepository = {
   getFounderProfile: (locale: Locale, signal?: AbortSignal) =>
     fetchFounderProfile({ locale }, signal),
@@ -147,4 +190,8 @@ export const marketingContentRepository = {
 
   getToolsUiCopy: (locale: Locale, signal?: AbortSignal) =>
     fetchToolsUiCopy({ locale }, signal),
+
+  saveLocale: persistLocalePreference,
+  saveSavingsEstimate: persistSavingsEstimate,
+  trackSupportEvent: persistSupportEvent,
 };
