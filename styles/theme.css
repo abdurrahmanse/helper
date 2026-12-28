@@ -39,8 +39,8 @@
   --color-chart-3: var(--chart-3);
   --color-chart-4: var(--chart-4);
   --color-chart-5: var(--chart-5);
-  --font-sans: var(--font-dm-sans), var(--font-bengali), system-ui, -apple-system, sans-serif;
-  --font-display: var(--font-plus-jakarta), var(--font-bengali-display), var(--font-bengali), system-ui, sans-serif;
+  --font-sans: var(--font-rajdhani), var(--font-bengali), system-ui, -apple-system, sans-serif;
+  --font-display: var(--font-rajdhani), var(--font-bengali), system-ui, -apple-system, sans-serif;
   --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);

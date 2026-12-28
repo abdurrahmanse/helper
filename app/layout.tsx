@@ -1,10 +1,8 @@
 import type { Metadata, Viewport } from "next";
 import {
-  DM_Sans,
-  Plus_Jakarta_Sans,
+  Rajdhani,
   JetBrains_Mono,
-  Noto_Sans_Bengali,
-  Anek_Bangla,
+  Hind_Siliguri,
 } from "next/font/google";
 import { siteConfig } from "@/config/site";
 import { AppProviders } from "@/providers/app-providers";
@@ -18,17 +16,10 @@ import { JsonLd } from "@/components/shared/json-ld";
 import { AnalyticsSlot } from "@/components/shared/analytics-slot";
 import "./globals.css";
 
-const dmSans = DM_Sans({
-  variable: "--font-dm-sans",
+const rajdhani = Rajdhani({
+  variable: "--font-rajdhani",
   subsets: ["latin"],
   weight: ["400", "500", "600", "700"],
-  display: "swap",
-});
-
-const plusJakarta = Plus_Jakarta_Sans({
-  variable: "--font-plus-jakarta",
-  subsets: ["latin"],
-  weight: ["500", "600", "700", "800"],
   display: "swap",
 });
 
@@ -39,17 +30,10 @@ const jetbrainsMono = JetBrains_Mono({
   display: "swap",
 });
 
-const notoBengali = Noto_Sans_Bengali({
+const hindSiliguri = Hind_Siliguri({
   variable: "--font-bengali",
   subsets: ["bengali", "latin"],
   weight: ["400", "500", "600", "700"],
-  display: "swap",
-});
-
-const anekBangla = Anek_Bangla({
-  variable: "--font-bengali-display",
-  subsets: ["bengali", "latin"],
-  weight: ["500", "600", "700", "800"],
   display: "swap",
 });
 
@@ -120,7 +104,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html
       lang="bn"
       suppressHydrationWarning
-      className={`${dmSans.variable} ${plusJakarta.variable} ${jetbrainsMono.variable} ${notoBengali.variable} ${anekBangla.variable} antialiased`}
+      className={`${rajdhani.variable} ${hindSiliguri.variable} ${jetbrainsMono.variable} antialiased`}
     >
       <body className="relative min-h-screen flex flex-col bg-background text-foreground">
         <JsonLd />
