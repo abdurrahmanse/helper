@@ -1,5 +1,6 @@
 "use client";
 
+import * as React from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowCircleBadge } from "@/components/atoms";
@@ -10,7 +11,7 @@ import { cn } from "@/lib/utils";
  * Reusable full-bleed editorial media poster card shared across
  * Services, Professions, Destinations, and Founder showcase grids.
  */
-export function MediaPosterCard({
+export const MediaPosterCard = React.memo(function MediaPosterCard({
   href,
   imageSrc,
   imageAlt,
@@ -39,6 +40,8 @@ export function MediaPosterCard({
         src={imageSrc}
         alt={imageAlt}
         fill
+        quality={75}
+        decoding="async"
         sizes={imageSizes}
         className="object-cover transition-transform duration-700 group-hover:scale-105"
       />
@@ -68,4 +71,4 @@ export function MediaPosterCard({
       </div>
     </Link>
   );
-}
+});

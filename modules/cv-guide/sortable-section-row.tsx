@@ -1,12 +1,13 @@
 "use client";
 
+import * as React from "react";
 import { useSortable } from "@dnd-kit/sortable";
 import { CSS } from "@dnd-kit/utilities";
 import { GripVertical } from "lucide-react";
 import type { CvSectionBlock } from "@/modules/cv-guide/types";
 import { Badge } from "@/components/ui/badge";
 
-export function SortableSectionRow({
+export const SortableSectionRow = React.memo(function SortableSectionRow({
   section,
   index,
 }: {
@@ -63,4 +64,4 @@ export function SortableSectionRow({
       </div>
     </div>
   );
-}
+});

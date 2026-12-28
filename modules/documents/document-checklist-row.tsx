@@ -1,5 +1,6 @@
 "use client";
 
+import * as React from "react";
 import { HelpCircle } from "lucide-react";
 import type { DocumentChecklistRowProps } from "@/modules/documents/types";
 import { Checkbox } from "@/components/ui/checkbox";
@@ -12,7 +13,7 @@ import {
 } from "@/components/ui/popover";
 import { cn } from "@/lib/utils";
 
-export function DocumentChecklistRow({
+export const DocumentChecklistRow = React.memo(function DocumentChecklistRow({
   item,
   checked,
   isBn,
@@ -65,4 +66,4 @@ export function DocumentChecklistRow({
       </Popover>
     </div>
   );
-}
+});

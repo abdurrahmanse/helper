@@ -63,7 +63,7 @@ export function ServiceCard({
       overlayClassName="bg-black/48"
       className={className}
       topLeft={
-        <span className="inline-flex items-center gap-1.5 rounded-full bg-background/90 px-3 py-1 text-[11px] font-semibold text-foreground backdrop-blur-md">
+        <span className="inline-flex items-center gap-1.5 rounded-full bg-background/95 px-3 py-1 text-[11px] font-semibold text-foreground">
           <Icon className={`h-3.5 w-3.5 ${meta.accentClass}`} />
           {isBn ? meta.labelBn : meta.label}
         </span>
@@ -76,7 +76,7 @@ export function ServiceCard({
             </span>
           )}
           {stepNumber && (
-            <span className="rounded-full bg-black/55 px-2.5 py-1 font-mono text-[11px] font-bold text-white/90 backdrop-blur-md">
+            <span className="rounded-full bg-black/70 px-2.5 py-1 font-mono text-[11px] font-bold text-white/95">
               {stepNumber}
             </span>
           )}
@@ -92,11 +92,11 @@ export function ServiceCard({
       }
       bottomMeta={
         <div className="flex flex-wrap items-center gap-2">
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-2.5 py-1 text-[11px] font-medium text-white/90 backdrop-blur-md">
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-black/55 px-2.5 py-1 text-[11px] font-medium text-white/95">
             <Clock className="h-3 w-3 text-amber-300" />
             {service.turnaround}
           </span>
-          <span className="inline-flex items-center gap-1 rounded-full bg-white/15 px-2.5 py-1 text-[11px] font-medium text-white/85 backdrop-blur-md">
+          <span className="inline-flex items-center gap-1 rounded-full bg-black/55 px-2.5 py-1 text-[11px] font-medium text-white/90">
             {pick(servicesPageData.cardCta)}
           </span>
         </div>

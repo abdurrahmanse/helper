@@ -67,7 +67,7 @@ export function ProfessionCard({ item, featured = false }: ProfessionCardProps) 
       }
       topRight={
         <div className="flex items-center gap-2">
-          <span className="inline-flex items-center gap-1 rounded-full bg-black/55 px-2.5 py-1 text-[10px] font-semibold text-white backdrop-blur-md">
+          <span className="inline-flex items-center gap-1 rounded-full bg-black/70 px-2.5 py-1 text-[10px] font-semibold text-white">
             <CalendarClock className="h-3 w-3 text-amber-300" />~
             {item.typicalTimelineMonths} {isBn ? "মাস" : "mos"}
           </span>
@@ -84,12 +84,12 @@ export function ProfessionCard({ item, featured = false }: ProfessionCardProps) 
       bottomMeta={
         <div className="flex flex-wrap items-center gap-1.5">
           {primaryLicense && (
-            <span className="inline-flex items-center gap-1 rounded-full bg-white/15 px-2.5 py-1 text-[11px] font-medium text-white backdrop-blur-md">
+            <span className="inline-flex items-center gap-1 rounded-full bg-black/55 px-2.5 py-1 text-[11px] font-medium text-white">
               <Award className={`h-3 w-3 ${visual.accent}`} />
               {primaryLicense}
             </span>
           )}
-          <span className="inline-flex items-center gap-1 rounded-full bg-white/15 px-2.5 py-1 text-[11px] font-medium text-white/90 backdrop-blur-md">
+          <span className="inline-flex items-center gap-1 rounded-full bg-black/55 px-2.5 py-1 text-[11px] font-medium text-white/95">
             <Globe2 className="h-3 w-3 text-emerald-300" />
             {pick(demandLabel)}
           </span>

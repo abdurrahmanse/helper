@@ -5,12 +5,15 @@ import {
   useQuery,
   type DefinedUseQueryResult,
 } from "@tanstack/react-query";
+import { hasRemoteApi } from "@/lib/api-client";
 import { STALE_TIME } from "@/lib/api/query-config";
 import type { ContentQueryOptions } from "@/hooks/types";
 
 /**
- * Content query with instant static fallback: renders seed data immediately,
- * then hydrates from the REST API when `NEXT_PUBLIC_API_URL` is configured.
+ * Content query with instant static fallback:
+ * - In local mode (`!hasRemoteApi`), treats seed data as fresh (`staleTime: Infinity`)
+ *   to avoid redundant hydration re-fetches and double renders.
+ * - When `NEXT_PUBLIC_API_URL` is set, revalidates from the REST API on mount.
  */
 export function useContentQuery<T>({
   queryKey,
@@ -25,7 +28,9 @@ export function useContentQuery<T>({
     queryFn: ({ signal }) => queryFn(signal),
     initialData: fallback,
     initialDataUpdatedAt: 0,
-    staleTime,
+    staleTime: hasRemoteApi ? staleTime : Infinity,
+    refetchOnMount: hasRemoteApi,
+    refetchOnReconnect: hasRemoteApi,
     enabled,
     placeholderData: keepPrevious ? keepPreviousData : undefined,
   }) as DefinedUseQueryResult<T, Error>;

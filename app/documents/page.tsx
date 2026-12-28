@@ -1,14 +1,23 @@
 import type { Metadata } from "next";
+import dynamic from "next/dynamic";
 import {
   DynamicPageBanner,
   PageCtaBanner,
   RelatedPagesStrip,
 } from "@/components/shared";
 import { Container } from "@/components/shared/container";
-import {
-  DocumentChecklistTracker,
-  ScamRedFlagChecker,
-} from "@/modules/documents";
+import { CardGridSkeleton } from "@/components/skeletons";
+import { DocumentChecklistTracker } from "@/modules/documents";
+
+const ScamRedFlagChecker = dynamic(
+  () =>
+    import("@/modules/documents/scam-red-flag-checker").then(
+      (mod) => mod.ScamRedFlagChecker
+    ),
+  {
+    loading: () => <CardGridSkeleton count={4} columns={2} withMedia={false} />,
+  }
+);
 
 export const metadata: Metadata = {
   title: "Legal Document & BMET Tracker",

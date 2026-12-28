@@ -26,25 +26,64 @@ import { useSyncLocaleMutation } from "@/modules/marketing/hooks";
 
 export type { Locale };
 
-const DictionaryContext = React.createContext<Dictionary | null>(null);
+type I18nContextValue = {
+  locale: Locale;
+  isBn: boolean;
+  meta: (typeof LOCALE_META)[Locale];
+  dir: (typeof LOCALE_META)[Locale]["dir"];
+  supportedLocales: typeof SUPPORTED_LOCALES;
+  setLocale: (next: Locale) => void;
+  toggleLocale: () => void;
+  t: (key: DictionaryKey, params?: TranslateParams) => string;
+  localize: <T extends Record<string, unknown>>(
+    item: T,
+    field: keyof T & string
+  ) => string;
+  pick: <T>(pair: BilingualPair<T>) => T;
+  formatNumber: (value: number) => string;
+  formatCurrency: (value: number, currency: "BDT" | "USD") => string;
+};
+
+const fallbackValue: I18nContextValue = {
+  locale: DEFAULT_LOCALE,
+  isBn: DEFAULT_LOCALE === "bn",
+  meta: LOCALE_META[DEFAULT_LOCALE],
+  dir: LOCALE_META[DEFAULT_LOCALE].dir,
+  supportedLocales: SUPPORTED_LOCALES,
+  setLocale: () => {},
+  toggleLocale: () => {},
+  t: (key, params) =>
+    translate(DEFAULT_LOCALE, key, params, localDictionaries[DEFAULT_LOCALE]),
+  localize: (item, field) => localizeField(item, field, DEFAULT_LOCALE),
+  pick: (pair) => pickLocale(pair, DEFAULT_LOCALE),
+  formatNumber: (value) => formatLocaleNumber(value, DEFAULT_LOCALE),
+  formatCurrency: (value, currency) =>
+    formatLocaleCurrency(value, currency, DEFAULT_LOCALE),
+};
+
+const I18nContext = React.createContext<I18nContextValue>(fallbackValue);
 
 export function LocaleProvider({ children }: { children: React.ReactNode }) {
-  const locale = useAppPreferencesStore((s) => s.locale);
+  const mounted = useMounted();
+  const storedLocale = useAppPreferencesStore((s) => s.locale);
+  const setStoredLocale = useAppPreferencesStore((s) => s.setLocale);
+  const toggleStoredLocale = useAppPreferencesStore((s) => s.toggleLocale);
+  const syncLocale = useSyncLocaleMutation();
   const [remoteDict, setRemoteDict] = React.useState<
     Partial<Record<Locale, Dictionary>>
   >({});
 
   React.useEffect(() => {
-    syncLocalePersistence(locale);
+    syncLocalePersistence(storedLocale);
 
-    if (!hasRemoteApi || remoteDict[locale]) return;
+    if (!hasRemoteApi || remoteDict[storedLocale]) return;
 
     let cancelled = false;
     void i18nRepository
-      .getDictionary(locale)
+      .getDictionary(storedLocale)
       .then((dict) => {
         if (!cancelled) {
-          setRemoteDict((prev) => ({ ...prev, [locale]: dict }));
+          setRemoteDict((prev) => ({ ...prev, [storedLocale]: dict }));
         }
       })
       .catch(() => {
@@ -54,29 +93,7 @@ export function LocaleProvider({ children }: { children: React.ReactNode }) {
     return () => {
       cancelled = true;
     };
-  }, [locale, remoteDict]);
-
-  const activeDictionary = remoteDict[locale] ?? localDictionaries[locale];
-
-  return (
-    <DictionaryContext.Provider value={activeDictionary}>
-      {children}
-    </DictionaryContext.Provider>
-  );
-}
-
-/**
- * Modern, API-ready i18n hook.
- * Provides active locale, dictionary lookup `t(key, params)`, DTO field
- * localizer `localize(item, field)`, bilingual `pick()`, and Intl formatters.
- */
-export function useI18n() {
-  const mounted = useMounted();
-  const storedLocale = useAppPreferencesStore((s) => s.locale);
-  const setStoredLocale = useAppPreferencesStore((s) => s.setLocale);
-  const toggleStoredLocale = useAppPreferencesStore((s) => s.toggleLocale);
-  const syncLocale = useSyncLocaleMutation();
-  const contextDict = React.useContext(DictionaryContext);
+  }, [storedLocale, remoteDict]);
 
   const setLocale = React.useCallback(
     (next: Locale) => {
@@ -92,31 +109,41 @@ export function useI18n() {
     syncLocale.mutate(next);
   }, [storedLocale, toggleStoredLocale, syncLocale]);
 
-  const locale: Locale = mounted ? storedLocale : DEFAULT_LOCALE;
-  const isBn = locale === "bn";
-  const dictionary = mounted
-    ? (contextDict ?? localDictionaries[locale])
+  const activeLocale: Locale = mounted ? storedLocale : DEFAULT_LOCALE;
+  const activeDictionary = mounted
+    ? (remoteDict[activeLocale] ?? localDictionaries[activeLocale])
     : localDictionaries[DEFAULT_LOCALE];
 
-  return {
-    locale,
-    isBn,
-    meta: LOCALE_META[locale],
-    dir: LOCALE_META[locale].dir,
-    supportedLocales: SUPPORTED_LOCALES,
-    setLocale,
-    toggleLocale,
-    t: (key: DictionaryKey, params?: TranslateParams) =>
-      translate(locale, key, params, dictionary),
-    localize: <T extends Record<string, unknown>>(
-      item: T,
-      field: keyof T & string
-    ) => localizeField(item, field, locale),
-    pick: <T,>(pair: BilingualPair<T>): T => pickLocale(pair, locale),
-    formatNumber: (value: number) => formatLocaleNumber(value, locale),
-    formatCurrency: (value: number, currency: "BDT" | "USD") =>
-      formatLocaleCurrency(value, currency, locale),
-  };
+  const value = React.useMemo<I18nContextValue>(
+    () => ({
+      locale: activeLocale,
+      isBn: activeLocale === "bn",
+      meta: LOCALE_META[activeLocale],
+      dir: LOCALE_META[activeLocale].dir,
+      supportedLocales: SUPPORTED_LOCALES,
+      setLocale,
+      toggleLocale,
+      t: (key, params) => translate(activeLocale, key, params, activeDictionary),
+      localize: (item, field) => localizeField(item, field, activeLocale),
+      pick: (pair) => pickLocale(pair, activeLocale),
+      formatNumber: (v) => formatLocaleNumber(v, activeLocale),
+      formatCurrency: (v, currency) =>
+        formatLocaleCurrency(v, currency, activeLocale),
+    }),
+    [activeLocale, activeDictionary, setLocale, toggleLocale]
+  );
+
+  return (
+    <I18nContext.Provider value={value}>{children}</I18nContext.Provider>
+  );
+}
+
+/**
+ * Modern, API-ready i18n hook.
+ * Reads a single memoized context value — zero per-component subscriptions or mutations.
+ */
+export function useI18n(): I18nContextValue {
+  return React.useContext(I18nContext);
 }
 
 /** Backwards-compatible alias for `useI18n()`. */

@@ -105,7 +105,7 @@ export function FeaturedVideoStage({
           <div className="absolute inset-x-4 bottom-4 flex flex-col gap-3 sm:inset-x-6 sm:bottom-6 sm:flex-row sm:items-end sm:justify-between">
             <div className="max-w-2xl space-y-1.5">
               <div className="flex flex-wrap items-center gap-2 text-[11px] font-medium text-white/80">
-                <span className="rounded-full bg-white/15 px-2.5 py-0.5 backdrop-blur-md">
+                <span className="rounded-full bg-black/60 px-2.5 py-0.5">
                   {video.category}
                 </span>
                 <span className="inline-flex items-center gap-1">
