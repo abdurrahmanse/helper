@@ -16,7 +16,6 @@ import { useLocale } from "@/providers/locale-provider";
 import { Container } from "@/components/shared/container";
 import { BdFlagBackdrop } from "@/components/shared/bd-flag-backdrop";
 import { Button } from "@/components/ui/button";
-import { FadeIn } from "@/components/motion/fade-in";
 import { HeroMentorBar } from "@/modules/marketing/home/hero-mentor-bar";
 import { HeroMetricsStrip } from "@/modules/marketing/home/hero-metrics-strip";
 import { HeroMediaCollage } from "@/modules/marketing/home/hero-media-collage";
@@ -34,7 +33,7 @@ export function HeroSection() {
 
       <Container className="relative py-8 xs:py-10 sm:py-16 lg:py-20">
         <div className="grid items-center gap-8 sm:gap-10 lg:grid-cols-12">
-          <FadeIn className="lg:col-span-6 space-y-5">
+          <div className="lg:col-span-6 space-y-5">
             <HeroMentorBar label={t.mentorBadge} />
 
             <div className="space-y-3">
@@ -95,9 +94,9 @@ export function HeroSection() {
             </div>
 
             <HeroMetricsStrip metrics={t.metrics} />
-          </FadeIn>
+          </div>
 
-          <FadeIn delay={0.08} className="lg:col-span-6">
+          <div className="lg:col-span-6">
             <HeroMediaCollage
               featuredBadge={t.featuredBadge}
               featuredEyebrow={t.featuredEyebrow}
@@ -107,7 +106,7 @@ export function HeroSection() {
               miniCard2Title={t.miniCard2Title}
               miniCard2Sub={t.miniCard2Sub}
             />
-          </FadeIn>
+          </div>
         </div>
       </Container>
     </section>
