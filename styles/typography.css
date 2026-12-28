@@ -35,3 +35,27 @@
 .bg-radial-glow {
   background-color: color-mix(in srgb, var(--muted) 55%, var(--background));
 }
+
+/* English (Rajdhani): 600 body/paragraph text, 700 titles, buttons & links (Bangla untouched) */
+:lang(en) body,
+:lang(en) p,
+:lang(en) li,
+:lang(en) label,
+:lang(en) input,
+:lang(en) textarea {
+  font-weight: 600;
+}
+
+:lang(en) h1,
+:lang(en) h2,
+:lang(en) h3,
+:lang(en) h4,
+:lang(en) h5,
+:lang(en) h6,
+:lang(en) .type-hero,
+:lang(en) .type-section,
+:lang(en) .type-card,
+:lang(en) a,
+:lang(en) button {
+  font-weight: 700;
+}
