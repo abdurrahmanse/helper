@@ -1,10 +1,16 @@
 "use client";
 
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { toast } from "sonner";
 import { resolveErrorMessage } from "@/lib/api/error-message";
 import { useAppPreferencesStore } from "@/stores/app-preferences-store";
 import type { ApiMutationOptions, OptimisticContext } from "@/hooks/types";
+
+function showToast(type: "success" | "error", message: string) {
+  void import("sonner").then(({ toast }) => {
+    if (type === "success") toast.success(message);
+    else toast.error(message);
+  });
+}
 
 /**
  * Production-grade mutation wrapper: localized error toasts, success toasts,
@@ -37,11 +43,11 @@ export function useApiMutation<TData, TVars = void>(
       };
 
       if (!outcome.ok) {
-        if (outcome.message) toast.error(outcome.message);
+        if (outcome.message) showToast("error", outcome.message);
         return;
       }
 
-      if (outcome.message) toast.success(outcome.message);
+      if (outcome.message) showToast("success", outcome.message);
       if (options.invalidate?.length) {
         await Promise.all(
           options.invalidate.map((queryKey) =>
@@ -57,7 +63,7 @@ export function useApiMutation<TData, TVars = void>(
         queryClient.setQueryData(context.queryKey, context.previous);
       }
       if (!options.silent) {
-        toast.error(resolveErrorMessage(error, locale));
+        showToast("error", resolveErrorMessage(error, locale));
       }
       options.onError?.(error);
     },

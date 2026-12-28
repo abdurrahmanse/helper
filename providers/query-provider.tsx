@@ -8,12 +8,9 @@ import {
   QueryClient,
   QueryClientProvider,
 } from "@tanstack/react-query";
-import {
-  GC_TIME,
-  isApiError,
-  shouldRetryQuery,
-  STALE_TIME,
-} from "@/lib/api";
+import { GC_TIME, STALE_TIME } from "@/lib/api/query-config";
+import { isApiError } from "@/lib/api/errors";
+import { shouldRetryQuery } from "@/lib/api/retry-policy";
 
 const ReactQueryDevtools =
   process.env.NODE_ENV === "development"
