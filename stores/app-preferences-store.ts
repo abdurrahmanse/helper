@@ -7,11 +7,18 @@ import type { AppPreferencesState, Locale } from "@/stores/types";
 
 export type { Locale };
 
+function toggleId(list: string[], id: string): string[] {
+  return list.includes(id) ? list.filter((item) => item !== id) : [...list, id];
+}
+
 export const useAppPreferencesStore = create<AppPreferencesState>()(
   persist(
     (set) => ({
       locale: "bn",
       savedServiceIds: [],
+      savedProfessionIds: [],
+      savedDestinationIds: [],
+      savedVideoIds: [],
       setLocale: (locale) => {
         syncLocalePersistence(locale);
         set({ locale });
@@ -24,9 +31,19 @@ export const useAppPreferencesStore = create<AppPreferencesState>()(
         }),
       toggleSavedService: (id) =>
         set((state) => ({
-          savedServiceIds: state.savedServiceIds.includes(id)
-            ? state.savedServiceIds.filter((item) => item !== id)
-            : [...state.savedServiceIds, id],
+          savedServiceIds: toggleId(state.savedServiceIds, id),
+        })),
+      toggleSavedProfession: (id) =>
+        set((state) => ({
+          savedProfessionIds: toggleId(state.savedProfessionIds, id),
+        })),
+      toggleSavedDestination: (id) =>
+        set((state) => ({
+          savedDestinationIds: toggleId(state.savedDestinationIds, id),
+        })),
+      toggleSavedVideo: (id) =>
+        set((state) => ({
+          savedVideoIds: toggleId(state.savedVideoIds, id),
         })),
     }),
     {
@@ -34,6 +51,9 @@ export const useAppPreferencesStore = create<AppPreferencesState>()(
       partialize: (state) => ({
         locale: state.locale,
         savedServiceIds: state.savedServiceIds,
+        savedProfessionIds: state.savedProfessionIds,
+        savedDestinationIds: state.savedDestinationIds,
+        savedVideoIds: state.savedVideoIds,
       }),
     }
   )

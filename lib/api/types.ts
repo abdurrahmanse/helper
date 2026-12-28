@@ -37,3 +37,12 @@ export interface ResourceConfig<T> {
   schema: ZodType<T>;
   local: (params?: ResourceParams) => unknown;
 }
+
+export type MutationHttpMethod = "POST" | "PUT" | "PATCH" | "DELETE";
+
+export interface MutationConfig<TInput, TOutput> {
+  method: MutationHttpMethod;
+  endpoint: string | ((input: TInput) => string);
+  schema: ZodType<TOutput>;
+  local: (input: TInput) => TOutput | Promise<TOutput>;
+}
