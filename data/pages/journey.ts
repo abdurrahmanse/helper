@@ -37,7 +37,7 @@ export const siteJourneyPages: Record<
     title: "About Abdur Rahman",
     titleBn: "আবদুর রহমান সম্পর্কে",
     subtitle: "Mission & Bangladesh focus",
-    subtitleBn: "আমি কে ও কেন কাজ করি",
+    subtitleBn: "আমি কে আর কেন আপনাদের জন্য কাজ করি",
     tone: "teal",
   },
   services: {
@@ -45,7 +45,7 @@ export const siteJourneyPages: Record<
     title: "Services & Cost Guide",
     titleBn: "সেবা ও খরচের হিসাব",
     subtitle: "6 legal tracks + savings",
-    subtitleBn: "কীভাবে সাহায্য করি ও টাকা বাঁচাবেন",
+    subtitleBn: "দালাল ছাড়াই কীভাবে সাহায্য করি ও টাকা বাঁচাবেন",
     tone: "primary",
   },
   professions: {
@@ -77,7 +77,7 @@ export const siteJourneyPages: Record<
     title: "Document & Scam Check",
     titleBn: "কাগজপত্র ও প্রতারণা যাচাই",
     subtitle: "e-Passport, BMET & red flags",
-    subtitleBn: "পাসপোর্ট, BMET ও ভুয়া অফার চেনা",
+    subtitleBn: "পাসপোর্ট, BMET আর ভুয়া অফার চেনার উপায়",
     tone: "gold",
   },
   cvGuide: {

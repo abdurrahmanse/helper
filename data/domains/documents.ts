@@ -77,27 +77,27 @@ export const scamRedFlagData = [
   {
     id: "upfront-fee",
     label: "Asked to pay upfront money for an interview or offer letter",
-    labelBn: "ইন্টারভিউ বা অফার লেটারের জন্য অগ্রিম টাকা চাওয়া হয়েছে",
+    labelBn: "ইন্টারভিউ বা অফার লেটার দেওয়ার আগেই আপনার কাছে টাকা চাচ্ছে",
   },
   {
     id: "free-email",
     label: "Offer came from a personal Gmail/Yahoo or unknown WhatsApp",
-    labelBn: "অফিশিয়াল ডোমেইন ছাড়া ব্যক্তিগত Gmail বা হোয়াটসঅ্যাপ থেকে অফার এসেছে",
+    labelBn: "কোম্পানির আসল ইমেইল না হয়ে সাধারণ Gmail বা অচেনা হোয়াটসঅ্যাপ থেকে অফার এসেছে",
   },
   {
     id: "hold-passport",
     label: "Broker or agency demands to keep your original passport",
-    labelBn: "দালাল বা এজেন্সি আপনার মূল পাসপোর্ট জমা রাখতে বলছে",
+    labelBn: "দালাল বা কোনো এজেন্সি আপনার আসল পাসপোর্ট নিজের কাছে জমা রাখতে বলছে",
   },
   {
     id: "no-official-post",
     label: "Job is not listed on the employer's official website or portal",
-    labelBn: "কোম্পানির অফিশিয়াল ওয়েবসাইট বা পোর্টালে এই চাকরির কোনো অস্তিত্ব নেই",
+    labelBn: "কোম্পানির আসল ওয়েবসাইট বা জব পোর্টালে এই চাকরির কোনো খোঁজই নেই",
   },
   {
     id: "guaranteed-visa",
     label: "Promises '100% guaranteed visa' without interview or skills",
-    labelBn: "ইন্টারভিউ বা যোগ্যতা ছাড়াই '১০০% গ্যারান্টেড ভিসা' দেওয়ার প্রতিশ্রুতি",
+    labelBn: "কোনো ইন্টারভিউ বা দক্ষতা ছাড়াই বলছে '১০০% ভিসা গ্যারান্টি'",
   },
 ] as const;
 
