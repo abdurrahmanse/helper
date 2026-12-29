@@ -6,6 +6,7 @@ export { ArrowCircleBadge } from "@/components/atoms/arrow-circle-badge";
 export { PlatformBadge } from "@/components/atoms/platform-badge";
 export { ChannelLinkButton } from "@/components/atoms/channel-link-button";
 export { BookmarkButton } from "@/components/atoms/bookmark-button";
+export { AnimatedMetricValue } from "@/components/atoms/animated-metric-value";
 export type {
   AtomTone,
   StatusPillProps,
@@ -16,4 +17,5 @@ export type {
   PlatformBadgeProps,
   ChannelLinkButtonProps,
   BookmarkButtonProps,
+  AnimatedMetricValueProps,
 } from "@/components/atoms/types";
