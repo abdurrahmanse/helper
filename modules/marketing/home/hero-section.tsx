@@ -19,6 +19,7 @@ import { Button } from "@/components/ui/button";
 import { HeroMentorBar } from "@/modules/marketing/home/hero-mentor-bar";
 import { HeroMetricsStrip } from "@/modules/marketing/home/hero-metrics-strip";
 import { HeroMediaCollage } from "@/modules/marketing/home/hero-media-collage";
+import { HeroLiveStatus } from "@/modules/marketing/home/hero-live-status";
 
 export function HeroSection() {
   const { locale } = useLocale();
@@ -96,7 +97,8 @@ export function HeroSection() {
             <HeroMetricsStrip metrics={t.metrics} />
           </div>
 
-          <div className="lg:col-span-6">
+          <div className="space-y-3.5 lg:col-span-6">
+            <HeroLiveStatus />
             <HeroMediaCollage
               featuredBadge={t.featuredBadge}
               featuredEyebrow={t.featuredEyebrow}
