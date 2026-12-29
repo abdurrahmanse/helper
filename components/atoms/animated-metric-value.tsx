@@ -27,30 +27,33 @@ function parseMetric(raw: string) {
   return { prefix, target, decimals, suffix, isBangla };
 }
 
+/**
+ * Zero-re-render, 60/120fps animated counter supporting both English (0-9)
+ * and Bangla (০-৯) digits. Counts UP for positive values and DOWN from 15 → 0
+ * for zero-fee badges ($0 / ০৳).
+ */
 export function AnimatedMetricValue({
   value,
   durationMs = 1150,
   className,
 }: AnimatedMetricValueProps) {
-  const [display, setDisplay] = React.useState(value);
+  const spanRef = React.useRef<HTMLSpanElement>(null);
 
   React.useEffect(() => {
-    const parsed = parseMetric(value);
-    if (!parsed) {
-      setDisplay(value);
-      return;
-    }
+    const el = spanRef.current;
+    if (!el) return;
 
+    const parsed = parseMetric(value);
     const reduced =
       typeof window !== "undefined" &&
       window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (reduced) {
-      setDisplay(value);
+
+    if (!parsed || reduced) {
+      el.textContent = value;
       return;
     }
 
     const { prefix, target, decimals, suffix, isBangla } = parsed;
-    // If the target is 0 (e.g. $0 / ০৳ broker fee), count DOWN from 15 → 0!
     const from = target === 0 ? 15 : 0;
     const startTime = performance.now();
     let rafId = 0;
@@ -58,19 +61,18 @@ export function AnimatedMetricValue({
     const tick = (now: number) => {
       const elapsed = now - startTime;
       const progress = Math.min(1, elapsed / durationMs);
-      // Smooth easeOutExpo curve
       const eased = progress === 1 ? 1 : 1 - 2 ** (-10 * progress);
       const current = from + (target - from) * eased;
       const formatted =
         decimals > 0 ? current.toFixed(decimals) : String(Math.round(current));
       const localized = isBangla ? toBanglaDigits(formatted) : formatted;
 
-      setDisplay(`${prefix}${localized}${suffix}`);
+      el.textContent = `${prefix}${localized}${suffix}`;
 
       if (progress < 1) {
         rafId = window.requestAnimationFrame(tick);
       } else {
-        setDisplay(value);
+        el.textContent = value;
       }
     };
 
@@ -79,8 +81,8 @@ export function AnimatedMetricValue({
   }, [value, durationMs]);
 
   return (
-    <span className={cn("tabular-nums", className)} aria-label={value}>
-      {display}
+    <span ref={spanRef} className={cn("tabular-nums", className)} aria-label={value}>
+      {value}
     </span>
   );
 }
