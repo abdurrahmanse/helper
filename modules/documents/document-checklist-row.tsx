@@ -41,7 +41,7 @@ export const DocumentChecklistRow = React.memo(function DocumentChecklistRow({
           >
             {item.title}
           </p>
-          <Badge variant="secondary" className="text-[11px] font-normal">
+          <Badge variant="secondary" className="text-xs font-medium">
             {item.requiredFor}
           </Badge>
         </div>

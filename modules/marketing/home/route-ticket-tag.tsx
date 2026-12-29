@@ -17,7 +17,7 @@ export function RouteTicketTag({
       href={href}
       className="group inline-flex shrink-0 items-center gap-4 px-5 transition-opacity hover:opacity-90"
     >
-      <span className="inline-flex items-center gap-1.5 rounded-md bg-white/15 px-2 py-0.5 font-mono text-[11px] font-bold tracking-wider text-amber-200">
+      <span className="inline-flex items-center gap-1.5 rounded-md bg-white/15 px-2.5 py-1 font-mono text-xs font-bold tracking-wider text-amber-200">
         <PlaneTakeoff className="h-3 w-3 text-emerald-300" />
         BD → {code}
       </span>
@@ -26,7 +26,7 @@ export function RouteTicketTag({
         {label}
       </span>
 
-      <span className="rounded-full bg-[#C81E32] px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-white">
+      <span className="rounded-full bg-[#C81E32] px-3 py-0.5 text-xs font-bold uppercase tracking-wider text-white">
         {tag}
       </span>
 

@@ -53,16 +53,16 @@ export function HeroSection() {
 
             {/* Expressive 3-icon manpower mission chips */}
             <div className="flex flex-wrap items-center gap-2">
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-card px-3 py-1 text-xs font-semibold text-foreground">
-                <ShieldCheck className="h-3.5 w-3.5 text-brand-teal" />
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-card px-3.5 py-1.5 text-[13px] font-semibold text-foreground sm:text-sm">
+                <ShieldCheck className="h-4 w-4 text-brand-teal" />
                 {isBn ? "১০০% লিগ্যাল ও কম খরচ" : "100% Legal & Low-Cost"}
               </span>
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-card px-3 py-1 text-xs font-semibold text-foreground">
-                <Globe2 className="h-3.5 w-3.5 text-accent" />
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-card px-3.5 py-1.5 text-[13px] font-semibold text-foreground sm:text-sm">
+                <Globe2 className="h-4 w-4 text-accent" />
                 {isBn ? "সরাসরি জব ও আবেদন" : "Direct Global Jobs"}
               </span>
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-card px-3 py-1 text-xs font-semibold text-foreground">
-                <TrendingUp className="h-3.5 w-3.5 text-brand-gold" />
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-card px-3.5 py-1.5 text-[13px] font-semibold text-foreground sm:text-sm">
+                <TrendingUp className="h-4 w-4 text-brand-gold" />
                 {isBn ? "দক্ষ ম্যানপাওয়ার ও অর্থনীতি" : "Manpower & Economy"}
               </span>
             </div>

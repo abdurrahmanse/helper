@@ -59,7 +59,7 @@ export function ProfessionCard({ item, featured = false }: ProfessionCardProps) 
       overlayClassName="bg-black/52"
       topLeft={
         <span
-          className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[11px] font-bold ${visual.badgeBg}`}
+          className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-bold sm:text-[13px] ${visual.badgeBg}`}
         >
           <SectorIcon className="h-3.5 w-3.5" />
           {item.sector.toUpperCase()}
@@ -67,7 +67,7 @@ export function ProfessionCard({ item, featured = false }: ProfessionCardProps) 
       }
       topRight={
         <div className="flex items-center gap-2">
-          <span className="inline-flex items-center gap-1 rounded-full bg-black/70 px-2.5 py-1 text-[10px] font-semibold text-white">
+          <span className="inline-flex items-center gap-1 rounded-full bg-black/70 px-3 py-1 text-xs font-semibold text-white">
             <CalendarClock className="h-3 w-3 text-amber-300" />~
             {item.typicalTimelineMonths} {isBn ? "মাস" : "mos"}
           </span>
@@ -84,12 +84,12 @@ export function ProfessionCard({ item, featured = false }: ProfessionCardProps) 
       bottomMeta={
         <div className="flex flex-wrap items-center gap-1.5">
           {primaryLicense && (
-            <span className="inline-flex items-center gap-1 rounded-full bg-black/55 px-2.5 py-1 text-[11px] font-medium text-white">
-              <Award className={`h-3 w-3 ${visual.accent}`} />
+            <span className="inline-flex items-center gap-1 rounded-full bg-black/55 px-3 py-1 text-xs font-medium text-white sm:text-[13px]">
+              <Award className={`h-3.5 w-3.5 ${visual.accent}`} />
               {primaryLicense}
             </span>
           )}
-          <span className="inline-flex items-center gap-1 rounded-full bg-black/55 px-2.5 py-1 text-[11px] font-medium text-white/95">
+          <span className="inline-flex items-center gap-1 rounded-full bg-black/55 px-3 py-1 text-xs font-medium text-white/95 sm:text-[13px]">
             <Globe2 className="h-3 w-3 text-emerald-300" />
             {pick(demandLabel)}
           </span>

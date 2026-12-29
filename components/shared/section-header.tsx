@@ -21,9 +21,9 @@ export function SectionHeader({
       {eyebrow && (
         <Badge
           variant="teal"
-          className="inline-flex items-center gap-1.5 uppercase tracking-wider text-[11px]"
+          className="inline-flex items-center gap-1.5 uppercase tracking-wider"
         >
-          <Sparkles className="h-3 w-3 text-accent" />
+          <Sparkles className="h-3.5 w-3.5 text-accent" />
           {eyebrow}
         </Badge>
       )}

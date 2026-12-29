@@ -13,6 +13,6 @@ export const statusPillToneClasses: Record<AtomTone, string> = {
 };
 
 export const statusPillSizeClasses = {
-  xs: "px-2.5 py-1 text-[11px]",
-  sm: "px-3.5 py-1.5 text-xs",
+  xs: "px-3 py-1 text-xs sm:text-[13px]",
+  sm: "px-3.5 py-1.5 text-[13px] sm:text-sm",
 } as const;

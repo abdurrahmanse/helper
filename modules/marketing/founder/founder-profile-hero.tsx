@@ -37,12 +37,12 @@ export function FounderProfileHero() {
             <div className="flex flex-wrap items-center gap-2">
               <Badge
                 variant="accent"
-                className="inline-flex items-center gap-1.5 uppercase tracking-wider text-[11px]"
+                className="inline-flex items-center gap-1.5 uppercase tracking-wider"
               >
-                <Sparkles className="h-3 w-3" />
+                <Sparkles className="h-3.5 w-3.5" />
                 {t.eyebrow}
               </Badge>
-              <Badge variant="teal" className="text-[11px]">
+              <Badge variant="teal">
                 {siteConfig.name}
               </Badge>
             </div>

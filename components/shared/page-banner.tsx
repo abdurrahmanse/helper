@@ -51,14 +51,14 @@ export function PageBanner({
             <div className="flex flex-wrap items-center gap-2">
               <Link
                 href="/"
-                className="inline-flex items-center gap-1 rounded-full bg-background/90 px-2.5 py-1 text-[11px] font-medium text-muted-foreground transition-colors hover:text-primary"
+                className="inline-flex items-center gap-1.5 rounded-full bg-background/95 px-3 py-1.5 text-xs font-semibold text-muted-foreground transition-colors hover:text-primary sm:text-[13px]"
               >
-                <Home className="h-3 w-3" />
+                <Home className="h-3.5 w-3.5" />
                 {t("common.home")}
               </Link>
               <ChevronRight className="h-3.5 w-3.5 text-muted-foreground/60" />
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-brand-teal-soft px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-brand-teal">
-                <Sparkles className="h-3 w-3 text-accent" />
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-brand-teal-soft px-3.5 py-1.5 text-xs font-bold uppercase tracking-wider text-brand-teal sm:text-[13px]">
+                <Sparkles className="h-3.5 w-3.5 text-accent" />
                 {resolvedEyebrow}
               </span>
             </div>

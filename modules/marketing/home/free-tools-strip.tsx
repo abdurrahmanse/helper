@@ -53,7 +53,7 @@ export function FreeToolsStrip() {
                   >
                     <Icon className="h-5 w-5" />
                   </span>
-                  <span className="rounded-full bg-card/95 px-3 py-1 text-[11px] font-bold text-foreground">
+                  <span className="rounded-full bg-card/95 px-3 py-1 text-xs font-bold text-foreground sm:text-[13px]">
                     {tool.badge}
                   </span>
                 </div>

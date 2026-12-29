@@ -54,7 +54,7 @@ export const SortableSectionRow = React.memo(function SortableSectionRow({
             </span>
             {section.title}
           </p>
-          <Badge variant="secondary" className="text-[11px]">
+          <Badge variant="secondary" className="text-xs">
             {section.tag}
           </Badge>
         </div>

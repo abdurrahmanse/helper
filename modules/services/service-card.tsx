@@ -63,7 +63,7 @@ export function ServiceCard({
       overlayClassName="bg-black/48"
       className={className}
       topLeft={
-        <span className="inline-flex items-center gap-1.5 rounded-full bg-background/95 px-3 py-1 text-[11px] font-semibold text-foreground">
+        <span className="inline-flex items-center gap-1.5 rounded-full bg-background/95 px-3 py-1 text-xs font-semibold text-foreground sm:text-[13px]">
           <Icon className={`h-3.5 w-3.5 ${meta.accentClass}`} />
           {isBn ? meta.labelBn : meta.label}
         </span>
@@ -71,12 +71,12 @@ export function ServiceCard({
       topRight={
         <div className="flex items-center gap-2">
           {service.highlight && (
-            <span className="rounded-full bg-accent px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-accent-foreground">
+            <span className="rounded-full bg-accent px-3 py-1 text-xs font-bold uppercase tracking-wider text-accent-foreground">
               {service.highlight}
             </span>
           )}
           {stepNumber && (
-            <span className="rounded-full bg-black/70 px-2.5 py-1 font-mono text-[11px] font-bold text-white/95">
+            <span className="rounded-full bg-black/70 px-2.5 py-1 font-mono text-xs font-bold text-white/95">
               {stepNumber}
             </span>
           )}
@@ -92,11 +92,11 @@ export function ServiceCard({
       }
       bottomMeta={
         <div className="flex flex-wrap items-center gap-2">
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-black/55 px-2.5 py-1 text-[11px] font-medium text-white/95">
-            <Clock className="h-3 w-3 text-amber-300" />
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-black/55 px-3 py-1 text-xs font-medium text-white/95 sm:text-[13px]">
+            <Clock className="h-3.5 w-3.5 text-amber-300" />
             {service.turnaround}
           </span>
-          <span className="inline-flex items-center gap-1 rounded-full bg-black/55 px-2.5 py-1 text-[11px] font-medium text-white/90">
+          <span className="inline-flex items-center gap-1 rounded-full bg-black/55 px-3 py-1 text-xs font-medium text-white/90 sm:text-[13px]">
             {pick(servicesPageData.cardCta)}
           </span>
         </div>
