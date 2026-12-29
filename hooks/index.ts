@@ -1,5 +1,6 @@
 export { useMounted } from "@/hooks/use-mounted";
 export { useScrollPast } from "@/hooks/use-scroll-past";
+export { useLiveClock } from "@/hooks/use-live-clock";
 export { useMediaQuery, useDebounceValue, useCopyToClipboard } from "usehooks-ts";
 export {
   useContentQuery,
