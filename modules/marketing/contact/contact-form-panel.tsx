@@ -4,7 +4,6 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import {
   Briefcase,
-  Loader2,
   Mail,
   MessageCircle,
   MessageSquareText,
@@ -19,10 +18,23 @@ import {
   type ContactInquiryInput,
 } from "@/modules/marketing/schema";
 import type { Locale } from "@/providers/locale-provider";
+import { ActionButton } from "@/components/shared/action-button";
 import { FormField } from "@/components/shared/form-field";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
+
+function buildContactWhatsAppHref(v: Partial<ContactInquiryInput>): string {
+  const body = [
+    "Hello HELPER Desk,",
+    v.name ? `Name: ${v.name}` : "",
+    v.topic ? `Profession / Target: ${v.topic}` : "",
+    v.message ? `Message: ${v.message}` : "I would like global career guidance.",
+  ]
+    .filter(Boolean)
+    .join("\n");
+  return buildWhatsAppUrl(body);
+}
 
 export function ContactFormPanel({ locale }: { locale: Locale }) {
   const isBn = locale === "bn";
@@ -37,22 +49,6 @@ export function ContactFormPanel({ locale }: { locale: Locale }) {
   });
 
   const { mutate, isPending } = useContactMutation(() => reset());
-
-  const handleWhatsAppHandoff = () => {
-    const v = getValues();
-    const body = [
-      "Hello HELPER Desk,",
-      v.name ? `Name: ${v.name}` : "",
-      v.topic ? `Profession / Target: ${v.topic}` : "",
-      v.message
-        ? `Message: ${v.message}`
-        : "I would like global career guidance.",
-    ]
-      .filter(Boolean)
-      .join("\n");
-
-    window.open(buildWhatsAppUrl(body), "_blank", "noopener,noreferrer");
-  };
 
   return (
     <div className="bg-card p-5 text-card-foreground xs:p-6 sm:p-10 lg:col-span-7 lg:p-12">
@@ -113,7 +109,7 @@ export function ContactFormPanel({ locale }: { locale: Locale }) {
             id="contact-message"
             placeholder={
               isBn
-                ? "কীভাবে সহায়তা করতে পারি সংক্ষেপে লিখুন..."
+                ? "কীভাবে সাহায্য করতে পারি সংক্ষেপে লিখুন..."
                 : "Tell us how we can guide your preparation..."
             }
             {...register("message")}
@@ -121,24 +117,27 @@ export function ContactFormPanel({ locale }: { locale: Locale }) {
         </FormField>
 
         <div className="flex flex-col gap-2.5 pt-1 sm:flex-row">
-          <Button
+          <ActionButton
             type="submit"
             size="lg"
-            className="flex-1 rounded-full"
-            disabled={isPending}
+            className="flex-1"
+            loading={isPending}
+            loadingText={isBn ? "পাঠানো হচ্ছে..." : "Sending..."}
           >
-            {isPending ? (
-              <Loader2 className="h-4 w-4 animate-spin" />
-            ) : (
-              <Send className="h-4 w-4" />
-            )}
+            <Send className="h-4 w-4" />
             {isBn ? "বার্তা পাঠান" : "Send Inquiry"}
-          </Button>
+          </ActionButton>
           <Button
             type="button"
             size="lg"
             variant="outline"
-            onClick={handleWhatsAppHandoff}
+            onClick={() =>
+              window.open(
+                buildContactWhatsAppHref(getValues()),
+                "_blank",
+                "noopener,noreferrer"
+              )
+            }
             className="rounded-full border-[#25D366]/50 text-[#15803d] hover:bg-[#25D366]/10 dark:text-[#4ade80]"
           >
             <MessageCircle className="h-4 w-4" />
@@ -146,11 +145,11 @@ export function ContactFormPanel({ locale }: { locale: Locale }) {
           </Button>
         </div>
 
-        <p className="inline-flex items-center gap-1.5 text-[11px] text-muted-foreground">
+        <p className="inline-flex items-center gap-1.5 text-xs text-muted-foreground">
           <ShieldCheck className="h-3.5 w-3.5 shrink-0 text-brand-teal" />
           <span>
             {isBn
-              ? "আপনার তথ্য নিরাপদ — সরাসরি গাইডেন্সের জন্য ব্যবহৃত হবে।"
+              ? "আপনার তথ্য একদম নিরাপদ — শুধু সরাসরি গাইডেন্সের জন্য ব্যবহৃত হবে।"
               : "Your details stay private — used only for direct guidance."}
           </span>
         </p>
