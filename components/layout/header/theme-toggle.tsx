@@ -2,15 +2,8 @@
 
 import * as React from "react";
 import { useTheme } from "next-themes";
-import { Monitor, Moon, Sun } from "lucide-react";
-import { useI18n } from "@/providers/locale-provider";
+import { Moon, Sun } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu";
 
 type ViewTransitionDocument = Document & {
   startViewTransition?: (cb: () => void) => {
@@ -19,11 +12,11 @@ type ViewTransitionDocument = Document & {
 };
 
 export function ThemeToggle() {
-  const { setTheme } = useTheme();
-  const { t } = useI18n();
+  const { resolvedTheme, setTheme } = useTheme();
   const triggerRef = React.useRef<HTMLButtonElement>(null);
 
-  const switchThemeWithAnimation = (nextTheme: "light" | "dark" | "system") => {
+  const handleToggle = () => {
+    const nextTheme = resolvedTheme === "dark" ? "light" : "dark";
     const doc = document as ViewTransitionDocument;
     const prefersReducedMotion = window.matchMedia(
       "(prefers-reduced-motion: reduce)"
@@ -72,33 +65,17 @@ export function ThemeToggle() {
   };
 
   return (
-    <DropdownMenu>
-      <DropdownMenuTrigger asChild>
-        <Button
-          ref={triggerRef}
-          variant="ghost"
-          size="icon"
-          aria-label="Toggle theme"
-          className="rounded-full"
-        >
-          <Sun className="h-4 w-4 rotate-0 scale-100 transition-all duration-300 dark:-rotate-90 dark:scale-0" />
-          <Moon className="absolute h-4 w-4 rotate-90 scale-0 transition-all duration-300 dark:rotate-0 dark:scale-100" />
-        </Button>
-      </DropdownMenuTrigger>
-      <DropdownMenuContent align="end">
-        <DropdownMenuItem onClick={() => switchThemeWithAnimation("light")}>
-          <Sun className="h-4 w-4 text-amber-500" />
-          {t("theme.light")}
-        </DropdownMenuItem>
-        <DropdownMenuItem onClick={() => switchThemeWithAnimation("dark")}>
-          <Moon className="h-4 w-4 text-primary" />
-          {t("theme.dark")}
-        </DropdownMenuItem>
-        <DropdownMenuItem onClick={() => switchThemeWithAnimation("system")}>
-          <Monitor className="h-4 w-4 text-muted-foreground" />
-          {t("theme.system")}
-        </DropdownMenuItem>
-      </DropdownMenuContent>
-    </DropdownMenu>
+    <Button
+      ref={triggerRef}
+      type="button"
+      variant="ghost"
+      size="icon"
+      onClick={handleToggle}
+      aria-label="Toggle theme"
+      className="rounded-full"
+    >
+      <Sun className="h-4 w-4 rotate-0 scale-100 transition-transform duration-300 dark:-rotate-90 dark:scale-0" />
+      <Moon className="absolute h-4 w-4 rotate-90 scale-0 transition-transform duration-300 dark:rotate-0 dark:scale-100" />
+    </Button>
   );
 }

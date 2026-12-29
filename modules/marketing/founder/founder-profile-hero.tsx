@@ -9,7 +9,6 @@ import { FounderMetricsGrid } from "@/modules/marketing/founder/founder-metrics-
 import { useLocale } from "@/providers/locale-provider";
 import { ActionButton, BdFlagBackdrop, Container } from "@/components/shared";
 import { Badge } from "@/components/ui/badge";
-import { FadeIn } from "@/components/motion/fade-in";
 
 export function FounderProfileHero() {
   const { locale } = useLocale();
@@ -25,16 +24,16 @@ export function FounderProfileHero() {
 
       <Container className="relative">
         <div className="grid items-center gap-10 lg:grid-cols-12">
-          <FadeIn className="lg:col-span-6">
+          <div className="lg:col-span-6">
             <FounderPortraitCollage
               name={t.name}
               role={t.role}
               locationBadge={t.locationBadge}
               isBn={isBn}
             />
-          </FadeIn>
+          </div>
 
-          <FadeIn delay={0.08} className="space-y-6 lg:col-span-6">
+          <div className="space-y-6 lg:col-span-6">
             <div className="flex flex-wrap items-center gap-2">
               <Badge
                 variant="accent"
@@ -75,7 +74,7 @@ export function FounderProfileHero() {
             </div>
 
             <FounderMetricsGrid metrics={t.metrics} />
-          </FadeIn>
+          </div>
         </div>
       </Container>
     </section>

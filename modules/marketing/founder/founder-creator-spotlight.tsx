@@ -6,7 +6,6 @@ import { CreatorChannelCard } from "@/modules/marketing/founder/creator-channel-
 import { CreatorImpactCard } from "@/modules/marketing/founder/creator-impact-card";
 import { useLocale } from "@/providers/locale-provider";
 import { Section, SectionHeader } from "@/components/shared";
-import { FadeIn } from "@/components/motion/fade-in";
 import { APP_IMAGES } from "@/constants";
 
 export function FounderCreatorSpotlight() {
@@ -24,7 +23,7 @@ export function FounderCreatorSpotlight() {
       />
 
       <div className="grid gap-5 lg:grid-cols-12">
-        <FadeIn className="lg:col-span-4">
+        <div className="lg:col-span-4">
           <CreatorChannelCard
             href={creatorChannels.youtube.url}
             imageSrc={APP_IMAGES.countryGulfCanada}
@@ -32,9 +31,9 @@ export function FounderCreatorSpotlight() {
             tag={t.youtubeTag}
             platform="youtube"
           />
-        </FadeIn>
+        </div>
 
-        <FadeIn delay={0.06} className="lg:col-span-4">
+        <div className="lg:col-span-4">
           <CreatorChannelCard
             href={creatorChannels.facebook.url}
             imageSrc={APP_IMAGES.engineeringTech}
@@ -42,16 +41,16 @@ export function FounderCreatorSpotlight() {
             tag={t.facebookTag}
             platform="facebook"
           />
-        </FadeIn>
+        </div>
 
-        <FadeIn delay={0.12} className="lg:col-span-4">
+        <div className="lg:col-span-4">
           <CreatorImpactCard
             title={t.impactTitle}
             subtitle={t.impactSub}
             metrics={profile.metrics}
             isBn={isBn}
           />
-        </FadeIn>
+        </div>
       </div>
     </Section>
   );

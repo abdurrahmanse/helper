@@ -6,7 +6,6 @@ import { ArrowUpRight, ClipboardCheck, Compass, FileText } from "lucide-react";
 import { useFreeToolsQuery } from "@/modules/marketing/hooks";
 import { useLocale } from "@/providers/locale-provider";
 import { Section, SectionHeader } from "@/components/shared";
-import { FadeIn } from "@/components/motion/fade-in";
 
 const toolIcons = {
   "file-text": { icon: FileText, bg: "bg-primary text-primary-foreground" },
@@ -27,18 +26,18 @@ export function FreeToolsStrip() {
       />
 
       <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-        {t.tools.map((tool, idx) => {
+        {t.tools.map((tool) => {
           const meta =
             toolIcons[tool.icon as keyof typeof toolIcons] ??
             toolIcons["file-text"];
           const Icon = meta.icon;
 
           return (
-            <FadeIn key={tool.id} delay={idx * 0.06}>
-              <Link
-                href={tool.href}
-                className="group relative flex h-full min-h-68 flex-col justify-end overflow-hidden rounded-3xl bg-[#0D1117] p-5 transition-transform duration-300 hover:-translate-y-1"
-              >
+            <Link
+              key={tool.id}
+              href={tool.href}
+              className="group relative flex h-full min-h-68 flex-col justify-end overflow-hidden rounded-3xl bg-[#0D1117] p-5 transition-transform duration-300 hover:-translate-y-1"
+            >
                 <Image
                   src={tool.image}
                   alt={tool.title}
@@ -71,7 +70,6 @@ export function FreeToolsStrip() {
                   </span>
                 </div>
               </Link>
-            </FadeIn>
           );
         })}
       </div>

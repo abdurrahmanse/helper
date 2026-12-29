@@ -18,7 +18,6 @@ import {
   Section,
   SectionHeader,
 } from "@/components/shared";
-import { FadeIn } from "@/components/motion/fade-in";
 
 const pillarIcons = [ShieldCheck, FileCheck2, TrendingUp];
 const pillarVariants = ["teal", "accent", "primary"] as const;
@@ -35,11 +34,11 @@ export function AboutUsSection() {
         <BdFlagBackdrop variant="card" pattern="rivers" />
 
         <div className="relative z-10 grid items-center gap-10 lg:grid-cols-12">
-          <FadeIn className="lg:col-span-6">
+          <div className="lg:col-span-6">
             <AboutFounderCollage isBn={isBn} />
-          </FadeIn>
+          </div>
 
-          <FadeIn delay={0.08} className="space-y-5 lg:col-span-6">
+          <div className="space-y-5 lg:col-span-6">
             <SectionHeader
               eyebrow={t.eyebrow}
               title={t.title}
@@ -94,7 +93,7 @@ export function AboutUsSection() {
                 {isBn ? "ভিডিও গাইড" : "Video Guides"}
               </ActionButton>
             </div>
-          </FadeIn>
+          </div>
         </div>
       </div>
     </Section>

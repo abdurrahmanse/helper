@@ -5,7 +5,6 @@ import { MediaPosterCard } from "@/components/cards";
 import { useFounderProfileQuery } from "@/modules/marketing/hooks";
 import { useLocale } from "@/providers/locale-provider";
 import { Section, SectionHeader } from "@/components/shared";
-import { FadeIn } from "@/components/motion/fade-in";
 import { useFounderVisualsQuery } from "@/modules/marketing/page-config-hooks";
 import { cn } from "@/lib/utils";
 
@@ -39,7 +38,7 @@ export function FounderHowIServe() {
           const stepNum = String(idx + 1).padStart(2, "0");
 
           return (
-            <FadeIn key={item.title} delay={idx * 0.06} className={visual.span}>
+            <div key={item.title} className={visual.span}>
               <MediaPosterCard
                 href={visual.href}
                 imageSrc={visual.image}
@@ -65,7 +64,7 @@ export function FounderHowIServe() {
                   </span>
                 }
               />
-            </FadeIn>
+            </div>
           );
         })}
       </div>

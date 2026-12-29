@@ -5,7 +5,6 @@ export type * from "@/lib/api/types";
 export type * from "@/hooks/types";
 export type * from "@/components/atoms/types";
 export type * from "@/components/cards/types";
-export type * from "@/components/motion/types";
 export type * from "@/components/shared/types";
 export type * from "@/components/skeletons/types";
 export type * from "@/components/ui/types";

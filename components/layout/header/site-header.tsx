@@ -2,7 +2,7 @@
 
 import { BrandLogo } from "@/components/shared/brand-logo";
 import { Container } from "@/components/shared/container";
-import { ScrollProgress } from "@/components/motion/scroll-progress";
+import { ScrollProgress } from "@/components/layout/header/scroll-progress";
 import { BdTopRibbon } from "@/components/layout/header/bd-top-ribbon";
 import { HeaderNavLinks } from "@/components/layout/header/header-nav-links";
 import { HeaderActions } from "@/components/layout/header/header-actions";

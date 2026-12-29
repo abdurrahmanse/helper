@@ -10,7 +10,6 @@ import {
 import { useFounderProfileQuery } from "@/modules/marketing/hooks";
 import { useLocale } from "@/providers/locale-provider";
 import { Section, SectionHeader } from "@/components/shared";
-import { FadeIn } from "@/components/motion/fade-in";
 
 const stepIcons = [
   { icon: MessageSquareHeart, bg: "bg-primary text-primary-foreground" },
@@ -39,8 +38,10 @@ export function FounderWorkflowShowcase() {
           const Icon = meta.icon;
 
           return (
-            <FadeIn key={step.num} delay={idx * 0.06}>
-              <div className="group flex h-full flex-col overflow-hidden rounded-3xl bg-card transition-transform duration-300 hover:-translate-y-1">
+            <div
+              key={step.num}
+              className="group flex h-full flex-col overflow-hidden rounded-3xl bg-card transition-transform duration-300 hover:-translate-y-1"
+            >
                 <div className="relative aspect-16/11 w-full overflow-hidden bg-[#0D1117]">
                   <Image
                     src={step.image}
@@ -72,7 +73,6 @@ export function FounderWorkflowShowcase() {
                   </h3>
                 </div>
               </div>
-            </FadeIn>
           );
         })}
       </div>
