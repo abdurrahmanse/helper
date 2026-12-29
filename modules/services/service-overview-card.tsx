@@ -11,7 +11,6 @@ import {
   Sparkles,
   Users,
 } from "lucide-react";
-import { toast } from "sonner";
 import type { ServiceItem } from "@/modules/services/types";
 import { buildWhatsAppUrl } from "@/lib/links";
 import { useCopyToClipboard } from "@/hooks";
@@ -36,8 +35,10 @@ export function ServiceOverviewCard({
     const ok = await copy(window.location.href);
     if (ok) {
       setCopied(true);
-      toast.success(
-        isBn ? "সার্ভিস লিংক কপি হয়েছে!" : "Service link copied to share!"
+      void import("sonner").then(({ toast }) =>
+        toast.success(
+          isBn ? "সার্ভিস লিংক কপি হয়েছে!" : "Service link copied to share!"
+        )
       );
       window.setTimeout(() => setCopied(false), 1800);
     }
@@ -45,14 +46,14 @@ export function ServiceOverviewCard({
 
   return (
     <aside className="lg:col-span-5">
-      <div className="sticky top-24 space-y-5 rounded-3xl border border-border bg-card p-6 shadow-sm">
+      <div className="sticky top-24 space-y-5 rounded-3xl bg-card p-6">
         <h3 className="inline-flex items-center gap-2 font-display text-lg font-bold text-foreground">
           <Sparkles className="h-4.5 w-4.5 text-accent" />
           {isBn ? "সংক্ষিপ্ত তথ্য" : "Quick Overview"}
         </h3>
 
-        <div className="space-y-3 text-xs">
-          <div className="flex items-start gap-3 rounded-xl bg-muted/50 p-3.5">
+        <div className="space-y-3 text-sm">
+          <div className="flex items-start gap-3 rounded-xl bg-muted/55 p-3.5">
             <Users className="mt-0.5 h-4 w-4 shrink-0 text-brand-teal" />
             <div>
               <p className="font-semibold text-foreground">
@@ -62,7 +63,7 @@ export function ServiceOverviewCard({
             </div>
           </div>
 
-          <div className="flex items-start gap-3 rounded-xl bg-muted/50 p-3.5">
+          <div className="flex items-start gap-3 rounded-xl bg-muted/55 p-3.5">
             <Clock className="mt-0.5 h-4 w-4 shrink-0 text-accent" />
             <div>
               <p className="font-semibold text-foreground">
