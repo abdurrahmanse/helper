@@ -81,7 +81,7 @@ export function HeroFounderPortrait({
             <span className="text-xs font-semibold text-emerald-200">
               {isBn ? "ফ্রি গাইড দেখুন:" : "Watch free guides:"}
             </span>
-            <SocialLinksBar variant="icons" size="sm" />
+            <SocialLinksBar variant="icons" />
           </div>
         </div>
       </div>
