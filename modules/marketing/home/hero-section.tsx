@@ -20,19 +20,19 @@ export function HeroSection() {
   const t = siteCopy.hero;
 
   const trustPoints = isBn
-    ? ["১০০% বৈধ ও সরকারি নিয়মে", "০৳ দালাল খরচ", "সরাসরি কোম্পানিতে আবেদন"]
-    : ["100% Legal Process", "$0 Broker Fee", "Direct Employer Apply"];
+    ? ["১০০% বৈধ পথ", "০৳ দালাল খরচ", "সরাসরি আবেদন"]
+    : ["100% Legal", "$0 Broker Fee", "Direct Apply"];
 
   return (
     <section className="relative overflow-hidden bg-radial-glow">
       <BdFlagBackdrop variant="hero" />
 
-      <Container className="relative py-12 xs:py-16 sm:py-20 lg:py-28">
-        <div className="mx-auto flex max-w-3xl flex-col items-center space-y-6 text-center sm:space-y-7">
-          {/* Unified Centered Mentor Pill */}
+      <Container className="relative py-14 xs:py-16 sm:py-22 lg:py-28">
+        <div className="mx-auto flex max-w-4xl flex-col items-center text-center">
+          {/* 1. Single Centered Mentor Identity Pill */}
           <Link
             href="/about"
-            className="inline-flex items-center gap-2.5 rounded-full bg-card py-1.5 pl-1.5 pr-4 text-xs font-bold text-foreground transition-colors hover:bg-secondary sm:text-[13px]"
+            className="hero-fade-up inline-flex items-center gap-2.5 rounded-full bg-card py-1.5 pl-1.5 pr-4 text-xs font-bold text-foreground transition-transform duration-200 hover:-translate-y-0.5 sm:text-[13px]"
           >
             <span className="relative h-6 w-6 shrink-0">
               <Image
@@ -47,9 +47,9 @@ export function HeroSection() {
             <BdFlagIcon className="h-3 w-4.5" />
           </Link>
 
-          {/* Commanding Clean Editorial Headline */}
-          <div className="space-y-4">
-            <h1 className="font-display text-3xl font-extrabold tracking-tight leading-[1.12] text-foreground xs:text-4xl sm:text-5xl lg:text-[3.75rem]">
+          {/* 2. Commanding Headline + Lead */}
+          <div className="hero-fade-up hero-delay-1 mt-6 max-w-3xl space-y-4">
+            <h1 className="font-display text-3xl font-extrabold tracking-tight leading-[1.12] text-foreground xs:text-4xl sm:text-5xl lg:text-[3.85rem]">
               {t.titlePrefix}{" "}
               <span className="text-primary">{t.titleHighlight}</span>{" "}
               {t.titleSuffix}
@@ -58,13 +58,13 @@ export function HeroSection() {
             <p className="type-lead mx-auto max-w-2xl">{t.description}</p>
           </div>
 
-          {/* Clean Balanced 2-Button CTA Row */}
-          <div className="flex w-full flex-col items-center justify-center gap-3 pt-1 xs:w-auto xs:flex-row">
+          {/* 3. Clean 2-Button Conversion Bar */}
+          <div className="hero-fade-up hero-delay-2 mt-8 flex w-full flex-col items-center justify-center gap-3 xs:w-auto xs:flex-row">
             <Button
               asChild
               variant="accent"
               size="lg"
-              className="w-full rounded-full px-8 xs:w-auto"
+              className="w-full rounded-full px-8 transition-transform duration-200 hover:-translate-y-0.5 xs:w-auto"
             >
               <Link href="/videos">
                 <Play className="h-4 w-4 fill-current" />
@@ -76,7 +76,7 @@ export function HeroSection() {
               asChild
               size="lg"
               variant="default"
-              className="w-full rounded-full px-7 xs:w-auto"
+              className="w-full rounded-full px-7 transition-transform duration-200 hover:-translate-y-0.5 xs:w-auto"
             >
               <Link href="/services">
                 <Briefcase className="h-4 w-4" />
@@ -86,21 +86,22 @@ export function HeroSection() {
             </Button>
           </div>
 
-          {/* Inline Trust Strip */}
-          <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 pt-1 text-xs font-semibold text-foreground/85 sm:text-sm">
-            {trustPoints.map((point) => (
-              <span key={point} className="inline-flex items-center gap-1.5">
-                <CheckCircle2
-                  className="h-4 w-4 shrink-0 text-primary"
-                  aria-hidden="true"
-                />
-                {point}
-              </span>
-            ))}
-          </div>
+          {/* 4. Unified Structured Bottom Dock: Trust Proof + Live Location/Weather/Clock */}
+          <div className="hero-fade-up hero-delay-3 mt-10 flex w-full flex-col items-center justify-between gap-3 rounded-2xl bg-card/95 px-5 py-3.5 sm:mt-12 lg:flex-row lg:px-6">
+            <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-1.5 text-xs font-bold text-foreground sm:text-[13px] lg:justify-start">
+              {trustPoints.map((point) => (
+                <span key={point} className="inline-flex items-center gap-1.5">
+                  <CheckCircle2
+                    className="h-4 w-4 shrink-0 text-primary"
+                    aria-hidden="true"
+                  />
+                  {point}
+                </span>
+              ))}
+            </div>
 
-          {/* Compact Centered Live Location, Weather & Real-Time Clock Pill */}
-          <div className="pt-2">
+            <div className="h-px w-full bg-border/60 lg:h-5 lg:w-px" />
+
             <HeroLiveStatus />
           </div>
         </div>

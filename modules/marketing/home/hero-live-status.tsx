@@ -75,7 +75,7 @@ export function HeroLiveStatus() {
           ? "আপনার লোকেশনের লাইভ সময় ও আবহাওয়া"
           : "Your local live time and weather"
       }
-      className="inline-flex flex-wrap items-center justify-center gap-x-3 gap-y-1 rounded-full bg-card px-4 py-2 text-xs font-semibold text-foreground sm:text-[13px]"
+      className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-xs font-semibold text-foreground sm:text-[13px] lg:justify-end"
     >
       <span className="inline-flex items-center gap-1.5 text-primary">
         <MapPin className="h-3.5 w-3.5 text-accent" aria-hidden="true" />
@@ -83,7 +83,7 @@ export function HeroLiveStatus() {
       </span>
 
       <span aria-hidden="true" className="text-border">
-        |
+        •
       </span>
 
       <span className="inline-flex items-center gap-1.5">
@@ -94,20 +94,21 @@ export function HeroLiveStatus() {
         <span className="font-mono font-bold tabular-nums">
           {formattedTemp}
         </span>
-        <span className="text-muted-foreground">
-          {isBn ? weatherMeta.bn : weatherMeta.en}
-        </span>
       </span>
 
       <span aria-hidden="true" className="text-border">
-        |
+        •
       </span>
 
       <span className="inline-flex items-center gap-1.5 font-mono font-bold tabular-nums">
+        <span
+          aria-hidden="true"
+          className="h-2 w-2 rounded-full bg-primary"
+        />
         <span>{timeText}</span>
         {dateText && (
           <span className="font-sans font-semibold text-muted-foreground">
-            • {dateText}
+            ({dateText})
           </span>
         )}
       </span>

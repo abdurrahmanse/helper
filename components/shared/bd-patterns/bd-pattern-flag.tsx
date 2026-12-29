@@ -9,7 +9,13 @@ export function BdPatternFlag({ className }: { className?: string }) {
         preserveAspectRatio="xMidYMid meet"
         className="h-full w-full"
       >
-        <circle cx="600" cy="300" r="145" fill="#F42A41" />
+        <circle
+          cx="600"
+          cy="300"
+          r="225"
+          fill="#F42A41"
+          className="hero-sun-breathe"
+        />
       </svg>
     </div>
   );
