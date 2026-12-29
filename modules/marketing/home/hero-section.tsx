@@ -3,12 +3,13 @@
 import Link from "next/link";
 import {
   ArrowUpRight,
-  BadgeCheck,
+  Cpu,
   Globe2,
   MessageCircle,
   Play,
-  ShieldCheck,
   Sparkles,
+  Stethoscope,
+  Wrench,
 } from "lucide-react";
 import { siteConfig } from "@/config/site";
 import { buildWhatsAppUrl } from "@/lib/links";
@@ -34,16 +35,18 @@ export function HeroSection() {
       : "Hello Abdur Rahman, I would like guidance on legal overseas job applications."
   );
 
-  const trustChips = isBn
+  const audienceTracks = isBn
     ? [
-        { icon: ShieldCheck, color: "text-primary bg-primary/12", label: "১০০% বৈধ পথ" },
-        { icon: BadgeCheck, color: "text-accent bg-accent/12", label: "০৳ দালাল খরচ" },
-        { icon: Globe2, color: "text-brand-gold bg-brand-gold-soft", label: "১৯০+ দেশের গাইড" },
+        { href: "/professions", icon: Stethoscope, color: "text-brand-teal bg-brand-teal-soft", label: "ডাক্তার ও নার্স" },
+        { href: "/professions", icon: Cpu, color: "text-primary bg-primary/12", label: "ইঞ্জিনিয়ার ও আইটি" },
+        { href: "/professions", icon: Wrench, color: "text-accent bg-accent/12", label: "দক্ষ কারিগরি ও হোটেল" },
+        { href: "/destinations", icon: Globe2, color: "text-brand-gold bg-brand-gold-soft", label: "১৯০+ দেশ" },
       ]
     : [
-        { icon: ShieldCheck, color: "text-primary bg-primary/12", label: "100% Legal" },
-        { icon: BadgeCheck, color: "text-accent bg-accent/12", label: "$0 Broker Fee" },
-        { icon: Globe2, color: "text-brand-gold bg-brand-gold-soft", label: "190+ Countries" },
+        { href: "/professions", icon: Stethoscope, color: "text-brand-teal bg-brand-teal-soft", label: "Doctors & Nurses" },
+        { href: "/professions", icon: Cpu, color: "text-primary bg-primary/12", label: "Engineers & IT" },
+        { href: "/professions", icon: Wrench, color: "text-accent bg-accent/12", label: "Trades & Hospitality" },
+        { href: "/destinations", icon: Globe2, color: "text-brand-gold bg-brand-gold-soft", label: "190+ Countries" },
       ];
 
   return (
@@ -62,21 +65,19 @@ export function HeroSection() {
           <HeroLiveStatus />
         </div>
 
-        {/* Main 7/5 Modern Creative Marketing Stage */}
+        {/* Main 7/5 Brand-Representative Marketing Stage */}
         <div className="grid items-center gap-10 pt-8 pb-6 sm:pt-12 sm:pb-10 lg:grid-cols-12 lg:gap-12 lg:pt-14 lg:pb-14">
-          {/* Left 7 Columns: Creative Editorial Pitch & Tactile CTAs */}
+          {/* Left 7 Columns: Complete Brand Promise, CTAs & Audience Coverage */}
           <div className="hero-fade-up hero-delay-1 space-y-6 lg:col-span-7">
-            {/* Editorial Mission Tag Pill */}
             <div className="inline-flex items-center gap-2.5 rounded-full bg-card px-3.5 py-1.5 text-xs font-bold text-foreground sm:text-[13px]">
               <BdFlagIcon className="h-3 w-4.5" />
               <span>
                 {isBn
-                  ? "দালালমুক্ত ক্যারিয়ার গাইড • স্বাধীন প্ল্যাটফর্ম"
-                  : "Broker-Free Career Guide • Independent Platform"}
+                  ? "দালালমুক্ত বৈধ ক্যারিয়ার গাইড • ১০০% স্বাধীন প্ল্যাটফর্ম"
+                  : "Broker-Free Legal Career Guide • 100% Independent"}
               </span>
             </div>
 
-            {/* Expressive Display Headline with Hand-Drawn Crimson Curve */}
             <h1 className="font-display text-3xl font-extrabold tracking-[-0.025em] leading-[1.12] text-foreground xs:text-4xl sm:text-5xl lg:text-[4rem]">
               {t.titlePrefix}{" "}
               <span className="relative inline-block text-primary">
@@ -99,12 +100,11 @@ export function HeroSection() {
               {t.titleSuffix}
             </h1>
 
-            {/* Framed Editorial Lead Bar */}
             <p className="type-lead max-w-xl border-l-[3px] border-primary pl-4 text-foreground/90">
               {t.description}
             </p>
 
-            {/* Modern Tactile Conversion CTAs with Embedded Icon Badges */}
+            {/* Modern Tactile Conversion CTAs */}
             <div className="flex flex-col gap-3 pt-1 xs:flex-row xs:flex-wrap xs:items-center">
               <Link
                 href="/videos"
@@ -129,36 +129,42 @@ export function HeroSection() {
               </a>
 
               <Link
-                href="/services"
+                href="/assessment"
                 className="group inline-flex w-full items-center justify-center gap-1.5 rounded-full bg-card px-5 py-3 text-sm font-bold text-foreground transition-colors hover:bg-secondary hover:text-primary xs:w-auto"
               >
-                <span>{t.ctaSecondary}</span>
+                <span>{isBn ? "ফ্রি প্রস্তুতি যাচাই" : "Free Check"}</span>
                 <ArrowUpRight className="h-4 w-4 text-accent transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
               </Link>
             </div>
 
-            {/* Modern Editorial Proof Chips */}
-            <div className="flex flex-wrap items-center gap-2.5 pt-2">
-              {trustChips.map((chip) => {
-                const Icon = chip.icon;
-                return (
-                  <span
-                    key={chip.label}
-                    className="inline-flex items-center gap-2 rounded-xl bg-card/95 px-3.5 py-2 text-xs font-bold text-foreground sm:text-[13px]"
-                  >
-                    <span
-                      className={`flex h-6 w-6 items-center justify-center rounded-lg ${chip.color}`}
+            {/* Who We Help — Representative Profession & Global Coverage Chips */}
+            <div className="space-y-2 pt-2">
+              <p className="text-xs font-bold uppercase tracking-wider text-muted-foreground">
+                {isBn ? "যাঁদের জন্য আমাদের গাইড:" : "Built for Bangladeshi talent:"}
+              </p>
+              <div className="flex flex-wrap items-center gap-2">
+                {audienceTracks.map((track) => {
+                  const Icon = track.icon;
+                  return (
+                    <Link
+                      key={track.label}
+                      href={track.href}
+                      className="inline-flex items-center gap-2 rounded-xl bg-card/95 px-3 py-2 text-xs font-bold text-foreground transition-colors hover:bg-secondary hover:text-primary sm:text-[13px]"
                     >
-                      <Icon className="h-3.5 w-3.5" aria-hidden="true" />
-                    </span>
-                    <span>{chip.label}</span>
-                  </span>
-                );
-              })}
+                      <span
+                        className={`flex h-6 w-6 items-center justify-center rounded-lg ${track.color}`}
+                      >
+                        <Icon className="h-3.5 w-3.5" aria-hidden="true" />
+                      </span>
+                      <span>{track.label}</span>
+                    </Link>
+                  );
+                })}
+              </div>
             </div>
           </div>
 
-          {/* Right 5 Columns: Brand Value & Core Services Impact Showcase */}
+          {/* Right 5 Columns: Complete 4-Step Brand Roadmap & Savings Proof */}
           <div className="hero-fade-up hero-delay-2 lg:col-span-5">
             <HeroImpactShowcase isBn={isBn} />
           </div>

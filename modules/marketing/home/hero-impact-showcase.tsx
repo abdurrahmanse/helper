@@ -3,7 +3,7 @@
 import Link from "next/link";
 import {
   ArrowUpRight,
-  Compass,
+  Briefcase,
   FileBadge2,
   FileText,
   Globe2,
@@ -11,42 +11,46 @@ import {
 } from "lucide-react";
 import { SocialLinksBar } from "@/components/shared/social-links-bar";
 
-const QUICK_SERVICES = [
+const ROADMAP_STEPS = [
   {
+    step: "01",
     href: "/cv-guide",
     icon: FileText,
     tone: "bg-primary/12 text-primary",
     titleBn: "আন্তর্জাতিক সিভি",
     titleEn: "International CV",
-    subBn: "ATS স্কোর ও ফরম্যাট",
-    subEn: "ATS Score & Layout",
+    subBn: "ATS ফরম্যাট ও স্কোর",
+    subEn: "ATS Format & Score",
   },
   {
+    step: "02",
     href: "/documents",
     icon: FileBadge2,
     tone: "bg-accent/12 text-accent",
     titleBn: "পাসপোর্ট ও BMET",
     titleEn: "Passport & BMET",
-    subBn: "সরকারি কাগজপত্র",
-    subEn: "Legal Checklist",
+    subBn: "PCC, MOFA ও সত্যায়ন",
+    subEn: "PCC, MOFA & Legal",
   },
   {
+    step: "03",
+    href: "/professions",
+    icon: Briefcase,
+    tone: "bg-brand-teal-soft text-brand-teal",
+    titleBn: "পেশা ও লাইসেন্স",
+    titleEn: "Role & Licensing",
+    subBn: "যোগ্যতা ও পরীক্ষার ধাপ",
+    subEn: "Exams & Credentials",
+  },
+  {
+    step: "04",
     href: "/destinations",
     icon: Globe2,
     tone: "bg-brand-gold-soft text-brand-gold",
-    titleBn: "১৯০+ দেশের গাইড",
-    titleEn: "190+ Countries",
-    subBn: "সরাসরি আবেদন পথ",
-    subEn: "Direct Job Routes",
-  },
-  {
-    href: "/assessment",
-    icon: Compass,
-    tone: "bg-brand-teal-soft text-brand-teal",
-    titleBn: "ফ্রি প্রস্তুতি যাচাই",
-    titleEn: "Free Readiness",
-    subBn: "২ মিনিটে রোডম্যাপ",
-    subEn: "2-Min Roadmap",
+    titleBn: "সরাসরি আবেদন",
+    titleEn: "Direct Job Apply",
+    subBn: "১৯০+ দেশে বৈধ ভিসা",
+    subEn: "190+ Legal Routes",
   },
 ] as const;
 
@@ -59,13 +63,13 @@ export function HeroImpactShowcase({ isBn }: { isBn: boolean }) {
         className="absolute -bottom-3 -right-3 top-5 left-5 rounded-[2rem] bg-[#006A4E]"
       />
 
-      {/* Brand Value & Service Showcase Board */}
+      {/* Complete Brand Value & 4-Step Service Board */}
       <div className="relative space-y-5 rounded-[2rem] bg-card p-6 sm:p-7">
         {/* Top Brand Promise Strip */}
         <div className="flex items-center justify-between gap-2">
           <span className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-primary sm:text-[13px]">
             <ShieldCheck className="h-4 w-4 text-primary" aria-hidden="true" />
-            {isBn ? "আপনার যে উপকার হয়" : "How HELPER Helps You"}
+            {isBn ? "শুরু থেকে বিদেশ যাত্রা" : "End-to-End Legal Roadmap"}
           </span>
           <span className="inline-flex items-center gap-1.5 rounded-full bg-accent px-3 py-1 text-xs font-bold text-accent-foreground">
             {isBn ? "০৳ দালাল ফি" : "$0 Broker Fee"}
@@ -93,13 +97,13 @@ export function HeroImpactShowcase({ isBn }: { isBn: boolean }) {
           </div>
         </div>
 
-        {/* 4 Core Services Quick-Access Grid */}
+        {/* 4-Step Numbered Service Journey Grid */}
         <div className="grid grid-cols-2 gap-2.5">
-          {QUICK_SERVICES.map((item) => {
+          {ROADMAP_STEPS.map((item) => {
             const Icon = item.icon;
             return (
               <Link
-                key={item.href}
+                key={item.step}
                 href={item.href}
                 className="group flex flex-col justify-between gap-2.5 rounded-2xl bg-muted/60 p-3.5 transition-colors hover:bg-secondary"
               >
@@ -109,7 +113,10 @@ export function HeroImpactShowcase({ isBn }: { isBn: boolean }) {
                   >
                     <Icon className="h-4 w-4" aria-hidden="true" />
                   </span>
-                  <ArrowUpRight className="h-4 w-4 text-muted-foreground transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-primary" />
+                  <span className="inline-flex items-center gap-1 font-mono text-xs font-bold text-muted-foreground group-hover:text-primary">
+                    {item.step}
+                    <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                  </span>
                 </div>
                 <div>
                   <p className="font-display text-sm font-bold leading-snug text-foreground">
@@ -124,11 +131,15 @@ export function HeroImpactShowcase({ isBn }: { isBn: boolean }) {
           })}
         </div>
 
-        {/* Bottom Brand Community Row */}
+        {/* Bottom Brand Promise & Community Row */}
         <div className="flex items-center justify-between gap-2 border-t border-border/70 pt-3.5">
-          <span className="text-xs font-semibold text-muted-foreground">
-            {isBn ? "ফ্রি ভিডিও গাইড দেখুন:" : "Free video guides:"}
-          </span>
+          <Link
+            href="/services"
+            className="inline-flex items-center gap-1 text-xs font-bold text-primary transition-colors hover:text-accent sm:text-[13px]"
+          >
+            <span>{isBn ? "সব ৬টি সার্ভিস দেখুন" : "View All 6 Services"}</span>
+            <ArrowUpRight className="h-3.5 w-3.5" />
+          </Link>
           <SocialLinksBar variant="icons" />
         </div>
       </div>
