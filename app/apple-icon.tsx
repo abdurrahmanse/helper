@@ -17,26 +17,54 @@ export default function AppleIcon() {
           alignItems: "center",
           justifyContent: "center",
           background: "#006A4E",
-          borderRadius: 42,
+          borderRadius: 44,
+          position: "relative",
         }}
       >
         <div
           style={{
-            width: 108,
-            height: 108,
+            position: "absolute",
+            top: 41,
+            left: 71,
+            width: 38,
+            height: 38,
             borderRadius: 999,
             background: "#F42A41",
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "center",
-            color: "#FFFFFF",
-            fontSize: 66,
-            fontWeight: 900,
-            fontFamily: "system-ui, sans-serif",
           }}
-        >
-          H
-        </div>
+        />
+        <div
+          style={{
+            position: "absolute",
+            top: 45,
+            left: 43,
+            width: 20,
+            height: 90,
+            borderRadius: 10,
+            background: "#FFFFFF",
+          }}
+        />
+        <div
+          style={{
+            position: "absolute",
+            top: 45,
+            right: 43,
+            width: 20,
+            height: 90,
+            borderRadius: 10,
+            background: "#FFFFFF",
+          }}
+        />
+        <div
+          style={{
+            position: "absolute",
+            top: 91,
+            left: 54,
+            width: 72,
+            height: 19,
+            borderRadius: 9.5,
+            background: "#FFFFFF",
+          }}
+        />
       </div>
     ),
     { ...size }

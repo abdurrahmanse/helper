@@ -10,7 +10,6 @@ import { BdFlagBackdrop } from "@/components/shared/bd-flag-backdrop";
 import { Button } from "@/components/ui/button";
 import { HeroMentorBar } from "@/modules/marketing/home/hero-mentor-bar";
 import { HeroLiveStatus } from "@/modules/marketing/home/hero-live-status";
-import { HeroShowcaseDeck } from "@/modules/marketing/home/hero-showcase-deck";
 
 export function HeroSection() {
   const { locale } = useLocale();
@@ -22,15 +21,15 @@ export function HeroSection() {
     <section className="relative overflow-hidden bg-radial-glow">
       <BdFlagBackdrop variant="hero" />
 
-      <Container className="relative space-y-8 py-6 xs:py-8 sm:space-y-10 sm:py-12 lg:py-14">
+      <Container className="relative py-8 xs:py-10 sm:py-14 lg:py-20">
         {/* Top Live Editorial Utility Rail */}
         <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
           <HeroMentorBar label={t.mentorBadge} />
           <HeroLiveStatus />
         </div>
 
-        {/* Centerpiece Monumental Marketing Headline */}
-        <div className="mx-auto max-w-4xl space-y-5 text-center">
+        {/* Centerpiece Editorial Headline — Dead-Center Over the Bangladesh Sun */}
+        <div className="mx-auto flex max-w-4xl flex-col items-center space-y-6 py-10 text-center sm:py-14 lg:py-20">
           <p className="inline-flex items-center gap-2 rounded-full bg-card px-4 py-1.5 font-mono text-xs font-bold uppercase tracking-[0.16em] text-primary sm:text-[13px]">
             <span
               aria-hidden="true"
@@ -39,7 +38,7 @@ export function HeroSection() {
             {siteConfig.name} • {t.tagline}
           </p>
 
-          <h1 className="font-display text-3xl font-extrabold tracking-tight leading-[1.1] text-foreground xs:text-4xl sm:text-5xl lg:text-[4rem]">
+          <h1 className="font-display text-3xl font-extrabold tracking-tight leading-[1.12] text-foreground xs:text-4xl sm:text-5xl lg:text-[4rem]">
             {t.titlePrefix}{" "}
             <span className="relative inline-block text-primary underline decoration-accent decoration-4 underline-offset-8">
               {t.titleHighlight}
@@ -50,7 +49,7 @@ export function HeroSection() {
           <p className="type-lead mx-auto max-w-2xl">{t.description}</p>
 
           {/* Centered High-Conversion CTA Cluster */}
-          <div className="flex flex-col items-center justify-center gap-3 pt-2 xs:flex-row xs:flex-wrap">
+          <div className="flex w-full flex-col items-center justify-center gap-3 pt-2 xs:w-auto xs:flex-row xs:flex-wrap">
             <Button
               asChild
               variant="accent"
@@ -86,18 +85,6 @@ export function HeroSection() {
             </Link>
           </div>
         </div>
-
-        {/* Full-Width 12-Column Creative Marketing Showcase Deck */}
-        <HeroShowcaseDeck
-          metrics={t.metrics}
-          featuredBadge={t.featuredBadge}
-          featuredEyebrow={t.featuredEyebrow}
-          featuredTitle={t.featuredTitle}
-          miniCard1Title={t.miniCard1Title}
-          miniCard1Sub={t.miniCard1Sub}
-          miniCard2Title={t.miniCard2Title}
-          miniCard2Sub={t.miniCard2Sub}
-        />
       </Container>
     </section>
   );
