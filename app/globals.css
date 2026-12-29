@@ -2,8 +2,8 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 
-@import "../styles/tokens.css";
-@import "../styles/theme.css";
-@import "../styles/base.css";
-@import "../styles/typography.css";
-@import "../styles/animations.css";
+@import "../styles/css/tokens.css";
+@import "../styles/css/theme.css";
+@import "../styles/css/base.css";
+@import "../styles/css/typography.css";
+@import "../styles/css/animations.css";
