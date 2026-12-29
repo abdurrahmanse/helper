@@ -15,8 +15,13 @@ import { useMounted } from "@/hooks";
 import { STALE_TIME } from "@/lib/api/query-config";
 import { useLocale } from "@/providers/locale-provider";
 
-const DHAKA_WEATHER_URL =
-  "https://api.open-meteo.com/v1/forecast?latitude=23.8103&longitude=90.4125&current=temperature_2m,weather_code&timezone=Asia%2FDhaka";
+const DEFAULT_LOCATION = {
+  city: "Dhaka",
+  country: "Bangladesh",
+  latitude: 23.8103,
+  longitude: 90.4125,
+  timeZone: "Asia/Dhaka",
+} as const;
 
 const subscribeClock = (onTick: () => void) => {
   const id = window.setInterval(onTick, 1000);
@@ -24,6 +29,22 @@ const subscribeClock = (onTick: () => void) => {
 };
 const getClockEpochSec = () => Math.floor(Date.now() / 1000);
 const getServerEpochSec = () => 0;
+
+function getBrowserTimeZone(): string {
+  try {
+    return (
+      Intl.DateTimeFormat().resolvedOptions().timeZone ||
+      DEFAULT_LOCATION.timeZone
+    );
+  } catch {
+    return DEFAULT_LOCATION.timeZone;
+  }
+}
+
+function formatTimeZoneCity(tz: string): string {
+  const parts = tz.split("/");
+  return (parts[parts.length - 1] || DEFAULT_LOCATION.city).replace(/_/g, " ");
+}
 
 function getWeatherMeta(code: number) {
   if (code === 0) return { icon: Sun, en: "Clear", bn: "রোদ্রোজ্জ্বল" };
@@ -36,15 +57,56 @@ function getWeatherMeta(code: number) {
   return { icon: Cloud, en: "Cloudy", bn: "মেঘলা" };
 }
 
-async function fetchDhakaWeather(signal?: AbortSignal) {
-  const res = await fetch(DHAKA_WEATHER_URL, { signal });
-  if (!res.ok) throw new Error("Weather unavailable");
-  const json = (await res.json()) as {
+async function fetchVisitorWeatherAndLocation(signal?: AbortSignal) {
+  const browserTz = getBrowserTimeZone();
+  let city = formatTimeZoneCity(browserTz);
+  let country = "";
+  let latitude: number = DEFAULT_LOCATION.latitude;
+  let longitude: number = DEFAULT_LOCATION.longitude;
+  let timeZone = browserTz;
+
+  try {
+    const geoRes = await fetch("https://ipwho.is/", { signal });
+    if (geoRes.ok) {
+      const geo = (await geoRes.json()) as {
+        success?: boolean;
+        city?: string;
+        country?: string;
+        latitude?: number;
+        longitude?: number;
+        timezone?: { id?: string };
+      };
+      if (
+        geo.success !== false &&
+        typeof geo.latitude === "number" &&
+        typeof geo.longitude === "number"
+      ) {
+        city = geo.city || city;
+        country = geo.country || "";
+        latitude = geo.latitude;
+        longitude = geo.longitude;
+        timeZone = geo.timezone?.id || browserTz;
+      }
+    }
+  } catch {
+    // Gracefully keep browser timezone + fallback coordinates
+  }
+
+  const weatherUrl = `https://api.open-meteo.com/v1/forecast?latitude=${latitude}&longitude=${longitude}&current=temperature_2m,weather_code&timezone=auto`;
+  const weatherRes = await fetch(weatherUrl, { signal });
+  if (!weatherRes.ok) throw new Error("Weather unavailable");
+
+  const weatherJson = (await weatherRes.json()) as {
     current?: { temperature_2m?: number; weather_code?: number };
+    timezone?: string;
   };
+
   return {
-    temp: Math.round(json.current?.temperature_2m ?? 26),
-    code: json.current?.weather_code ?? 1,
+    city,
+    country,
+    timeZone: weatherJson.timezone || timeZone,
+    temp: Math.round(weatherJson.current?.temperature_2m ?? 26),
+    code: weatherJson.current?.weather_code ?? 1,
   };
 }
 
@@ -57,19 +119,21 @@ export function HeroLiveStatus() {
     getServerEpochSec
   );
 
-  const { data: weather } = useQuery({
-    queryKey: ["weather", "dhaka"] as const,
-    queryFn: ({ signal }) => fetchDhakaWeather(signal),
+  const { data: live } = useQuery({
+    queryKey: ["visitor", "live-weather"] as const,
+    queryFn: ({ signal }) => fetchVisitorWeatherAndLocation(signal),
     staleTime: STALE_TIME.static,
     retry: 1,
     enabled: mounted,
   });
 
+  const activeTimeZone = live?.timeZone ?? (mounted ? getBrowserTimeZone() : DEFAULT_LOCATION.timeZone);
   const now = epochSec > 0 ? new Date(epochSec * 1000) : null;
   const localeTag = isBn ? "bn-BD" : "en-US";
+
   const timeText = now
     ? new Intl.DateTimeFormat(localeTag, {
-        timeZone: "Asia/Dhaka",
+        timeZone: activeTimeZone,
         hour: "2-digit",
         minute: "2-digit",
         second: "2-digit",
@@ -79,29 +143,39 @@ export function HeroLiveStatus() {
 
   const dateText = now
     ? new Intl.DateTimeFormat(localeTag, {
-        timeZone: "Asia/Dhaka",
+        timeZone: activeTimeZone,
         weekday: "short",
         day: "numeric",
         month: "short",
       }).format(now)
     : isBn
-      ? "ঢাকা, বাংলাদেশ"
-      : "Dhaka, BD";
+      ? "লাইভ সময়"
+      : "Live Time";
 
-  const weatherMeta = getWeatherMeta(weather?.code ?? 1);
+  const locationLabel = live
+    ? live.country
+      ? `${live.city}, ${live.country}`
+      : live.city
+    : mounted
+      ? formatTimeZoneCity(activeTimeZone)
+      : isBn
+        ? "ঢাকা, বাংলাদেশ"
+        : "Dhaka, Bangladesh";
+
+  const weatherMeta = getWeatherMeta(live?.code ?? 1);
   const WeatherIcon = weatherMeta.icon;
   const formattedTemp =
-    weather !== undefined
+    live !== undefined
       ? isBn
-        ? `${new Intl.NumberFormat("bn-BD").format(weather.temp)}°সে`
-        : `${weather.temp}°C`
+        ? `${new Intl.NumberFormat("bn-BD").format(live.temp)}°সে`
+        : `${live.temp}°C`
       : isBn
         ? "--°সে"
         : "--°C";
 
   return (
     <div
-      aria-label={isBn ? "ঢাকার লাইভ সময় ও আবহাওয়া" : "Dhaka live time and weather"}
+      aria-label={isBn ? "আপনার লোকেশনের লাইভ সময় ও আবহাওয়া" : "Your local live time and weather"}
       className="flex flex-wrap items-center justify-between gap-2.5 rounded-2xl bg-card px-4 py-2.5"
     >
       <div className="flex items-center gap-2.5">
@@ -119,7 +193,7 @@ export function HeroLiveStatus() {
           </div>
           <p className="inline-flex items-center gap-1 text-xs font-semibold text-primary">
             <MapPin className="h-3 w-3 text-accent" aria-hidden="true" />
-            {isBn ? "ঢাকা, বাংলাদেশ" : "Dhaka, Bangladesh"}
+            {locationLabel}
           </p>
         </div>
       </div>

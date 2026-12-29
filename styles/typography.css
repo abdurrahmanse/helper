@@ -33,7 +33,7 @@
 
 /* Clean subtle surface wash (no gradients) */
 .bg-radial-glow {
-  background-color: color-mix(in srgb, var(--muted) 55%, var(--background));
+  background-color: color-mix(in srgb, var(--muted) 32%, var(--background));
 }
 
 /* English (Rajdhani): 600 body/paragraph text, 700 titles, buttons & links (Bangla untouched) */

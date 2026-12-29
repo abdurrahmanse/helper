@@ -59,9 +59,9 @@ export const backdropVariantClasses: Record<
   NonNullable<BdFlagBackdropProps["variant"]>,
   string
 > = {
-  hero: "absolute inset-0 opacity-[0.16] dark:opacity-[0.18]",
-  banner: "absolute inset-0 opacity-[0.14] dark:opacity-[0.16]",
-  card: "absolute inset-0 opacity-[0.12] dark:opacity-[0.15]",
+  hero: "absolute inset-0 opacity-[0.26] dark:opacity-[0.18]",
+  banner: "absolute inset-0 opacity-[0.22] dark:opacity-[0.16]",
+  card: "absolute inset-0 opacity-[0.18] dark:opacity-[0.15]",
 };
 
 export const visualFrameAspectClasses = {

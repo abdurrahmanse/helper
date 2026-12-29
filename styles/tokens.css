@@ -1,17 +1,17 @@
 :root {
   /* Editorial Bengal Heritage Palette — Warm Muslin Paper + Bottle Green + Vermilion Sun + River Teal + Ochre Gold + Maritime Indigo */
-  --background: #f6f5f0;
-  --foreground: #10201a;
+  --background: #fafaf8;
+  --foreground: #0f1f19;
   --card: #ffffff;
-  --card-foreground: #10201a;
+  --card-foreground: #0f1f19;
   --popover: #ffffff;
-  --popover-foreground: #10201a;
+  --popover-foreground: #0f1f19;
 
   --primary: #006a4e;
   --primary-foreground: #ffffff;
-  --secondary: #e3f1eb;
+  --secondary: #e4f3ec;
   --secondary-foreground: #004d38;
-  --muted: #ebeae2;
+  --muted: #f1f2ee;
   --muted-foreground: #43544c;
   --accent: #c81e32;
   --accent-foreground: #ffffff;
