@@ -1,7 +1,13 @@
 "use client";
 
 import Link from "next/link";
-import { ArrowUpRight, MessageCircle, Play, Sparkles } from "lucide-react";
+import {
+  ArrowUpRight,
+  Globe2,
+  MessageCircle,
+  Play,
+  Sparkles,
+} from "lucide-react";
 import { siteConfig } from "@/config/site";
 import { buildWhatsAppUrl } from "@/lib/links";
 import { useSiteCopyQuery } from "@/modules/marketing/page-config-hooks";
@@ -25,6 +31,10 @@ export function HeroSection() {
       ? "আসসালামু আলাইকুম আবদুর রহমান ভাই, বিদেশে বৈধভাবে চাকরির ব্যাপারে আপনার সাহায্য চাই।"
       : "Hello Abdur Rahman, I would like guidance on legal overseas job applications."
   );
+
+  const featuredCorridors = isBn
+    ? ["ইউকে", "জার্মানি", "কানাডা", "দুবাই", "জাপান"]
+    : ["UK", "Germany", "Canada", "UAE", "Japan"];
 
   return (
     <section className="relative overflow-hidden bg-radial-glow">
@@ -100,6 +110,30 @@ export function HeroSection() {
                   01705-952160
                 </span>
               </a>
+            </div>
+
+            {/* Clean Global Legal Corridors Strip */}
+            <div className="flex flex-wrap items-center gap-2 border-t border-foreground/10 pt-5">
+              <span className="inline-flex items-center gap-1.5 pr-1 text-xs font-bold uppercase tracking-wider text-muted-foreground">
+                <Globe2 className="h-3.5 w-3.5 text-primary" aria-hidden="true" />
+                {isBn ? "জনপ্রিয় রুট:" : "Popular Routes:"}
+              </span>
+              {featuredCorridors.map((country) => (
+                <Link
+                  key={country}
+                  href="/destinations"
+                  className="rounded-full bg-card/95 px-3 py-1 text-xs font-bold text-foreground transition-colors hover:bg-primary hover:text-primary-foreground"
+                >
+                  {country}
+                </Link>
+              ))}
+              <Link
+                href="/destinations"
+                className="inline-flex items-center gap-1 rounded-full bg-secondary px-3 py-1 text-xs font-bold text-primary transition-colors hover:bg-primary hover:text-primary-foreground"
+              >
+                <span>{isBn ? "সব দেশ" : "All Countries"}</span>
+                <ArrowUpRight className="h-3 w-3" />
+              </Link>
             </div>
           </div>
 
