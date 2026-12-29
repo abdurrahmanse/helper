@@ -16,7 +16,7 @@ import { Container } from "@/components/shared/container";
 import { BdFlagBackdrop } from "@/components/shared/bd-flag-backdrop";
 import { Button } from "@/components/ui/button";
 import { HeroLiveStatus } from "@/modules/marketing/home/hero-live-status";
-import { HeroFounderPortrait } from "@/modules/marketing/home/hero-founder-portrait";
+import { HeroImpactShowcase } from "@/modules/marketing/home/hero-impact-showcase";
 
 export function HeroSection() {
   const { locale } = useLocale();
@@ -113,9 +113,9 @@ export function HeroSection() {
             </div>
           </div>
 
-          {/* Right 5 Columns: Signature Founder Editorial Portrait */}
+          {/* Right 5 Columns: Brand Value & Core Services Impact Showcase */}
           <div className="hero-fade-up hero-delay-2 lg:col-span-5">
-            <HeroFounderPortrait isBn={isBn} tagline={t.tagline} />
+            <HeroImpactShowcase isBn={isBn} />
           </div>
         </div>
       </Container>
