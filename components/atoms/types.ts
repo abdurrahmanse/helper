@@ -69,9 +69,3 @@ export interface BookmarkButtonProps {
   onToggle: () => void;
   className?: string;
 }
-
-export interface AnimatedMetricValueProps {
-  value: string;
-  durationMs?: number;
-  className?: string;
-}
