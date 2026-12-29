@@ -1,7 +1,12 @@
 "use client";
 
 import * as React from "react";
-import { useApiMutation, useContentQuery, usePrefetch } from "@/hooks";
+import {
+  useApiMutation,
+  useContentQuery,
+  usePrefetch,
+  useToggleBookmarkMutation,
+} from "@/hooks";
 import { STALE_TIME } from "@/lib/api/query-config";
 import { queryKeys } from "@/lib/query-keys";
 import { serviceItems } from "@/data";
@@ -45,23 +50,18 @@ export function usePrefetchServiceDetail() {
 }
 
 export function useBookmarkServiceMutation() {
-  const locale = useAppPreferencesStore((s) => s.locale);
   const toggleSavedService = useAppPreferencesStore((s) => s.toggleSavedService);
 
-  return useApiMutation({
+  return useToggleBookmarkMutation({
     mutationFn: async (vars: { slug: string; saved: boolean }) =>
       (await loadRepo()).toggleBookmark(vars),
-    onSuccess: (data) => {
-      toggleSavedService(data.id);
+    onToggleStore: toggleSavedService,
+    messages: {
+      savedBn: "সার্ভিসটি আপনার তালিকায় সেভ হয়েছে।",
+      removedBn: "সার্ভিসটি সেভ তালিকা থেকে সরানো হয়েছে।",
+      savedEn: "Service saved to your shortlist.",
+      removedEn: "Service removed from shortlist.",
     },
-    successMessage: (data) =>
-      locale === "bn"
-        ? data.saved
-          ? "সার্ভিসটি আপনার তালিকায় সেভ হয়েছে।"
-          : "সার্ভিসটি সেভ তালিকা থেকে সরানো হয়েছে।"
-        : data.saved
-          ? "Service saved to your shortlist."
-          : "Service removed from shortlist.",
   });
 }
 

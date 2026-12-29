@@ -1,6 +1,10 @@
 "use client";
 
-import { useApiMutation, useContentQuery } from "@/hooks";
+import {
+  useApiMutation,
+  useContentQuery,
+  useToggleBookmarkMutation,
+} from "@/hooks";
 import { queryKeys } from "@/lib/query-keys";
 import { creatorChannels, videoGuides } from "@/data";
 import type { VideoPlatform } from "@/modules/media/types";
@@ -32,23 +36,18 @@ export function useCreatorChannelsQuery() {
 }
 
 export function useBookmarkVideoMutation() {
-  const locale = useAppPreferencesStore((s) => s.locale);
   const toggleSavedVideo = useAppPreferencesStore((s) => s.toggleSavedVideo);
 
-  return useApiMutation({
+  return useToggleBookmarkMutation({
     mutationFn: async (vars: { id: string; saved: boolean }) =>
       (await loadRepo()).toggleBookmark(vars),
-    onSuccess: (data) => {
-      toggleSavedVideo(data.id);
+    onToggleStore: toggleSavedVideo,
+    messages: {
+      savedBn: "ভিডিওটি আপনার ওয়াচলিস্টে সেভ হয়েছে।",
+      removedBn: "ভিডিওটি ওয়াচলিস্ট থেকে সরানো হয়েছে।",
+      savedEn: "Video saved to your watchlist.",
+      removedEn: "Video removed from watchlist.",
     },
-    successMessage: (data) =>
-      locale === "bn"
-        ? data.saved
-          ? "ভিডিওটি আপনার ওয়াচলিস্টে সেভ হয়েছে।"
-          : "ভিডিওটি ওয়াচলিস্ট থেকে সরানো হয়েছে।"
-        : data.saved
-          ? "Video saved to your watchlist."
-          : "Video removed from watchlist.",
   });
 }
 

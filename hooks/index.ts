@@ -10,5 +10,6 @@ export {
   usePrefetchOnIntent,
   useApiActivity,
   useInvalidateQueries,
+  useToggleBookmarkMutation,
 } from "@/hooks/api";
 export type * from "@/hooks/types";

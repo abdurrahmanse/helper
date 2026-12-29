@@ -1,6 +1,6 @@
 "use client";
 
-import { useApiMutation, useContentQuery } from "@/hooks";
+import { useContentQuery, useToggleBookmarkMutation } from "@/hooks";
 import { queryKeys } from "@/lib/query-keys";
 import { destinationCorridors } from "@/data";
 import { useAppPreferencesStore } from "@/stores";
@@ -19,24 +19,19 @@ export function useDestinationsQuery() {
 }
 
 export function useBookmarkDestinationMutation() {
-  const locale = useAppPreferencesStore((s) => s.locale);
   const toggleSavedDestination = useAppPreferencesStore(
     (s) => s.toggleSavedDestination
   );
 
-  return useApiMutation({
+  return useToggleBookmarkMutation({
     mutationFn: async (vars: { id: string; saved: boolean }) =>
       (await loadRepo()).toggleBookmark(vars),
-    onSuccess: (data) => {
-      toggleSavedDestination(data.id);
+    onToggleStore: toggleSavedDestination,
+    messages: {
+      savedBn: "দেশটি আপনার পছন্দের তালিকায় সেভ হয়েছে।",
+      removedBn: "দেশটি সেভ তালিকা থেকে সরানো হয়েছে।",
+      savedEn: "Destination saved to your shortlist.",
+      removedEn: "Destination removed from shortlist.",
     },
-    successMessage: (data) =>
-      locale === "bn"
-        ? data.saved
-          ? "দেশটি আপনার পছন্দের তালিকায় সেভ হয়েছে।"
-          : "দেশটি সেভ তালিকা থেকে সরানো হয়েছে।"
-        : data.saved
-          ? "Destination saved to your shortlist."
-          : "Destination removed from shortlist.",
   });
 }

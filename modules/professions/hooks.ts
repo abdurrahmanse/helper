@@ -1,6 +1,6 @@
 "use client";
 
-import { useApiMutation, useContentQuery } from "@/hooks";
+import { useContentQuery, useToggleBookmarkMutation } from "@/hooks";
 import { queryKeys } from "@/lib/query-keys";
 import { professionPathways } from "@/data";
 import type { ProfessionSector } from "@/modules/professions/types";
@@ -26,24 +26,19 @@ export function useProfessionsQuery(sector: "all" | ProfessionSector = "all") {
 }
 
 export function useBookmarkProfessionMutation() {
-  const locale = useAppPreferencesStore((s) => s.locale);
   const toggleSavedProfession = useAppPreferencesStore(
     (s) => s.toggleSavedProfession
   );
 
-  return useApiMutation({
+  return useToggleBookmarkMutation({
     mutationFn: async (vars: { id: string; saved: boolean }) =>
       (await loadRepo()).toggleBookmark(vars),
-    onSuccess: (data) => {
-      toggleSavedProfession(data.id);
+    onToggleStore: toggleSavedProfession,
+    messages: {
+      savedBn: "পেশাটি আপনার পছন্দের তালিকায় সেভ হয়েছে।",
+      removedBn: "পেশাটি সেভ তালিকা থেকে সরানো হয়েছে।",
+      savedEn: "Profession saved to your shortlist.",
+      removedEn: "Profession removed from shortlist.",
     },
-    successMessage: (data) =>
-      locale === "bn"
-        ? data.saved
-          ? "পেশাটি আপনার পছন্দের তালিকায় সেভ হয়েছে।"
-          : "পেশাটি সেভ তালিকা থেকে সরানো হয়েছে।"
-        : data.saved
-          ? "Profession saved to your shortlist."
-          : "Profession removed from shortlist.",
   });
 }
