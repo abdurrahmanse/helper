@@ -20,7 +20,7 @@ export function SiteFooter() {
         <div className="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
           <div className="space-y-1.5">
             <BrandLogo />
-            <p className="text-xs text-muted-foreground">
+            <p className="text-sm text-muted-foreground">
               {copy.footer.subtitle}
             </p>
           </div>

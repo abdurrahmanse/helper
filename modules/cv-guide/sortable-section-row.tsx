@@ -48,7 +48,7 @@ export const SortableSectionRow = React.memo(function SortableSectionRow({
 
       <div className="flex-1 space-y-1">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <p className="text-sm font-semibold text-foreground">
+          <p className="text-[15px] font-semibold text-foreground">
             <span className="mr-2 font-mono text-xs text-primary">
               0{index + 1}
             </span>
@@ -58,7 +58,7 @@ export const SortableSectionRow = React.memo(function SortableSectionRow({
             {section.tag}
           </Badge>
         </div>
-        <p className="text-xs leading-relaxed text-muted-foreground">
+        <p className="text-sm leading-relaxed text-muted-foreground">
           {section.guidance}
         </p>
       </div>

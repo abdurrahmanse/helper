@@ -60,10 +60,10 @@ export function AboutUsSection() {
                       <Icon className="h-4 w-4" />
                     </IconBox>
                     <div>
-                      <h3 className="text-xs font-bold text-foreground">
+                      <h3 className="text-sm font-bold text-foreground">
                         {item.title}
                       </h3>
-                      <p className="mt-0.5 text-[11px] leading-snug text-muted-foreground">
+                      <p className="mt-1 text-[13px] leading-relaxed text-muted-foreground">
                         {item.text}
                       </p>
                     </div>
@@ -73,11 +73,11 @@ export function AboutUsSection() {
             </div>
 
             <div className="rounded-2xl bg-muted/60 p-4">
-              <p className="flex items-start gap-2 font-display text-sm font-bold text-primary">
+              <p className="flex items-start gap-2 font-display text-base font-bold text-primary">
                 <Quote className="mt-0.5 h-4 w-4 shrink-0 text-accent" />
                 <span>{t.quote}</span>
               </p>
-              <p className="mt-1.5 flex items-center gap-1.5 text-[11px] text-muted-foreground">
+              <p className="mt-1.5 flex items-center gap-1.5 text-[13px] leading-relaxed text-muted-foreground">
                 <ShieldCheck className="h-3.5 w-3.5 shrink-0 text-brand-teal" />
                 <span>{t.disclaimer}</span>
               </p>

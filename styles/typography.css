@@ -8,7 +8,7 @@
 }
 
 .type-card {
-  @apply font-display text-base font-bold leading-snug sm:text-lg;
+  @apply font-display text-lg font-bold leading-snug sm:text-xl;
 }
 
 .font-mono {
@@ -16,15 +16,15 @@
 }
 
 .type-lead {
-  @apply text-sm leading-relaxed text-muted-foreground sm:text-base;
+  @apply text-base leading-relaxed text-muted-foreground sm:text-lg;
 }
 
 .type-body {
-  @apply text-sm leading-relaxed text-muted-foreground;
+  @apply text-[15px] leading-relaxed text-muted-foreground sm:text-base;
 }
 
 .type-caption {
-  @apply text-xs font-semibold;
+  @apply text-[13px] font-semibold sm:text-sm;
 }
 
 .bg-grid-pattern {

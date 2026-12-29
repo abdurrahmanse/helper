@@ -35,7 +35,7 @@ export const DocumentChecklistRow = React.memo(function DocumentChecklistRow({
         <div className="space-y-1">
           <p
             className={cn(
-              "text-sm font-medium text-foreground",
+              "text-[15px] font-medium text-foreground",
               checked && "line-through text-muted-foreground"
             )}
           >

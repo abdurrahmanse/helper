@@ -70,8 +70,8 @@ export function HeroMediaCollage({
           />
           <div className="absolute inset-0 bg-black/55" />
           <div className="absolute inset-x-0 bottom-0 p-3.5">
-            <p className="text-xs font-bold text-white">{miniCard1Title}</p>
-            <p className="text-[11px] text-white/95">{miniCard1Sub}</p>
+            <p className="text-sm font-bold text-white">{miniCard1Title}</p>
+            <p className="text-xs text-white/95 sm:text-[13px]">{miniCard1Sub}</p>
           </div>
         </Link>
 
@@ -88,8 +88,8 @@ export function HeroMediaCollage({
           />
           <div className="absolute inset-0 bg-black/55" />
           <div className="absolute inset-x-0 bottom-0 p-3.5">
-            <p className="text-xs font-bold text-white">{miniCard2Title}</p>
-            <p className="text-[11px] text-white/95">{miniCard2Sub}</p>
+            <p className="text-sm font-bold text-white">{miniCard2Title}</p>
+            <p className="text-xs text-white/95 sm:text-[13px]">{miniCard2Sub}</p>
           </div>
         </Link>
       </div>

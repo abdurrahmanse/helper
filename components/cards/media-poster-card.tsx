@@ -61,7 +61,9 @@ export const MediaPosterCard = React.memo(function MediaPosterCard({
               {title}
             </h3>
             {subtitle && (
-              <p className="line-clamp-2 text-xs text-white/80">{subtitle}</p>
+              <p className="line-clamp-2 text-sm leading-relaxed text-white/90">
+                {subtitle}
+              </p>
             )}
             {bottomMeta && <div className="pt-1">{bottomMeta}</div>}
           </div>
