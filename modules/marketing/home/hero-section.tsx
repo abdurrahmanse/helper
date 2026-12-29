@@ -1,14 +1,16 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight, Briefcase, Compass, Play } from "lucide-react";
-import { siteConfig } from "@/config/site";
+import { ArrowUpRight, Briefcase, CheckCircle2, Play } from "lucide-react";
 import { useSiteCopyQuery } from "@/modules/marketing/page-config-hooks";
 import { useLocale } from "@/providers/locale-provider";
 import { Container } from "@/components/shared/container";
-import { BdFlagBackdrop } from "@/components/shared/bd-flag-backdrop";
+import {
+  BdFlagBackdrop,
+  BdFlagIcon,
+} from "@/components/shared/bd-flag-backdrop";
 import { Button } from "@/components/ui/button";
-import { HeroMentorBar } from "@/modules/marketing/home/hero-mentor-bar";
 import { HeroLiveStatus } from "@/modules/marketing/home/hero-live-status";
 
 export function HeroSection() {
@@ -17,39 +19,47 @@ export function HeroSection() {
   const { data: siteCopy } = useSiteCopyQuery(locale);
   const t = siteCopy.hero;
 
+  const trustPoints = isBn
+    ? ["১০০% বৈধ ও সরকারি নিয়মে", "০৳ দালাল খরচ", "সরাসরি কোম্পানিতে আবেদন"]
+    : ["100% Legal Process", "$0 Broker Fee", "Direct Employer Apply"];
+
   return (
     <section className="relative overflow-hidden bg-radial-glow">
       <BdFlagBackdrop variant="hero" />
 
-      <Container className="relative py-8 xs:py-10 sm:py-14 lg:py-20">
-        {/* Top Live Editorial Utility Rail */}
-        <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
-          <HeroMentorBar label={t.mentorBadge} />
-          <HeroLiveStatus />
-        </div>
+      <Container className="relative py-12 xs:py-16 sm:py-20 lg:py-28">
+        <div className="mx-auto flex max-w-3xl flex-col items-center space-y-6 text-center sm:space-y-7">
+          {/* Unified Centered Mentor Pill */}
+          <Link
+            href="/about"
+            className="inline-flex items-center gap-2.5 rounded-full bg-card py-1.5 pl-1.5 pr-4 text-xs font-bold text-foreground transition-colors hover:bg-secondary sm:text-[13px]"
+          >
+            <span className="relative h-6 w-6 shrink-0">
+              <Image
+                src="/images/abdurrahman.webp"
+                alt="Abdur Rahman — Founder of HELPER"
+                fill
+                sizes="24px"
+                className="rounded-full object-cover object-top"
+              />
+            </span>
+            <span>{t.mentorBadge}</span>
+            <BdFlagIcon className="h-3 w-4.5" />
+          </Link>
 
-        {/* Centerpiece Editorial Headline — Dead-Center Over the Bangladesh Sun */}
-        <div className="mx-auto flex max-w-4xl flex-col items-center space-y-6 py-10 text-center sm:py-14 lg:py-20">
-          <p className="inline-flex items-center gap-2 rounded-full bg-card px-4 py-1.5 font-mono text-xs font-bold uppercase tracking-[0.16em] text-primary sm:text-[13px]">
-            <span
-              aria-hidden="true"
-              className="h-2 w-2 rounded-full bg-accent"
-            />
-            {siteConfig.name} • {t.tagline}
-          </p>
+          {/* Commanding Clean Editorial Headline */}
+          <div className="space-y-4">
+            <h1 className="font-display text-3xl font-extrabold tracking-tight leading-[1.12] text-foreground xs:text-4xl sm:text-5xl lg:text-[3.75rem]">
+              {t.titlePrefix}{" "}
+              <span className="text-primary">{t.titleHighlight}</span>{" "}
+              {t.titleSuffix}
+            </h1>
 
-          <h1 className="font-display text-3xl font-extrabold tracking-tight leading-[1.12] text-foreground xs:text-4xl sm:text-5xl lg:text-[4rem]">
-            {t.titlePrefix}{" "}
-            <span className="relative inline-block text-primary underline decoration-accent decoration-4 underline-offset-8">
-              {t.titleHighlight}
-            </span>{" "}
-            {t.titleSuffix}
-          </h1>
+            <p className="type-lead mx-auto max-w-2xl">{t.description}</p>
+          </div>
 
-          <p className="type-lead mx-auto max-w-2xl">{t.description}</p>
-
-          {/* Centered High-Conversion CTA Cluster */}
-          <div className="flex w-full flex-col items-center justify-center gap-3 pt-2 xs:w-auto xs:flex-row xs:flex-wrap">
+          {/* Clean Balanced 2-Button CTA Row */}
+          <div className="flex w-full flex-col items-center justify-center gap-3 pt-1 xs:w-auto xs:flex-row">
             <Button
               asChild
               variant="accent"
@@ -74,15 +84,24 @@ export function HeroSection() {
                 <ArrowUpRight className="h-4 w-4" />
               </Link>
             </Button>
+          </div>
 
-            <Link
-              href="/assessment"
-              className="inline-flex items-center gap-1.5 rounded-full bg-card px-5 py-3 text-sm font-bold text-foreground transition-colors hover:bg-secondary hover:text-primary"
-            >
-              <Compass className="h-4 w-4 text-accent" />
-              <span>{isBn ? "ফ্রি প্রস্তুতি যাচাই" : "Free Readiness Check"}</span>
-              <ArrowUpRight className="h-3.5 w-3.5" />
-            </Link>
+          {/* Inline Trust Strip */}
+          <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 pt-1 text-xs font-semibold text-foreground/85 sm:text-sm">
+            {trustPoints.map((point) => (
+              <span key={point} className="inline-flex items-center gap-1.5">
+                <CheckCircle2
+                  className="h-4 w-4 shrink-0 text-primary"
+                  aria-hidden="true"
+                />
+                {point}
+              </span>
+            ))}
+          </div>
+
+          {/* Compact Centered Live Location, Weather & Real-Time Clock Pill */}
+          <div className="pt-2">
+            <HeroLiveStatus />
           </div>
         </div>
       </Container>

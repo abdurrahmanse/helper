@@ -1,13 +1,16 @@
 export function BdPatternFlag({ className }: { className?: string }) {
   return (
-    <svg
+    <div
       aria-hidden="true"
-      viewBox="0 0 1000 600"
-      preserveAspectRatio="xMidYMid slice"
-      className={className}
+      className={`overflow-hidden bg-[#006A4E]/85 ${className ?? ""}`}
     >
-      <rect width="1000" height="600" fill="#006A4E" fillOpacity="0.85" />
-      <circle cx="500" cy="300" r="195" fill="#F42A41" />
-    </svg>
+      <svg
+        viewBox="0 0 1200 600"
+        preserveAspectRatio="xMidYMid meet"
+        className="h-full w-full"
+      >
+        <circle cx="600" cy="300" r="145" fill="#F42A41" />
+      </svg>
+    </div>
   );
 }

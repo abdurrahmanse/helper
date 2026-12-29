@@ -27,7 +27,8 @@ export function HeroLiveStatus() {
   });
 
   const timeZone =
-    live?.timeZone ?? (mounted ? getBrowserTimeZone() : DEFAULT_VISITOR_LOCATION.timeZone);
+    live?.timeZone ??
+    (mounted ? getBrowserTimeZone() : DEFAULT_VISITOR_LOCATION.timeZone);
   const localeTag = isBn ? "bn-BD" : "en-US";
 
   const timeText = now
@@ -43,23 +44,18 @@ export function HeroLiveStatus() {
   const dateText = now
     ? new Intl.DateTimeFormat(localeTag, {
         timeZone,
-        weekday: "short",
         day: "numeric",
         month: "short",
       }).format(now)
-    : isBn
-      ? "লাইভ সময়"
-      : "Live Time";
+    : "";
 
-  const locationLabel = live
-    ? live.country
-      ? `${live.city}, ${live.country}`
-      : live.city
+  const cityLabel = live
+    ? live.city
     : mounted
       ? formatTimeZoneCity(timeZone)
       : isBn
-        ? "ঢাকা, বাংলাদেশ"
-        : "Dhaka, Bangladesh";
+        ? "ঢাকা"
+        : "Dhaka";
 
   const weatherMeta = getWeatherMeta(live?.code ?? 1);
   const WeatherIcon = weatherMeta.icon;
@@ -74,43 +70,47 @@ export function HeroLiveStatus() {
 
   return (
     <div
-      aria-label={isBn ? "আপনার লোকেশনের লাইভ সময় ও আবহাওয়া" : "Your local live time and weather"}
-      className="flex flex-wrap items-center justify-between gap-2.5 rounded-2xl bg-card px-4 py-2.5"
+      aria-label={
+        isBn
+          ? "আপনার লোকেশনের লাইভ সময় ও আবহাওয়া"
+          : "Your local live time and weather"
+      }
+      className="inline-flex flex-wrap items-center justify-center gap-x-3 gap-y-1 rounded-full bg-card px-4 py-2 text-xs font-semibold text-foreground sm:text-[13px]"
     >
-      <div className="flex items-center gap-2.5">
-        <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-brand-gold-soft text-brand-gold">
-          <WeatherIcon className="h-4 w-4" aria-hidden="true" />
-        </span>
-        <div className="leading-tight">
-          <div className="flex items-center gap-1.5">
-            <span className="font-mono text-sm font-bold text-foreground tabular-nums">
-              {formattedTemp}
-            </span>
-            <span className="text-xs font-semibold text-muted-foreground">
-              • {isBn ? weatherMeta.bn : weatherMeta.en}
-            </span>
-          </div>
-          <p className="inline-flex items-center gap-1 text-xs font-semibold text-primary">
-            <MapPin className="h-3 w-3 text-accent" aria-hidden="true" />
-            {locationLabel}
-          </p>
-        </div>
-      </div>
+      <span className="inline-flex items-center gap-1.5 text-primary">
+        <MapPin className="h-3.5 w-3.5 text-accent" aria-hidden="true" />
+        <span>{cityLabel}</span>
+      </span>
 
-      <div className="flex items-center gap-3 text-right">
-        <div className="leading-tight">
-          <p className="font-mono text-sm font-bold tracking-tight text-foreground tabular-nums">
-            {timeText}
-          </p>
-          <p className="text-xs font-semibold text-muted-foreground">
-            {dateText}
-          </p>
-        </div>
-        <span
-          className="h-2.5 w-2.5 shrink-0 rounded-full bg-primary"
+      <span aria-hidden="true" className="text-border">
+        |
+      </span>
+
+      <span className="inline-flex items-center gap-1.5">
+        <WeatherIcon
+          className="h-3.5 w-3.5 text-brand-gold"
           aria-hidden="true"
         />
-      </div>
+        <span className="font-mono font-bold tabular-nums">
+          {formattedTemp}
+        </span>
+        <span className="text-muted-foreground">
+          {isBn ? weatherMeta.bn : weatherMeta.en}
+        </span>
+      </span>
+
+      <span aria-hidden="true" className="text-border">
+        |
+      </span>
+
+      <span className="inline-flex items-center gap-1.5 font-mono font-bold tabular-nums">
+        <span>{timeText}</span>
+        {dateText && (
+          <span className="font-sans font-semibold text-muted-foreground">
+            • {dateText}
+          </span>
+        )}
+      </span>
     </div>
   );
 }
