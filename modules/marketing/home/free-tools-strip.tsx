@@ -62,7 +62,7 @@ export function FreeToolsStrip() {
                 <div className="relative z-10 flex items-end justify-between gap-3">
                   <div>
                     <h3 className="type-card text-white">{tool.title}</h3>
-                    <p className="mt-0.5 text-xs text-white/80">
+                    <p className="mt-0.5 text-xs text-white/95">
                       {tool.caption}
                     </p>
                   </div>

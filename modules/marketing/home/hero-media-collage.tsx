@@ -31,7 +31,7 @@ export function HeroMediaCollage({
           sizes="(max-width: 1024px) 100vw, 50vw"
           className="object-cover transition-transform duration-700 group-hover:scale-105"
         />
-        <div className="absolute inset-0 bg-black/45" />
+        <div className="absolute inset-0 bg-black/55" />
 
         <StatusPill
           tone="youtube"
@@ -68,10 +68,10 @@ export function HeroMediaCollage({
             sizes="(max-width: 480px) 100vw, (max-width: 768px) 50vw, 25vw"
             className="object-cover transition-transform duration-500 group-hover:scale-105"
           />
-          <div className="absolute inset-0 bg-black/40" />
+          <div className="absolute inset-0 bg-black/55" />
           <div className="absolute inset-x-0 bottom-0 p-3.5">
             <p className="text-xs font-bold text-white">{miniCard1Title}</p>
-            <p className="text-[11px] text-white/80">{miniCard1Sub}</p>
+            <p className="text-[11px] text-white/95">{miniCard1Sub}</p>
           </div>
         </Link>
 
@@ -86,10 +86,10 @@ export function HeroMediaCollage({
             sizes="(max-width: 480px) 100vw, (max-width: 768px) 50vw, 25vw"
             className="object-cover transition-transform duration-500 group-hover:scale-105"
           />
-          <div className="absolute inset-0 bg-black/40" />
+          <div className="absolute inset-0 bg-black/55" />
           <div className="absolute inset-x-0 bottom-0 p-3.5">
             <p className="text-xs font-bold text-white">{miniCard2Title}</p>
-            <p className="text-[11px] text-white/80">{miniCard2Sub}</p>
+            <p className="text-[11px] text-white/95">{miniCard2Sub}</p>
           </div>
         </Link>
       </div>

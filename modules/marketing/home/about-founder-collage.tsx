@@ -20,7 +20,7 @@ export function AboutFounderCollage({ isBn }: { isBn: boolean }) {
             {isBn ? "আবদুর রহমান" : "Abdur Rahman"}
             <BadgeCheck className="h-4 w-4 text-emerald-400" />
           </p>
-          <p className="mt-0.5 inline-flex items-center gap-1.5 text-[11px] text-white/80">
+          <p className="mt-0.5 inline-flex items-center gap-1.5 text-[11px] text-white/95">
             <BdFlagIcon className="h-3 w-4" />
             {isBn ? "বাংলাদেশি ম্যানপাওয়ার গাইড" : "BD Manpower Guide"}
           </p>

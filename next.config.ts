@@ -16,6 +16,10 @@ const securityHeaders = [
     key: "Permissions-Policy",
     value: "camera=(), microphone=(), geolocation=()",
   },
+  {
+    key: "Content-Security-Policy",
+    value: "base-uri 'self'; frame-ancestors 'self'; object-src 'none'",
+  },
 ];
 
 const nextConfig: NextConfig = {

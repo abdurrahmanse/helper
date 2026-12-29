@@ -9,7 +9,7 @@ export const statusPillToneClasses: Record<AtomTone, string> = {
   muted: "bg-muted text-foreground",
   glass: "bg-black/60 text-white",
   youtube: "bg-[#DC2626] text-white",
-  facebook: "bg-[#1877F2] text-white",
+  facebook: "bg-[#1565D8] text-white",
 };
 
 export const statusPillSizeClasses = {

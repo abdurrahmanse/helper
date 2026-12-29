@@ -13,7 +13,8 @@ import { isApiError } from "@/lib/api/errors";
 import { shouldRetryQuery } from "@/lib/api/retry-policy";
 
 const ReactQueryDevtools =
-  process.env.NODE_ENV === "development"
+  process.env.NODE_ENV === "development" &&
+  process.env.NEXT_PUBLIC_QUERY_DEVTOOLS === "true"
     ? dynamic(
         () =>
           import("@tanstack/react-query-devtools").then(

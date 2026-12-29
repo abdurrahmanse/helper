@@ -29,7 +29,7 @@ export function HeaderNavLinks() {
               "inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full px-3.5 py-1.5 text-sm font-medium transition-colors duration-150",
               active
                 ? "bg-primary font-semibold text-primary-foreground"
-                : "text-foreground/75 hover:bg-secondary hover:text-primary"
+                : "text-foreground/90 hover:bg-secondary hover:text-primary"
             )}
           >
             <NavIcon name={item.icon} />
