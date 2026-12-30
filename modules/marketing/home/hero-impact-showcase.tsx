@@ -2,7 +2,9 @@
 
 import Link from "next/link";
 import {
+  AlertTriangle,
   ArrowUpRight,
+  BadgeCheck,
   FileBadge2,
   FileCheck2,
   FileText,
@@ -85,38 +87,93 @@ export function HeroImpactShowcase({ isBn }: { isBn: boolean }) {
         className="absolute -bottom-3 -right-3 top-5 left-5 rounded-[2rem] bg-[#006A4E]"
       />
 
-      {/* Complete 6-Service Brand Showcase Board */}
+      {/* Main Showcase Board: Cost Comparison Hero + 6-Service Legal Matrix */}
       <div className="relative space-y-4 rounded-[2rem] bg-card p-5 sm:p-6">
-        {/* Top Brand Promise Strip */}
-        <div className="flex items-center justify-between gap-2">
-          <span className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-primary sm:text-[13px]">
-            <ShieldCheck className="h-4 w-4 text-primary" aria-hidden="true" />
-            {isBn ? "আমাদের সম্পূর্ণ ৬টি সেবা" : "All 6 Legal HELPER Tracks"}
-          </span>
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-accent px-3 py-1 text-xs font-bold text-accent-foreground">
-            {isBn ? "০৳ দালাল ফি" : "$0 Broker Fee"}
-          </span>
+        {/* Highlight #1: Dramatic Broker Cost vs. Official Government Fee Comparison */}
+        <div className="space-y-3 rounded-2xl bg-muted/60 p-4">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-foreground sm:text-[13px]">
+              <ShieldCheck
+                className="h-4 w-4 text-primary"
+                aria-hidden="true"
+              />
+              {isBn ? "দালাল বনাম সরকারি খরচ" : "Broker vs. Official Cost"}
+            </span>
+            <span className="inline-flex items-center rounded-full bg-[#C81E32] px-3 py-1 text-xs font-bold text-white">
+              {isBn ? "৮০% পর্যন্ত সাশ্রয়" : "Save Up to 80%"}
+            </span>
+          </div>
+
+          {/* Visual Cost Bar 1: Brokers */}
+          <div className="space-y-1.5 rounded-xl bg-accent/10 px-3.5 py-2.5">
+            <div className="flex items-center justify-between gap-2">
+              <span className="inline-flex items-center gap-1.5 text-xs font-bold text-foreground">
+                <AlertTriangle
+                  className="h-3.5 w-3.5 shrink-0 text-accent"
+                  aria-hidden="true"
+                />
+                {isBn ? "দালাল বা অসৎ এজেন্সি" : "Brokers & Middlemen"}
+              </span>
+              <span className="font-display text-base font-extrabold text-accent line-through sm:text-lg">
+                {isBn ? "৳৫–১৫ লাখ" : "৳5–15 Lakh"}
+              </span>
+            </div>
+            <div className="h-2 w-full overflow-hidden rounded-full bg-accent/20">
+              <div className="h-full w-full rounded-full bg-[#C81E32]" />
+            </div>
+            <p className="text-[11px] font-semibold text-muted-foreground">
+              {isBn
+                ? "অতিরিক্ত কমিশন, গোপন চার্জ ও প্রতারণার ঝুঁকি"
+                : "Heavy commissions, hidden fees & scam risk"}
+            </p>
+          </div>
+
+          {/* Visual Cost Bar 2: HELPER Legal Official Path */}
+          <div className="space-y-1.5 rounded-xl bg-[#006A4E] px-3.5 py-3 text-white">
+            <div className="flex items-center justify-between gap-2">
+              <span className="inline-flex items-center gap-1.5 text-xs font-bold text-emerald-100">
+                <BadgeCheck
+                  className="h-4 w-4 shrink-0 text-white"
+                  aria-hidden="true"
+                />
+                {isBn ? "HELPER বৈধ গাইড" : "With HELPER Guide"}
+              </span>
+              <span className="font-display text-base font-extrabold text-white sm:text-lg">
+                {isBn ? "শুধু সরকারি ফি" : "Official Fee Only"}
+              </span>
+            </div>
+            <div className="h-2 w-full overflow-hidden rounded-full bg-white/20">
+              <div className="h-full w-1/5 rounded-full bg-white" />
+            </div>
+            <div className="flex items-center justify-between gap-2 text-[11px] font-semibold text-emerald-100">
+              <span>
+                {isBn
+                  ? "০৳ দালাল ফি • সরাসরি আবেদন"
+                  : "$0 Broker Fee • Direct Official Apply"}
+              </span>
+              <Link
+                href="/assessment"
+                className="inline-flex shrink-0 items-center gap-0.5 font-bold text-white underline decoration-white/60 underline-offset-2 hover:decoration-white"
+              >
+                <span>{isBn ? "যাচাই করুন" : "Check Free"}</span>
+                <ArrowUpRight className="h-3 w-3" />
+              </Link>
+            </div>
+          </div>
         </div>
 
-        {/* Instant Visual Savings Comparison Banner */}
-        <div className="grid grid-cols-2 gap-2.5">
-          <div className="rounded-2xl bg-accent/10 px-3.5 py-3">
-            <p className="text-xs font-semibold text-muted-foreground">
-              {isBn ? "দালাল ধরলে খরচ" : "With Brokers"}
-            </p>
-            <p className="mt-0.5 font-display text-lg font-extrabold text-accent line-through sm:text-xl">
-              {isBn ? "৳৫–১৫ লাখ" : "৳5–15 Lakh"}
-            </p>
-          </div>
-
-          <div className="rounded-2xl bg-[#006A4E] px-3.5 py-3 text-white">
-            <p className="text-xs font-semibold text-emerald-100">
-              {isBn ? "HELPER গাইডে" : "With HELPER"}
-            </p>
-            <p className="mt-0.5 font-display text-lg font-extrabold text-white sm:text-xl">
-              {isBn ? "শুধু সরকারি ফি" : "Official Fee Only"}
-            </p>
-          </div>
+        {/* Section Header for Complete 6-Service Interactive Matrix */}
+        <div className="flex items-center justify-between gap-2 px-0.5">
+          <span className="text-xs font-bold uppercase tracking-wider text-primary sm:text-[13px]">
+            {isBn ? "আমাদের সম্পূর্ণ ৬টি সেবা" : "All 6 Legal HELPER Tracks"}
+          </span>
+          <Link
+            href="/services"
+            className="inline-flex items-center gap-1 text-xs font-bold text-foreground transition-colors hover:text-primary"
+          >
+            <span>{isBn ? "সব দেখুন" : "View All"}</span>
+            <ArrowUpRight className="h-3.5 w-3.5" />
+          </Link>
         </div>
 
         {/* Complete 6-Service Interactive 2x3 Matrix */}
@@ -159,7 +216,9 @@ export function HeroImpactShowcase({ isBn }: { isBn: boolean }) {
             href="/services"
             className="inline-flex items-center gap-1 text-xs font-bold text-primary transition-colors hover:text-accent sm:text-[13px]"
           >
-            <span>{isBn ? "সব সার্ভিস ও খরচের হিসাব" : "All Services & Cost Guide"}</span>
+            <span>
+              {isBn ? "সব সার্ভিস ও খরচের হিসাব" : "All Services & Cost Guide"}
+            </span>
             <ArrowUpRight className="h-3.5 w-3.5" />
           </Link>
           <SocialLinksBar variant="icons" />

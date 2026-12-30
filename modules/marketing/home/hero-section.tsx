@@ -3,6 +3,7 @@
 import Link from "next/link";
 import {
   ArrowUpRight,
+  CheckCircle2,
   Globe2,
   MessageCircle,
   Play,
@@ -32,6 +33,10 @@ export function HeroSection() {
       : "Hello Abdur Rahman, I would like guidance on legal overseas job applications."
   );
 
+  const brandPillars = isBn
+    ? ["দালাল ও গোপন চার্জ নেই", "সরাসরি সরকারি নিয়মে", "বিনামূল্যে ভিডিও গাইড"]
+    : ["Zero Brokers", "Official Process Only", "Free Video Guides"];
+
   const featuredCorridors = isBn
     ? ["ইউকে", "জার্মানি", "কানাডা", "দুবাই", "জাপান"]
     : ["UK", "Germany", "Canada", "UAE", "Japan"];
@@ -53,19 +58,19 @@ export function HeroSection() {
         </div>
 
         {/* Main 7/5 Modern Editorial Stage */}
-        <div className="grid items-center gap-10 pt-8 pb-6 sm:pt-12 sm:pb-10 lg:grid-cols-12 lg:gap-14 lg:pt-16 lg:pb-16">
+        <div className="grid items-center gap-10 pt-8 pb-6 sm:pt-12 sm:pb-10 lg:grid-cols-12 lg:gap-12 lg:pt-14 lg:pb-14">
           {/* Left 7 Columns: Clean, Airy, High-Contrast Editorial Pitch */}
-          <div className="hero-fade-up hero-delay-1 space-y-7 lg:col-span-7">
-            {/* Minimal Creative Eyebrow */}
-            <div className="inline-flex items-center gap-2.5 text-xs font-bold tracking-wide text-foreground sm:text-sm">
-              <BdFlagIcon className="h-3.5 w-5" />
+          <div className="hero-fade-up hero-delay-1 space-y-6 lg:col-span-7">
+            {/* Modern Editorial Brand Pill */}
+            <div className="inline-flex flex-wrap items-center gap-2.5 rounded-full bg-card/95 px-4 py-1.5 text-xs font-bold tracking-wide text-foreground sm:text-sm">
+              <BdFlagIcon className="h-3.5 w-5 shrink-0" />
               <span className="text-primary">
                 {isBn
                   ? "দালালমুক্ত ক্যারিয়ার গাইড"
                   : "Broker-Free Career Guide"}
               </span>
               <span aria-hidden="true" className="text-foreground/30">
-                /
+                •
               </span>
               <span className="text-accent">
                 {isBn ? "কোনো এজেন্সি নয়" : "Not an Agency"}
@@ -74,19 +79,38 @@ export function HeroSection() {
 
             {/* Monumental Editorial Display Typography */}
             <div className="space-y-4">
-              <h1 className="font-display text-4xl font-extrabold tracking-[-0.03em] leading-[1.08] text-foreground sm:text-5xl lg:text-[4.35rem]">
+              <h1 className="font-display text-4xl font-extrabold tracking-[-0.03em] leading-[1.08] text-foreground sm:text-5xl lg:text-[4.25rem]">
                 <span className="block">{t.titlePrefix}</span>
-                <span className="block text-primary">{t.titleHighlight}</span>
+                <span className="relative mt-1 inline-block text-primary">
+                  <span className="relative z-10">{t.titleHighlight}</span>
+                  <span
+                    aria-hidden="true"
+                    className="absolute bottom-1 left-0 -z-0 h-2.5 w-full rounded-sm bg-accent/18 sm:h-3"
+                  />
+                </span>
                 <span className="block">{t.titleSuffix}</span>
               </h1>
 
-              <p className="type-lead max-w-lg text-foreground/85">
+              <p className="type-lead max-w-xl text-foreground/85">
                 {t.description}
               </p>
             </div>
 
+            {/* Clean Verbal Brand Promise Strip (Zero Numbers/Countdowns) */}
+            <ul className="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs font-bold text-foreground/90 sm:text-sm">
+              {brandPillars.map((pillar) => (
+                <li key={pillar} className="inline-flex items-center gap-1.5">
+                  <CheckCircle2
+                    className="h-4 w-4 shrink-0 text-primary"
+                    aria-hidden="true"
+                  />
+                  <span>{pillar}</span>
+                </li>
+              ))}
+            </ul>
+
             {/* Sleek 2-Pill Modern CTA Bar */}
-            <div className="flex flex-col gap-3 xs:flex-row xs:flex-wrap xs:items-center">
+            <div className="flex flex-col gap-3 pt-1 xs:flex-row xs:flex-wrap xs:items-center">
               <Link
                 href="/videos"
                 className="group inline-flex w-full items-center justify-center gap-2.5 rounded-full bg-[#C81E32] px-7 py-3.5 text-sm font-bold text-white transition-transform duration-200 hover:-translate-y-0.5 hover:bg-[#B0182A] xs:w-auto sm:text-base"
@@ -137,7 +161,7 @@ export function HeroSection() {
             </div>
           </div>
 
-          {/* Right 5 Columns: Complete 6-Service Brand Roadmap & Savings Proof */}
+          {/* Right 5 Columns: Cost Savings Proof & Complete 6-Service Brand Board */}
           <div className="hero-fade-up hero-delay-2 lg:col-span-5">
             <HeroImpactShowcase isBn={isBn} />
           </div>
